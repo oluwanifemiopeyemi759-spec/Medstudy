@@ -58,7 +58,9 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-</head>
+<style id="scientific-calculator-style">
+.calc-shell{max-width:650px;margin:15px auto;padding:15px;border:1px solid #1e65a8;border-radius:20px;background:linear-gradient(145deg,#07172c,#030b18);box-shadow:0 18px 45px #0007,inset 0 1px #ffffff12}.calc-top,.calc-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#70bfff;font-size:11px;letter-spacing:1px}.calc-screen{margin:12px 0;padding:15px;border:1px solid #1d4d79;border-radius:12px;background:#020914;text-align:right;min-height:90px}.calc-expression{color:#7e9fbd;min-height:23px;overflow-wrap:anywhere;font-size:14px}.calc-screen output{display:block;color:#e9f7ff;font-size:clamp(28px,5vw,40px);font-weight:750;overflow-wrap:anywhere}.calc-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.calc-keys button{min-width:0;padding:12px 4px;font-weight:700;background:linear-gradient(145deg,#102b4a,#091a30);border-color:#204d79}.calc-keys button:nth-child(-n+15){color:#9bd8ff}.calc-keys button:active{transform:scale(.97)}.calc-bottom{margin-top:12px;letter-spacing:0}.calc-guide{max-width:900px;margin:18px auto 0}.calc-guide .module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calc-guide details{margin-top:12px}@media(max-width:600px){.calc-shell{padding:10px}.calc-keys{gap:5px}.calc-keys button{padding:12px 2px;font-size:13px}.calc-guide .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>\n</head>
 <body>
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy <b>V6</b></div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
@@ -120,7 +122,27 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    <div class="note" id="timerStatus" style="text-align:center;margin-top:9px">Ready when you are.</div>
   </section>
 
-  <section class="card s12" id="dailyLesson">
+
+  <section class="card s12" id="scientificCalc">
+   <div class="row"><div><div class="eyebrow">MATHS • PHYSICS • CHEMISTRY</div><h2>Casio-style scientific calculator</h2></div><span class="tag">DEG / RAD • scientific functions</span></div>
+   <p class="note">A built-in scientific calculator for practice. It follows familiar Casio-style key functions, but it is not an official Casio product or a substitute for learning your physical calculator.</p>
+   <div class="calc-shell"><div class="calc-top"><span>MEDSTUDY SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><div id="calcExpression" class="calc-expression">0</div><output id="calcOutput" aria-live="polite">0</output></div>
+    <div class="calc-controls"><button id="calcAngle" class="primary">DEG</button><button id="calcShift">SHIFT: OFF</button><button id="calcClear">AC</button><button id="calcDelete">DEL</button></div>
+    <div class="calc-keys">
+     <button data-calc="sin(">sin</button><button data-calc="cos(">cos</button><button data-calc="tan(">tan</button><button data-calc="sqrt(">√</button><button data-calc="^2">x²</button>
+     <button data-calc="asin(">sin⁻¹</button><button data-calc="acos(">cos⁻¹</button><button data-calc="atan(">tan⁻¹</button><button data-calc="log(">log</button><button data-calc="ln(">ln</button>
+     <button data-calc="(">(</button><button data-calc=")">)</button><button data-calc="π">π</button><button data-calc="e">e</button><button data-calc="^">xʸ</button>
+     <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="/">÷</button><button data-calc="!">x!</button>
+     <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="*">×</button><button data-calc="Ans">Ans</button>
+     <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="-">−</button><button data-calc="%">%</button>
+     <button data-calc="0">0</button><button data-calc=".">.</button><button data-calc="±">±</button><button data-calc="+">+</button><button id="calcEquals" class="primary">=</button>
+    </div><div class="calc-bottom"><span id="calcStatus">Ready • Keyboard input supported</span><button id="calcCopy" class="ghost">Copy result</button></div>
+   </div>
+   <div class="calc-guide"><h3>Casio key guide</h3><div class="module-grid"><div class="module"><b>SHIFT</b><p>Accesses the secondary function printed above a key, such as inverse trigonometry on many models.</p></div><div class="module"><b>MODE / SETUP</b><p>Choose calculation mode and angle unit. Match DEG or RAD to the question before using trigonometry.</p></div><div class="module"><b>Ans</b><p>Recalls the previous answer so you can continue a multi-step calculation.</p></div><div class="module"><b>×10ˣ / EXP</b><p>Enters scientific notation. For example, 3.2 × 10⁵ is entered as 3.2 EXP 5 on many Casio models.</p></div></div>
+    <details><summary>Worked examples to practise</summary><p><b>Percentage:</b> 15% of 240 = 240 × 15 ÷ 100 = 36.</p><p><b>Scientific notation:</b> 3.2 × 10⁵ = 320000. Use the EXP key on a physical calculator.</p><p><b>Physics:</b> If u = 4 m/s, v = 16 m/s and t = 3 s, then a = (v − u) ÷ t = 4 m/s².</p><p><b>Chemistry:</b> For 10 g with molar mass 20 g/mol, n = m/M = 0.5 mol.</p><p class="note">Factorials are supported for non-negative integers up to 170. Trigonometric functions use the selected angle unit. Some advanced functions and matrix/statistical modes on physical Casio models are not included yet.</p></details>
+   </div>
+  </section>
+\n  <section class="card s12" id="dailyLesson">
    <div class="row"><h2>Daily lesson studio</h2><span class="tag" id="lessonCount">Loading lessons…</span></div>
    <p class="note">Original topic explanations, key definitions and practice CBT questions. Choose a day and session, study the notes, then add its cards and questions to your saved revision tools.</p>
    <div class="split">
@@ -598,7 +620,24 @@ $("lessonAddCBT").onclick=()=>{
  save();renderBank();renderCourses();$("lessonStatus").textContent=added+" CBT questions added to the question bank from "+l.title+".";
 };
 
-async function init(){
+
+// Scientific calculator: safe recursive-descent parser (no eval/Function).
+let calcText="",calcAns=0,calcDegrees=true,calcShift=false;
+const calcExpr=$("calcExpression"),calcOut=$("calcOutput"),calcStatus=$("calcStatus");
+function calcDisplay(){calcExpr.textContent=calcText||"0";$("calcMode").textContent=calcDegrees?"DEG":"RAD";$("calcAngle").textContent=calcDegrees?"DEG":"RAD";$("calcShift").textContent="SHIFT: "+(calcShift?"ON":"OFF");}
+function calcTokenize(s){const re=/\\s*([0-9]+(?:\\.[0-9]*)?(?:e[+-]?\\d+)?|\\.[0-9]+|[A-Za-z]+|π|[()+*/^!,%−-])/gy;let a=[],p=0;while(p<s.length){re.lastIndex=p;const m=re.exec(s);if(!m)throw Error("Check the expression near: "+s.slice(p,p+8));a.push(m[1]);p=re.lastIndex;}return a;}
+function calcEvaluate(source){let t=calcTokenize(source.replace(/×/g,"*").replace(/÷/g,"/")),i=0;const peek=()=>t[i],take=()=>t[i++];const angle=x=>calcDegrees?x*Math.PI/180:x;const unangle=x=>calcDegrees?x*180/Math.PI:x;
+ function primary(){let x=peek();if(x==="+"||x==="-"||x==="−"){take();let v=primary();return x==="+"?v:-v;}if(x==="("){take();let v=expr();if(take()!==")")throw Error("Missing closing bracket");return v;}if(x==="π"){take();return Math.PI;}if(x==="e"){take();return Math.E;}if(x==="Ans"){take();return calcAns;}if(/^\\d/.test(x||"")||/^\\./.test(x||"")){take();return Number(x);}if(/^[A-Za-z]+$/.test(x||"")){take();if(take()!=="(")throw Error("Use "+x+"(value)");let v=expr();if(take()!==")")throw Error("Missing ) after "+x);switch(x){case"sin":return Math.sin(angle(v));case"cos":return Math.cos(angle(v));case"tan":if(Math.abs(Math.cos(angle(v)))<1e-12)throw Error("Tangent is undefined at this angle");return Math.tan(angle(v));case"asin":return unangle(Math.asin(v));case"acos":return unangle(Math.acos(v));case"atan":return unangle(Math.atan(v));case"sqrt":if(v<0)throw Error("Square root needs a non-negative value");return Math.sqrt(v);case"log":if(v<=0)throw Error("log needs a positive value");return Math.log10(v);case"ln":if(v<=0)throw Error("ln needs a positive value");return Math.log(v);case"abs":return Math.abs(v);default:throw Error("Unknown function: "+x);}}throw Error("Unexpected input: "+x);}
+ function postfix(){let v=primary();while(peek()==="!"||peek()==="%"){let op=take();if(op==="!"){if(v<0||!Number.isInteger(v)||v>170)throw Error("Factorial requires an integer from 0 to 170");let z=1;for(let k=2;k<=v;k++)z*=k;v=z;}else v/=100;}return v;}
+ function power(){let v=postfix();if(peek()==="^"){take();v=Math.pow(v,power());}return v;}
+ function term(){let v=power();while(peek()==="*"||peek()==="/"){let op=take(),b=power();v=op==="*"?v*b:v/b;}return v;}
+ function expr(){let v=term();while(peek()==="+"||peek()==="-"){let op=take(),b=term();v=op==="+"?v+b:v-b;}return v;}
+ let v=expr();if(i<t.length)throw Error("Unexpected input: "+peek());if(!Number.isFinite(v))throw Error("Result is outside the calculator range");return v;}
+function calcRun(){try{let v=calcEvaluate(calcText);calcAns=v;calcOut.textContent=Number(v.toPrecision(12)).toString();calcStatus.textContent="Calculated • Ans updated";}catch(e){calcOut.textContent="Error";calcStatus.textContent=e.message;}}
+document.querySelectorAll("[data-calc]").forEach(b=>b.addEventListener("click",()=>{let v=b.dataset.calc;if(v==="±"){calcText=calcText.startsWith("-")?calcText.slice(1):"-("+calcText+")";}else if(v==="^2"){calcText+="^2";}else calcText+=v;calcDisplay();}));
+$("calcAngle").onclick=()=>{calcDegrees=!calcDegrees;calcDisplay();calcStatus.textContent="Angle unit changed. Match your question.";};$("calcShift").onclick=()=>{calcShift=!calcShift;calcStatus.textContent=calcShift?"SHIFT functions: use inverse trig keys.":"SHIFT off.";calcDisplay();};$("calcClear").onclick=()=>{calcText="";calcOut.textContent="0";calcStatus.textContent="Cleared";calcDisplay();};$("calcDelete").onclick=()=>{calcText=calcText.slice(0,-1);calcDisplay();};$("calcEquals").onclick=calcRun;$("calcCopy").onclick=()=>{navigator.clipboard?.writeText(calcOut.textContent).then(()=>calcStatus.textContent="Result copied").catch(()=>calcStatus.textContent="Copy unavailable");};
+document.addEventListener("keydown",e=>{if(!document.querySelector("#scientificCalc:hover"))return;if(/^[0-9.]$/.test(e.key)||"+-*/^()%!".includes(e.key)){calcText+=e.key;calcDisplay();}else if(e.key==="Enter"||e.key==="="){e.preventDefault();calcRun();}else if(e.key==="Backspace"){calcText=calcText.slice(0,-1);calcDisplay();}else if(e.key==="Escape"){$("calcClear").click();}});calcDisplay();
+\nasync function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
  fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadStudyLessons();await loadBuiltInCatalogue();await renderPdfList();showClock();
 }
