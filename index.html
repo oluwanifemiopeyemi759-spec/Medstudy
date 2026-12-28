@@ -48,6 +48,21 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 @media(max-width:980px){.app-rail{width:205px}.app-rail nav a{font-size:12px;padding:10px}.app-rail nav a span{display:inline}main{margin-left:205px;padding:22px 18px 45px}.quick-launch{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-art{right:0;width:36%}}
 @media(max-width:680px){.app-rail{position:sticky;inset:0 0 auto;width:100%;height:auto;padding:8px 10px;display:block;border-right:0;border-bottom:1px solid #17375d}.rail-brand{display:flex;align-items:center;gap:8px;text-align:left;padding:0 0 7px}.brand-mark{width:34px;height:34px;border-radius:10px;font-size:20px;margin:0}.brand-name{font-size:16px}.rail-brand .sub{display:none}.app-rail nav{display:flex;flex-direction:row;gap:5px;overflow-x:auto;padding:3px 0}.app-rail nav a{flex:0 0 auto;padding:7px 10px;font-size:11px;gap:6px}.app-rail nav a:first-letter{font-size:14px}.rail-premium,.rail-profile{display:none}.app-rail #connection{display:none}main{margin:0;padding:16px 12px 38px}.hero{margin-bottom:15px}.hero h1{font-size:27px}.hero .actions{width:100%}.welcome-banner{min-height:205px;padding:21px 17px}.welcome-copy{max-width:76%}.welcome-copy h2{font-size:26px}.welcome-copy p{font-size:12px}.welcome-art{width:30%;right:-2%;opacity:.55}.medical-symbol{font-size:62px}.cap{display:none}.quick-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-launch a{padding:11px}.quick-launch a:last-child{grid-column:span 2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.section-kicker{font-size:9px}.section-kicker span{display:none}.card{padding:14px}.s8,.s4,.s6{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.cbt-config{background:linear-gradient(145deg,#0c2140,#071326);border-color:#1761a5}
+.cbt-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border:1px solid #1d4e7f;border-radius:14px;background:#07172b}
+.cbt-clock{text-align:right;min-width:120px}.cbt-clock strong{display:block;font-size:30px;line-height:1.15;color:#62d5ff;font-variant-numeric:tabular-nums}
+.cbt-progress{height:6px;background:#112b49;border-radius:99px;overflow:hidden;margin-top:9px}.cbt-progress i{height:100%;width:0;display:block;background:linear-gradient(90deg,#087dff,#27c9ff);transition:width .2s}
+.cbt-question{font-size:18px;line-height:1.6;font-weight:700;margin:15px 0}.cbt-options{display:grid;gap:9px}
+.cbt-option{width:100%;min-height:48px;text-align:left;white-space:normal;background:#091a30;border-color:#1c446e;padding:12px 14px;border-radius:12px}
+.cbt-option.selected{background:#083a70;border-color:#3ebcff;box-shadow:inset 3px 0 #35baff}
+.cbt-nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.cbt-nav-grid button{min-height:36px;padding:5px;font-size:12px;background:#09182b;border-color:#1b4167}
+.cbt-nav-grid button.answered{background:#07539a;border-color:#35baff}.cbt-nav-grid button.current{outline:2px solid #f0ce74;outline-offset:1px}
+.bio-diagram-module{border-color:#1761a5;background:linear-gradient(145deg,#0b2140,#071326)}
+.bio-diagram-card{padding:13px;border:1px solid #1e4772;border-radius:14px;background:#061426}
+.bio-diagram-card h3{font-size:17px}.bio-diagram-svg{width:100%;display:grid;place-items:center;overflow:hidden}
+.bio-diagram-svg svg{width:min(100%,540px);height:auto;display:block;max-height:340px}
+@media(max-width:560px){.cbt-topbar{align-items:flex-start}.cbt-clock strong{font-size:25px}.cbt-question{font-size:16px}.cbt-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 
 
@@ -252,6 +267,14 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
      <div class="actions" style="margin-top:8px"><button class="danger" id="flashAgain">Review again</button><button class="primary" id="flashKnown">I know this</button><button class="ghost" id="closeFlash">Close review</button></div>
     </div>
     <div id="flashList" style="margin-top:12px"></div>
+   <div id="bioDiagramModule" class="card bio-diagram-module hidden" style="margin-top:14px">
+     <div class="row"><div><span class="eyebrow">BIO 101 • VISUAL REVISION</span><h3 style="margin:4px 0">Biology diagram flashcards</h3></div><span class="tag">BIO 101 only</span></div>
+     <p class="note">Study the numbered diagram, name each structure from memory, then reveal the labelled key and explanation.</p>
+     <div class="row" style="margin:9px 0"><button id="bioDiagramPrev" class="ghost">← Previous</button><span id="bioDiagramPosition" class="tag">Diagram 1 of 8</span><button id="bioDiagramNext" class="ghost">Next →</button></div>
+     <div class="bio-diagram-card"><h3 id="bioDiagramTitle">Animal cell</h3><p id="bioDiagramPrompt" class="note"></p><div id="bioDiagramSvg" class="bio-diagram-svg"></div></div>
+     <div class="actions" style="margin-top:10px"><button id="bioDiagramReveal" class="primary">Reveal labels and answers</button></div>
+     <div id="bioDiagramAnswer" class="result hidden" style="max-height:none;margin-top:10px"></div>
+    </div>
    </div>
 
    <div id="questionTab" class="hidden">
@@ -265,16 +288,38 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    </div>
 
    <div id="quizTab" class="hidden">
-    <div class="split">
-     <div><label class="label" for="quizCourse">Choose course</label><select class="field" id="quizCourse"></select></div>
-     <div><label class="label" for="quizMode">Question order</label><select class="field" id="quizMode"><option value="random">Random</option><option value="order">In order</option></select></div>
+    <div class="cbt-config card">
+     <div class="row"><h3>Strict timed CBT examination</h3><span class="tag">Answers locked until submission</span></div>
+     <div class="split">
+      <div><label class="label" for="cbtCourse">Course</label><select class="field" id="cbtCourse"><option value="ALL">All 8 theory courses</option><option>MTH 101</option><option>GST 101</option><option>GST 103</option><option>ENT 101</option><option>CHM 101</option><option>PHY 101</option><option>CSC 101</option><option>BIO 101</option></select></div>
+      <div><label class="label" for="cbtQuestionCount">Number of questions</label><select class="field" id="cbtQuestionCount"><option value="20">20 questions</option><option value="40" selected>40 questions</option><option value="60">60 questions</option><option value="100">100 questions</option><option value="200">200 questions</option><option value="all">All available for this course</option></select></div>
+     </div>
+     <div class="split" style="margin-top:9px">
+      <div><label class="label" for="cbtDuration">Time allowed</label><select class="field" id="cbtDuration"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div>
+      <div><label class="label" for="cbtOrder">Question order</label><select class="field" id="cbtOrder"><option value="random">Randomised</option><option value="order">Bank order</option></select></div>
+     </div>
+     <div class="actions" style="margin-top:12px"><button class="primary" id="cbtStart">Start examination</button><span class="note" id="cbtPoolCount">Loading validated question bank…</span></div>
+     <p class="note" style="margin:8px 0 0">Correct options and explanations remain hidden during the exam. Move between questions and change answers until you submit. Reaching zero time submits automatically.</p>
     </div>
-    <div class="actions" style="margin-top:9px"><button class="primary" id="startQuiz">Start self-test</button><span class="note" id="quizStatus">Add your questions to create a test.</span></div>
-    <div id="quizBox" class="hidden" style="margin-top:12px">
-     <div class="tag" id="quizPosition"></div><div class="result" id="quizPrompt"></div>
-     <button class="secondary" id="showQuizAnswer">Show expected answer</button><div class="result hidden" id="quizAnswer"></div>
-     <div class="actions" id="quizOptions" style="margin-top:8px"></div><div class="result hidden" id="quizFeedback" aria-live="polite"></div>
-     <div class="actions" style="margin-top:8px"><button class="primary" id="markCorrect">I got it</button><button class="danger" id="markWrong">Need to revise</button><button class="ghost" id="nextQuiz">Next question</button></div>
+    <div id="cbtExam" class="hidden" style="margin-top:14px">
+     <div class="cbt-topbar"><div><span class="note" id="cbtCourseLabel"></span><div class="tag" id="cbtPosition">Question 1</div></div><div class="cbt-clock"><span class="note">TIME REMAINING</span><strong id="cbtTimer">60:00</strong></div></div>
+     <div class="cbt-progress"><i id="cbtProgressBar"></i></div>
+     <div class="card" style="margin-top:12px">
+      <div class="row"><span class="tag" id="cbtTopic">Course question</span><span class="note" id="cbtAnswered">0 answered</span></div>
+      <div id="cbtPrompt" class="cbt-question"></div><div id="cbtOptions" class="cbt-options"></div>
+      <div class="row" style="margin-top:13px"><button id="cbtPrev" class="ghost">← Previous</button><button id="cbtNext" class="primary">Next →</button></div>
+     </div>
+     <div class="card" style="margin-top:12px"><div class="row"><h3>Question navigator</h3><span class="note">Blue = answered • gold outline = current</span></div><div id="cbtNavGrid" class="cbt-nav-grid"></div>
+      <div class="actions" style="margin-top:13px"><button id="cbtSubmit" class="danger">Submit final answers</button><span class="note">Unanswered questions receive zero.</span></div>
+     </div>
+    </div>
+    <div id="cbtResult" class="hidden" style="margin-top:14px">
+     <div class="card"><div class="row"><h3>Examination result</h3><span class="tag">Attempt completed</span></div>
+      <div class="stats" style="margin-top:10px">
+       <div class="stat"><strong id="cbtScore">0/40</strong><small>Correct answers</small></div><div class="stat"><strong id="cbtPercent">0%</strong><small>Score</small></div><div class="stat"><strong id="cbtUnanswered">0</strong><small>Unanswered</small></div><div class="stat"><strong id="cbtTimeUsed">00:00</strong><small>Time used</small></div>
+      </div><p class="note" id="cbtResultMessage"></p><button id="cbtNewExam" class="primary">Start another examination</button>
+     </div>
+     <div class="card" style="margin-top:12px"><h3>Answer review and explanations</h3><div id="cbtReview"></div></div>
     </div>
    </div>
 
@@ -385,7 +430,7 @@ function renderDayGrid(){
 }
 function fillCourseSelects(){
  const opts=COURSES.map(c=>`<option>${c}</option>`).join("");
- ["notesCourse","flashCourse","bankCourse","quizCourse"].forEach(id=>$(id).innerHTML=opts);
+ ["notesCourse","flashCourse","bankCourse"].forEach(id=>$(id).innerHTML=opts);
  $("notesCourse").insertAdjacentHTML("afterbegin",'<option value="ALL">General notes</option>');
  $("notesCourse").value=state.notesCourse||"ALL";
 }
