@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "Original revision lessons authored for MedStudy using the uploaded FUOYE first-semester course outline and supporting study materials. Confirm lecturer-specific emphasis with class notes.",
+  "version": 2,
+  "note": "Original revision lessons for the FUOYE first-semester study plan. These are structured learning notes and original practice questions; check lecturer emphasis and prescribed texts against class materials.",
   "lessons": [
     {
       "day": 1,
@@ -586,6 +586,608 @@
           ],
           3,
           "Species is more specific than family, class or kingdom."
+        ]
+      ]
+    },
+    {
+      "day": 5,
+      "session": 0,
+      "course": "PHY 101",
+      "title": "Kinematics: describing motion",
+      "overview": "Kinematics describes how objects move without first examining the forces responsible. Motion is measured relative to a chosen reference point and described using distance, displacement, speed, velocity and acceleration.",
+      "definitions": [
+        [
+          "Motion",
+          "A change in the position of an object relative to a reference point over time."
+        ],
+        [
+          "Distance",
+          "The total length of the actual path travelled; it is a scalar quantity."
+        ],
+        [
+          "Displacement",
+          "The straight-line change in position from initial to final point, with direction; it is a vector."
+        ],
+        [
+          "Speed",
+          "Rate of change of distance with time: speed = distance ÷ time."
+        ],
+        [
+          "Velocity",
+          "Rate of change of displacement with time; it has magnitude and direction."
+        ],
+        [
+          "Acceleration",
+          "Rate of change of velocity with time: a = (v − u) ÷ t."
+        ]
+      ],
+      "points": [
+        "SI unit of distance and displacement: metre (m); speed and velocity: m s⁻¹; acceleration: m s⁻².",
+        "Average speed = total distance ÷ total time. Average velocity = total displacement ÷ total time.",
+        "A body can travel a non-zero distance and have zero displacement if it returns to its starting point.",
+        "For constant acceleration: v = u + at; s = ut + ½at²; v² = u² + 2as. Check that the symbols and units are consistent."
+      ],
+      "questions": [
+        [
+          "A student walks 10 m east and then 10 m west. What is the total distance?",
+          "20 m",
+          [
+            "0 m",
+            "10 m",
+            "20 m",
+            "−20 m"
+          ],
+          2,
+          "Distance adds the lengths of both parts of the journey."
+        ],
+        [
+          "Which quantity includes direction?",
+          "Displacement",
+          [
+            "Distance",
+            "Speed",
+            "Time",
+            "Displacement"
+          ],
+          3,
+          "Displacement is a vector; distance is a scalar."
+        ],
+        [
+          "A velocity changes from 4 m/s to 16 m/s in 3 s. Find the average acceleration.",
+          "4 m/s²",
+          [
+            "3 m/s²",
+            "4 m/s²",
+            "6 m/s²",
+            "12 m/s²"
+          ],
+          1,
+          "a = (v − u)/t = (16 − 4)/3 = 4 m/s²."
+        ]
+      ]
+    },
+    {
+      "day": 5,
+      "session": 1,
+      "course": "CSC 101",
+      "title": "Introduction to computers and computer components",
+      "overview": "A computer accepts data, processes it according to instructions, stores information and produces output. Understanding its components helps distinguish hardware, software and the roles of input, processing, storage and output.",
+      "definitions": [
+        [
+          "Computer",
+          "An electronic programmable device that accepts data, processes it under instructions, stores it and produces information."
+        ],
+        [
+          "Data",
+          "Raw facts or figures that have not yet been organised into meaningful information."
+        ],
+        [
+          "Information",
+          "Data that has been processed or organised so it is meaningful to a user."
+        ],
+        [
+          "Hardware",
+          "The physical parts of a computer that can be seen and touched."
+        ],
+        [
+          "Software",
+          "Programs and instructions that direct computer hardware to perform tasks."
+        ],
+        [
+          "CPU",
+          "The central processing unit; it executes instructions and coordinates computer operations."
+        ]
+      ],
+      "points": [
+        "The basic information-processing cycle is input → processing → output, with storage supporting the cycle.",
+        "Input devices include keyboard, mouse and scanner; output devices include monitor, printer and speakers.",
+        "The CPU includes the control unit and arithmetic logic unit; registers provide very fast internal storage.",
+        "RAM is volatile main memory; information in RAM is normally lost when power is removed. Secondary storage retains data."
+      ],
+      "questions": [
+        [
+          "Which component is primarily responsible for executing program instructions?",
+          "CPU",
+          [
+            "Monitor",
+            "CPU",
+            "Keyboard",
+            "Printer"
+          ],
+          1,
+          "The CPU processes instructions and coordinates operations."
+        ],
+        [
+          "Which is an example of an output device?",
+          "Monitor",
+          [
+            "Mouse",
+            "Scanner",
+            "Monitor",
+            "Keyboard"
+          ],
+          2,
+          "A monitor presents visual output to the user."
+        ],
+        [
+          "What happens to ordinary RAM contents when power is switched off?",
+          "They are lost",
+          [
+            "They are permanently saved",
+            "They are lost",
+            "They become ROM",
+            "They print automatically"
+          ],
+          1,
+          "RAM is volatile memory."
+        ]
+      ]
+    },
+    {
+      "day": 6,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Mathematical induction",
+      "overview": "Mathematical induction is a proof method used to establish statements for every natural number from a starting value onward. A proof has a base case and an inductive step.",
+      "definitions": [
+        [
+          "Mathematical induction",
+          "A method of proof that establishes a base case and shows that truth at one integer implies truth at the next."
+        ],
+        [
+          "Base case",
+          "The initial value, often n = 1 or n = 0, for which the statement is checked directly."
+        ],
+        [
+          "Inductive hypothesis",
+          "The temporary assumption that a statement P(k) is true for an arbitrary integer k in the required range."
+        ],
+        [
+          "Inductive step",
+          "The demonstration that assuming P(k) leads to P(k+1)."
+        ]
+      ],
+      "points": [
+        "Write the proposition clearly as P(n).",
+        "Check the exact starting value before using the inductive hypothesis.",
+        "In the inductive step, assume P(k), then use algebra to prove P(k+1).",
+        "Conclude that the statement holds for all integers in the stated range; do not skip the conclusion."
+      ],
+      "questions": [
+        [
+          "What is checked first in an induction proof?",
+          "The base case",
+          [
+            "The largest value",
+            "The base case",
+            "A random value",
+            "The final answer only"
+          ],
+          1,
+          "The proof must establish the starting case."
+        ],
+        [
+          "The inductive hypothesis assumes that…",
+          "P(k) is true",
+          [
+            "P(k+1) is false",
+            "P(k) is true",
+            "Every real number is true",
+            "The conclusion is unnecessary"
+          ],
+          1,
+          "The hypothesis assumes the statement at an arbitrary integer k."
+        ],
+        [
+          "The inductive step aims to prove…",
+          "P(k) implies P(k+1)",
+          [
+            "P(k) implies P(0)",
+            "P(1) is false",
+            "Only one example works",
+            "No base case is needed"
+          ],
+          0,
+          "The step links one case to its successor."
+        ]
+      ]
+    },
+    {
+      "day": 6,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "States of matter and changes of state",
+      "overview": "Matter commonly occurs as solid, liquid or gas. The state depends on particle arrangement, movement and the balance between particle attractions and kinetic energy.",
+      "definitions": [
+        [
+          "Matter",
+          "Anything that has mass and occupies space."
+        ],
+        [
+          "Solid",
+          "A state with a definite shape and volume; particles are closely packed and mainly vibrate about fixed positions."
+        ],
+        [
+          "Liquid",
+          "A state with definite volume but no fixed shape; particles remain close but can move past one another."
+        ],
+        [
+          "Gas",
+          "A state with neither fixed shape nor fixed volume; particles are widely spaced and move freely."
+        ],
+        [
+          "Melting",
+          "The change from solid to liquid when sufficient energy is absorbed."
+        ],
+        [
+          "Vaporisation",
+          "The change from liquid to gas; it includes evaporation and boiling."
+        ]
+      ],
+      "points": [
+        "Melting, vaporisation and sublimation absorb heat; freezing, condensation and deposition release heat.",
+        "During a pure substance's phase change at constant pressure, temperature remains constant while latent heat is transferred.",
+        "Evaporation occurs at the surface and can occur below boiling point; boiling occurs throughout the liquid at its boiling point.",
+        "Heating generally increases average particle kinetic energy, while phase changes also involve changes in particle separation and potential energy."
+      ],
+      "questions": [
+        [
+          "Which state has a fixed volume but takes the shape of its container?",
+          "Liquid",
+          [
+            "Solid",
+            "Liquid",
+            "Gas",
+            "Plasma only"
+          ],
+          1,
+          "A liquid flows but is not easily compressed."
+        ],
+        [
+          "The change from gas to liquid is called…",
+          "Condensation",
+          [
+            "Melting",
+            "Sublimation",
+            "Condensation",
+            "Freezing"
+          ],
+          2,
+          "Condensation releases energy as particles come closer together."
+        ],
+        [
+          "Evaporation can occur…",
+          "At the surface below boiling point",
+          [
+            "Only at boiling point",
+            "Only inside the liquid",
+            "At the surface below boiling point",
+            "Only below 0°C"
+          ],
+          2,
+          "Evaporation occurs at the surface over a range of temperatures."
+        ]
+      ]
+    },
+    {
+      "day": 7,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Cell biology: structure and function",
+      "overview": "The cell is the basic structural and functional unit of life. Cell structures carry out specialised tasks that collectively support metabolism, growth, response and reproduction.",
+      "definitions": [
+        [
+          "Cell",
+          "The smallest unit capable of carrying out the basic activities of life."
+        ],
+        [
+          "Plasma membrane",
+          "A selectively permeable boundary that regulates movement of substances into and out of a cell."
+        ],
+        [
+          "Cytoplasm",
+          "The material inside the cell membrane, excluding the nucleus in eukaryotic cells, where many reactions occur."
+        ],
+        [
+          "Nucleus",
+          "A membrane-bound organelle in eukaryotic cells that contains most of the cell's genetic material."
+        ],
+        [
+          "Mitochondrion",
+          "An organelle where much of aerobic cellular respiration and ATP production occurs."
+        ],
+        [
+          "Ribosome",
+          "A cellular structure that synthesises proteins."
+        ]
+      ],
+      "points": [
+        "Prokaryotic cells lack a membrane-bound nucleus; eukaryotic cells possess one.",
+        "Plant cells typically have a cellulose cell wall, chloroplasts in photosynthetic tissues and a large central vacuole.",
+        "The cell membrane is selectively permeable, not an open barrier.",
+        "Structure relates to function: ribosomes make proteins; mitochondria support ATP production; chloroplasts capture light energy."
+      ],
+      "questions": [
+        [
+          "Which structure is the main site of protein synthesis?",
+          "Ribosome",
+          [
+            "Nucleus",
+            "Ribosome",
+            "Vacuole",
+            "Cell wall"
+          ],
+          1,
+          "Ribosomes assemble amino acids into proteins."
+        ],
+        [
+          "A major feature of prokaryotic cells is that they…",
+          "Lack a membrane-bound nucleus",
+          [
+            "Have a membrane-bound nucleus",
+            "Lack a membrane-bound nucleus",
+            "Always contain chloroplasts",
+            "Have no genetic material"
+          ],
+          1,
+          "Their genetic material is not enclosed in a nucleus."
+        ],
+        [
+          "Which organelle is strongly associated with aerobic ATP production?",
+          "Mitochondrion",
+          [
+            "Mitochondrion",
+            "Ribosome",
+            "Golgi apparatus",
+            "Cell wall"
+          ],
+          0,
+          "Mitochondria are major sites of aerobic respiration."
+        ]
+      ]
+    },
+    {
+      "day": 7,
+      "session": 1,
+      "course": "ENT 101",
+      "title": "Entrepreneurship: meaning, value and basic concepts",
+      "overview": "Entrepreneurship involves identifying opportunities, organising resources and creating value through a venture or initiative. It includes creativity, planning, responsible risk management and learning from results.",
+      "definitions": [
+        [
+          "Entrepreneurship",
+          "The process of identifying an opportunity and organising resources to create value through a new or improved venture."
+        ],
+        [
+          "Entrepreneur",
+          "A person who organises resources and takes responsibility for developing and managing a venture."
+        ],
+        [
+          "Innovation",
+          "The practical introduction of a new or significantly improved product, service, process or approach."
+        ],
+        [
+          "Business opportunity",
+          "A need or problem for which a feasible product or service may create value."
+        ],
+        [
+          "Business plan",
+          "A structured document describing a venture's goals, customers, operations, resources and financial expectations."
+        ],
+        [
+          "Risk management",
+          "The process of identifying, assessing and responding to uncertainty that may affect objectives."
+        ]
+      ],
+      "points": [
+        "A useful idea should solve a real problem for an identifiable group of people.",
+        "Entrepreneurs assess customer needs, available resources, costs, competition and possible risks.",
+        "Innovation can improve an existing service; it does not always require inventing something completely new.",
+        "Ethical conduct, record keeping and customer feedback support long-term sustainability."
+      ],
+      "questions": [
+        [
+          "Entrepreneurship mainly involves…",
+          "Creating value by organising resources around an opportunity",
+          [
+            "Avoiding every form of planning",
+            "Creating value by organising resources around an opportunity",
+            "Copying without improvement",
+            "Spending without records"
+          ],
+          1,
+          "Entrepreneurship combines opportunity recognition, resources and value creation."
+        ],
+        [
+          "Which document outlines goals, customers and resources for a venture?",
+          "Business plan",
+          [
+            "Receipt",
+            "Business plan",
+            "Timetable",
+            "Inventory label"
+          ],
+          1,
+          "A business plan explains how the venture is expected to operate."
+        ],
+        [
+          "Innovation can include…",
+          "Improving an existing service",
+          [
+            "Only inventing a machine",
+            "Improving an existing service",
+            "Avoiding customer feedback",
+            "Removing quality checks"
+          ],
+          1,
+          "Innovation includes meaningful improvements to existing products and processes."
+        ]
+      ]
+    },
+    {
+      "day": 8,
+      "session": 0,
+      "course": "CHM 101",
+      "title": "The mole concept and amount of substance",
+      "overview": "The mole links the microscopic number of particles to measurable amounts in the laboratory. Balanced equations and molar mass allow quantities of reactants and products to be calculated.",
+      "definitions": [
+        [
+          "Mole",
+          "The SI unit for amount of substance; one mole contains exactly 6.02214076 × 10²³ specified entities."
+        ],
+        [
+          "Avogadro constant",
+          "The number of specified entities per mole, approximately 6.022 × 10²³ mol⁻¹."
+        ],
+        [
+          "Molar mass",
+          "The mass of one mole of a substance, commonly expressed in g mol⁻¹."
+        ],
+        [
+          "Relative molecular mass (Mr)",
+          "The sum of the relative atomic masses of the atoms shown in a molecular formula; it has no unit."
+        ],
+        [
+          "Stoichiometry",
+          "The quantitative relationship between reactants and products in a balanced chemical equation."
+        ]
+      ],
+      "points": [
+        "Number of particles N = amount n × Avogadro constant NA.",
+        "Mass m = amount n × molar mass M; therefore n = m/M.",
+        "Always balance a chemical equation before using its coefficients as mole ratios.",
+        "For a solution, concentration c = amount n ÷ volume V, with V in dm³ for mol dm⁻³.",
+        "Worked example: 18 g of water has n = 18/18 = 1 mol, using M(H₂O) ≈ 18 g mol⁻¹."
+      ],
+      "questions": [
+        [
+          "Approximately how many entities are in one mole?",
+          "6.022 × 10²³",
+          [
+            "6.022 × 10²",
+            "6.022 × 10²³",
+            "3.00 × 10⁸",
+            "1.00 × 10⁻³"
+          ],
+          1,
+          "This is the Avogadro constant expressed per mole."
+        ],
+        [
+          "How many moles are in 10 g of a substance with molar mass 20 g mol⁻¹?",
+          "0.5 mol",
+          [
+            "2 mol",
+            "0.5 mol",
+            "10 mol",
+            "200 mol"
+          ],
+          1,
+          "n = m/M = 10/20 = 0.5 mol."
+        ],
+        [
+          "Why must an equation be balanced before stoichiometric calculations?",
+          "Its coefficients give correct mole ratios",
+          [
+            "To change the products",
+            "Its coefficients give correct mole ratios",
+            "To remove units",
+            "To make all coefficients equal"
+          ],
+          1,
+          "Balanced coefficients represent the conserved atom ratios."
+        ]
+      ]
+    },
+    {
+      "day": 8,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Motion in one dimension and motion graphs",
+      "overview": "One-dimensional motion takes place along a straight line. Position-time and velocity-time graphs provide visual ways to interpret displacement, velocity and acceleration.",
+      "definitions": [
+        [
+          "Position-time graph",
+          "A graph showing an object's position relative to time; its gradient gives velocity."
+        ],
+        [
+          "Velocity-time graph",
+          "A graph showing velocity relative to time; its gradient gives acceleration and signed area gives displacement."
+        ],
+        [
+          "Uniform velocity",
+          "Motion in which velocity remains constant in both magnitude and direction."
+        ],
+        [
+          "Uniform acceleration",
+          "Motion in which velocity changes by equal amounts in equal time intervals."
+        ],
+        [
+          "Free fall",
+          "Motion under the influence of gravity alone, when air resistance is neglected."
+        ]
+      ],
+      "points": [
+        "A horizontal position-time graph represents rest; a straight sloping line represents constant velocity.",
+        "A steeper position-time gradient means a greater velocity; a negative gradient indicates motion in the negative direction.",
+        "A horizontal velocity-time graph represents constant velocity; a straight sloping line represents constant acceleration.",
+        "The area under a velocity-time graph gives displacement, including sign.",
+        "Near Earth's surface, gravitational acceleration is approximately 9.8 m s⁻² downward, subject to the chosen sign convention."
+      ],
+      "questions": [
+        [
+          "The gradient of a position-time graph represents…",
+          "Velocity",
+          [
+            "Acceleration",
+            "Velocity",
+            "Force",
+            "Momentum"
+          ],
+          1,
+          "Gradient is change in position divided by change in time."
+        ],
+        [
+          "The area under a velocity-time graph represents…",
+          "Displacement",
+          [
+            "Acceleration",
+            "Speed only",
+            "Displacement",
+            "Mass"
+          ],
+          2,
+          "Signed area accumulates velocity over time to give displacement."
+        ],
+        [
+          "A horizontal line on a velocity-time graph indicates…",
+          "Constant velocity",
+          [
+            "Constant acceleration greater than zero",
+            "Constant velocity",
+            "Increasing velocity",
+            "The object must be at rest"
+          ],
+          1,
+          "Velocity remains unchanged; it is at rest only if the line is at zero."
         ]
       ]
     }
