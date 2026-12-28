@@ -1,0 +1,18 @@
+{
+  "name": "MedStudy V6 \u2014 Premium Nursing Study Centre",
+  "short_name": "MedStudy V6",
+  "description": "A local-first Nursing study workspace with a 35-day mission, PDF library, revision tools and AI tutor.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030914",
+  "theme_color": "#030914",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

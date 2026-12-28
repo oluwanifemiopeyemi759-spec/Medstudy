@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071923">
+<title>MedStudy V6 | Premium Nursing Study Centre</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#071923;--panel:#102631;--panel2:#163440;--line:#28505a;--text:#edf8f8;--muted:#a6c0c4;--teal:#56d6c2;--blue:#72b8ff;--gold:#f3cb75;--red:#ff9292;--shadow:0 12px 30px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0%,#174b4c66,transparent 30%),linear-gradient(145deg,#06151e,#0b2630 52%,#071923);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#071923ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(14px,calc((100% - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:900;letter-spacing:.5px}.brand span{color:var(--teal)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.2px}
+nav{display:flex;gap:6px;overflow:auto;max-width:100%;padding:3px 0}nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:7px 10px;border:1px solid transparent;border-radius:9px;font-size:12px}nav a:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
+main{max-width:1240px;margin:auto;padding:22px 16px 55px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:12px 0 18px}h1{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}.muted,.note{color:var(--muted)}.note{font-size:12px}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(155deg,#112b35,#0d222c);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0;box-shadow:var(--shadow)}.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s12{grid-column:span 12}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#153540;border:1px solid var(--line);border-radius:12px;padding:12px}.stat strong{display:block;font-size:25px}.stat small{color:var(--muted)}
+.bar{height:10px;background:#203c46;border-radius:30px;overflow:hidden;margin:11px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .25s}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #35616a;background:#1b414c;color:var(--text);padding:9px 13px;border-radius:10px}button:hover{filter:brightness(1.13)}button.primary{background:#087f80;border-color:#34b9aa}button.secondary{background:#23475b}button.ghost{background:transparent}button.danger{background:#46252d;border-color:#80505a}button:disabled{opacity:.45;cursor:not-allowed}
+.field{width:100%;background:#081b24;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}textarea.field{min-height:110px;resize:vertical}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tag,.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:40px;padding:3px 9px;font-size:11px;color:#c6e7e7;background:#173640}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #24434b}.task:last-child{border:0}.task input{margin-top:6px;accent-color:var(--teal);width:17px;height:17px}.task label{flex:1}.task strong{display:block;margin-top:2px}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.course{background:#153640;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left}.course b{display:block}.course small{color:var(--muted)}
+.timer{font-size:clamp(42px,7vw,65px);font-weight:900;letter-spacing:2px;text-align:center;margin:12px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.tabs button.active{background:#087f80;border-color:#49c9b9}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.module{background:#153640;border:1px solid var(--line);border-radius:12px;padding:13px}.module p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day-chip{padding:8px 4px;text-align:center;font-size:12px}.day-chip.done{border-color:#48ba9f;background:#10483f}.day-chip.current{outline:2px solid var(--gold)}
+.file-row,.list-row{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #24434b}.file-row:last-child,.list-row:last-child{border:0}.file-actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice{padding:10px 12px;background:#2b2a20;border-left:3px solid var(--gold);border-radius:8px;color:#f4e4b5;font-size:13px}
+.good{color:var(--teal)}.warn{color:var(--gold)}.error{color:var(--red)}.result{white-space:pre-wrap;background:#081b24;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px;max-height:360px;overflow:auto}
+details{background:#102b35;border:1px solid var(--line);border-radius:11px;padding:10px;margin:7px 0}summary{cursor:pointer;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+dialog{max-width:min(900px,95vw);width:95vw;max-height:90vh;background:#0a202a;color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px}dialog::backdrop{background:#000b}dialog iframe{width:100%;height:70vh;border:0;background:white}
+.hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+@media(max-width:850px){.s8,.s4,.s6{grid-column:span 12}.course-grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){main{padding:15px 11px 40px}.stats{grid-template-columns:repeat(2,1fr)}.course-grid,.module-grid{grid-template-columns:1fr 1fr}.day-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.split{grid-template-columns:1fr}.card{padding:14px}header{padding:10px}.brand{font-size:16px}}
+</style>
+
+<style id="medstudy-v6-premium">
+:root{--bg:#030914;--panel:#071426;--panel2:#0b1c34;--line:#17375d;--text:#f2f7ff;--muted:#91a9c7;--teal:#22c9ff;--blue:#087dff;--gold:#e9c46a;--red:#ff7189;--shadow:0 18px 48px #0008}
+html{scroll-padding-top:22px}body{background:radial-gradient(ellipse at 75% 4%,#063b7a55,transparent 34%),radial-gradient(ellipse at 45% 80%,#071f4b55,transparent 38%),#030914;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app-rail{position:fixed;z-index:20;inset:0 auto 0 0;width:238px;padding:24px 15px 16px;background:linear-gradient(180deg,#050d1cfa,#061326fa);border-right:1px solid #15345a;display:flex;flex-direction:column;align-items:stretch;gap:18px;backdrop-filter:blur(20px)}
+.rail-brand{text-align:center;padding:2px 0 12px}.brand-mark{width:58px;height:58px;margin:0 auto 8px;border:1px solid #087dff;border-radius:18px;display:grid;place-items:center;color:#31caff;font-size:34px;font-weight:900;text-shadow:0 0 18px #078bff;box-shadow:0 0 26px #087dff44,inset 0 0 18px #087dff22}.brand-mark span{font-size:15px;vertical-align:top}.brand-name{font-size:22px;font-weight:850;letter-spacing:-.7px}.brand-name b{color:#2abaff}.rail-brand .sub{font-size:9px;letter-spacing:1.6px;margin-top:3px;color:#7195bf}
+.app-rail nav{display:flex;flex-direction:column;max-width:none;overflow:visible;gap:5px;padding:0}.app-rail nav a{display:flex;align-items:center;gap:13px;padding:11px 13px;border:1px solid transparent;border-radius:12px;color:#a8bdd9;font-size:14px;font-weight:600}.app-rail nav a:first-letter{font-size:19px;color:#39bfff}.app-rail nav a:hover,.app-rail nav a.active{background:linear-gradient(100deg,#0757b9aa,#08254a99);border-color:#087dff66;color:#fff;box-shadow:inset 3px 0 #1aaaff,0 6px 22px #006eff18}.rail-premium{margin-top:auto;padding:13px;border:1px solid #92713a;border-radius:13px;background:linear-gradient(135deg,#211c15,#0d1930 75%);box-shadow:0 0 25px #dcae3b18}.rail-premium div{color:#f3d37e;font-size:11px;letter-spacing:.5px}.rail-premium small{display:block;color:#aab8ca;margin-top:5px}.rail-profile{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #183454}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#075bd5,#071a3a);border:1px solid #36baff;color:#fff;font-size:20px;font-weight:800}.rail-profile b,.rail-profile small{display:block}.rail-profile small{font-size:10px;color:var(--muted)}.app-rail #connection{align-self:flex-start}
+main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.hero{align-items:center;margin:0 0 22px}.hero h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1.3px}.hero h1 em,.welcome-copy em{font-style:normal;color:#37bfff}.hero .muted{max-width:620px}.hero .actions button{border-radius:11px}
+.welcome-banner{position:relative;min-height:220px;overflow:hidden;border:1px solid #14529a;border-radius:22px;padding:27px 30px;background:radial-gradient(circle at 78% 45%,#075dbd55,transparent 27%),linear-gradient(110deg,#07172d,#081d3a 60%,#06142a);box-shadow:0 20px 50px #0005,inset 0 1px #ffffff12;margin-bottom:22px}.welcome-copy{position:relative;z-index:2;max-width:620px}.eyebrow{font-size:10px;letter-spacing:2px;color:#43c5ff;font-weight:800}.welcome-copy h2{font-size:clamp(25px,3vw,38px);line-height:1.12;letter-spacing:-1px;margin:9px 0}.welcome-copy p{color:#9db6d5;max-width:460px;margin:0 0 15px}.cta{display:inline-flex;gap:24px;align-items:center;text-decoration:none;color:white;background:linear-gradient(100deg,#0566dc,#0797ff);border:1px solid #5bc8ff;border-radius:11px;padding:10px 15px;font-weight:750;box-shadow:0 8px 26px #007bff55}.online-dot{font-size:11px;color:#83a8cb}.online-dot:first-letter{color:#35d69a}.welcome-art{position:absolute;right:4%;top:0;width:34%;height:100%;display:grid;place-items:center;opacity:.92}.orb{position:absolute;width:185px;height:185px;border-radius:50%;border:1px solid #168cff55;box-shadow:0 0 70px #087dff44,inset 0 0 50px #087dff22}.orb-one:before,.orb-one:after{content:"";position:absolute;inset:18px;border:1px solid #3fc7ff33;border-radius:50%;transform:rotateX(65deg) rotate(30deg)}.orb-one:after{transform:rotateX(65deg) rotate(-30deg)}.medical-symbol{font-size:92px;color:#3bbcff;text-shadow:0 0 35px #087dff;z-index:1}.pulse-line{position:absolute;color:#4acaff;font-size:27px;letter-spacing:2px;bottom:32px;text-shadow:0 0 15px #008cff}.cap{position:absolute;right:4%;top:20px;text-align:right;color:#c5d9f6;font-size:13px}.cap b{display:block;color:#fff;font-size:22px}.section-kicker{display:flex;justify-content:space-between;gap:10px;color:#d9eaff;font-size:11px;font-weight:800;letter-spacing:1.5px;margin:12px 0}.section-kicker span{color:#6e91b9;font-size:9px}
+.stats{gap:12px;margin:0 0 8px}.stat{background:linear-gradient(145deg,#0b203b,#07152a);border:1px solid #173b65;border-radius:14px;padding:15px;box-shadow:0 10px 24px #0003}.stat strong{font-size:27px;color:#f5faff}.stat small{color:#91a9c7}.bar{height:6px;background:#102b4c}.bar i{background:linear-gradient(90deg,#087dff,#27c7ff)}
+.quick-launch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:17px 0 22px}.quick-launch a{min-width:0;text-decoration:none;color:#edf6ff;background:linear-gradient(145deg,#0b1c34,#071326);border:1px solid #173b65;border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:4px;transition:.2s;box-shadow:0 10px 22px #0003}.quick-launch a:hover{transform:translateY(-3px);border-color:#168dff;box-shadow:0 12px 28px #007bff22}.quick-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;font-size:20px;margin-bottom:4px}.quick-icon.pdf{background:#3a1725;color:#ff8296}.quick-icon.cards{background:#073a37;color:#50e2c2}.quick-icon.quiz{background:#25164d;color:#bd9aff}.quick-icon.ai{background:#102c58;color:#5ecaff}.quick-icon.focus{background:#443314;color:#ffd36c}.quick-launch b{font-size:13px}.quick-launch small{font-size:10px;color:#89a5c8}
+.grid{gap:15px}.card{background:linear-gradient(150deg,#0b1b32,#071326 75%);border:1px solid #18395f;border-radius:17px;padding:18px;box-shadow:0 15px 38px #0004,inset 0 1px #ffffff08}.card h2{font-size:17px;letter-spacing:-.2px}.card .tag,.pill{background:#0d2b4d;border-color:#1a4c7d;color:#9bdcff}.field{background:#050f20;border-color:#1b3c64;color:#eef6ff;border-radius:10px}.field:focus{outline:2px solid #087dff55;border-color:#159cff}.card button{background:#102c4d;border-color:#23517d;border-radius:10px}.card button.primary,button.primary{background:linear-gradient(100deg,#075acb,#078cff);border-color:#279dff;box-shadow:0 5px 18px #007bff2a}.card button.danger,button.danger{background:#351c30;border-color:#74415c}.task{border-color:#153454}.task input{accent-color:#078dff}.course{background:linear-gradient(145deg,#0c2645,#09172b);border-color:#1b426b;border-radius:12px}.course:hover{border-color:#1b9cff}.module{background:#0a1c34;border-color:#1b3d64}.tabs button.active{background:linear-gradient(100deg,#075acb,#078cff);border-color:#299eff}.timer{color:#f7fbff;text-shadow:0 0 22px #098cff66;font-variant-numeric:tabular-nums}.result{background:#050f20;border-color:#1b3c64}.notice{background:#2b261b;border-left-color:#e4b954;color:#f1dba4}.footer{border-top:1px solid #16365a;padding-top:18px;color:#6e8fb6}
+#timer .card,.timer{font-variant-numeric:tabular-nums}#timer{background:radial-gradient(circle at 50% 45%,#0a3b7655,transparent 45%),linear-gradient(150deg,#0b1b32,#071326)}#tutor{background:radial-gradient(circle at 90% 10%,#3b1a7655,transparent 45%),linear-gradient(150deg,#101333,#071326);border-color:#43328a}#mission{background:radial-gradient(circle at 90% 0%,#0755a733,transparent 35%),linear-gradient(150deg,#0b1b32,#071326)}
+@media(max-width:980px){.app-rail{width:205px}.app-rail nav a{font-size:12px;padding:10px}.app-rail nav a span{display:inline}main{margin-left:205px;padding:22px 18px 45px}.quick-launch{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-art{right:0;width:36%}}
+@media(max-width:680px){.app-rail{position:sticky;inset:0 0 auto;width:100%;height:auto;padding:8px 10px;display:block;border-right:0;border-bottom:1px solid #17375d}.rail-brand{display:flex;align-items:center;gap:8px;text-align:left;padding:0 0 7px}.brand-mark{width:34px;height:34px;border-radius:10px;font-size:20px;margin:0}.brand-name{font-size:16px}.rail-brand .sub{display:none}.app-rail nav{display:flex;flex-direction:row;gap:5px;overflow-x:auto;padding:3px 0}.app-rail nav a{flex:0 0 auto;padding:7px 10px;font-size:11px;gap:6px}.app-rail nav a:first-letter{font-size:14px}.rail-premium,.rail-profile{display:none}.app-rail #connection{display:none}main{margin:0;padding:16px 12px 38px}.hero{margin-bottom:15px}.hero h1{font-size:27px}.hero .actions{width:100%}.welcome-banner{min-height:205px;padding:21px 17px}.welcome-copy{max-width:76%}.welcome-copy h2{font-size:26px}.welcome-copy p{font-size:12px}.welcome-art{width:30%;right:-2%;opacity:.55}.medical-symbol{font-size:62px}.cap{display:none}.quick-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-launch a{padding:11px}.quick-launch a:last-child{grid-column:span 2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.section-kicker{font-size:9px}.section-kicker span{display:none}.card{padding:14px}.s8,.s4,.s6{grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+
+<style id="medstudy-device-polish">
+:root{color-scheme:dark}html{scroll-behavior:smooth}body{overflow-x:hidden}button,a,input,select,textarea{touch-action:manipulation}button,.app-rail nav a,.quick-launch a{min-height:42px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #42baff;outline-offset:2px}.field{font-size:16px} .file-row>div:first-child,.list-row>div:first-child{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}dialog{overscroll-behavior:contain}dialog iframe{height:min(72vh,760px)}
+@media(max-width:680px){body{font-size:14px}.app-rail{padding:7px 9px;gap:5px}.app-rail nav{scrollbar-width:thin}.app-rail nav a{min-height:40px}.welcome-banner{min-height:190px;padding:18px 15px}.welcome-copy{max-width:82%}.welcome-copy h2{font-size:clamp(22px,6vw,29px)}.welcome-art{width:26%;opacity:.32}.grid{gap:10px}.card{border-radius:14px}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:21px}.actions{gap:7px}.actions button{flex:1 1 auto}.file-row,.list-row{align-items:flex-start;flex-direction:column}.file-actions{width:100%}.file-actions button{flex:1 1 40%}.day-grid{gap:5px}.day-chip{padding:8px 2px;font-size:11px}dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:10px}dialog iframe{height:calc(100dvh - 76px)}#pdfDialog .row{position:sticky;top:0;background:#0a202a;padding-bottom:8px;z-index:2}}
+@media(min-width:681px) and (max-width:980px){.app-rail{width:190px;padding:16px 10px}.app-rail nav a{font-size:12px;padding:9px 8px;gap:8px}main{margin-left:190px;padding:20px 16px 45px}.welcome-banner{min-height:195px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+</head>
+<body>
+<header class="app-rail">
+ <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy <b>V6</b></div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
+ <nav aria-label="Main navigation">
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
+ </nav>
+ <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
+ <div class="rail-profile"><div class="avatar">F</div><div><b>Femzy</b><small>Your Nursing journey</small></div></div>
+ <span class="pill" id="connection">Checking connection…</span>
+</header>
+<main>
+ <section class="hero" id="home">
+  <div><h1>Good morning, <em>Femzy.</em></h1><div class="muted">Discipline today builds freedom tomorrow. Your Nursing study command centre is ready.</div></div>
+  <div class="actions"><button class="ghost" id="notifyBtn">Enable notifications</button><button class="secondary" id="exportBtn">Export backup</button></div>
+ </section>
+
+ <section class="welcome-banner">
+  <div class="welcome-copy"><span class="eyebrow">YOUR FUTURE IN NURSING STARTS HERE</span><h2>Study with purpose.<br><em>Grow with confidence.</em></h2><p>One focused session at a time. Your materials, mission and progress — all in one place.</p><div class="actions"><a class="cta" href="#mission">Continue your mission <b>→</b></a><span class="online-dot">● Personal workspace</span></div></div>
+  <div class="welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="medical-symbol">✚</div><div class="pulse-line">〰〰〰〰〰</div><div class="cap">Graduation<br><b>Future Nurse</b></div></div>
+ </section>
+ <div class="section-kicker">YOUR STUDY OVERVIEW <span>LIVE • AUTO-SAVED ON THIS DEVICE</span></div>
+
+ <section class="stats">
+  <div class="stat"><strong id="daysDone">0/35</strong><small>Days completed</small></div>
+  <div class="stat"><strong id="tasksDone">0/70</strong><small>Study sessions checked</small></div>
+  <div class="stat"><strong id="streak">0</strong><small>Completed-day streak</small></div>
+  <div class="stat"><strong id="hours">0.0h</strong><small>Tracked focus time</small></div>
+ </section>
+ <div class="bar"><i id="progressBar"></i></div>
+ <div class="row"><span class="note" id="progressText">Your 35-day mission starts here.</span><span class="note" id="saveStatus">Saved on this device</span></div>
+
+ <section class="quick-launch">
+  <a href="#library"><span class="quick-icon pdf">▤</span><b>PDF Library</b><small>Read & organise</small></a>
+  <a href="#revision"><span class="quick-icon cards">▧</span><b>Flashcards</b><small>Active recall</small></a>
+  <a href="#revision"><span class="quick-icon quiz">☷</span><b>CBT Centre</b><small>Test yourself</small></a>
+  <a href="#tutor"><span class="quick-icon ai">✧</span><b>Study Assistant</b><small>Find PDF passages</small></a>
+  <a href="#timer"><span class="quick-icon focus">◷</span><b>Focus Timer</b><small>Protect your focus</small></a>
+ </section>
+
+ <div class="grid" style="margin-top:17px">
+  <section class="card s8" id="mission">
+   <div class="row"><h2>35-day mission tracker</h2><span class="tag">Two 90-minute sessions daily</span></div>
+   <div class="row" style="margin-bottom:10px">
+    <div style="flex:1;min-width:145px"><label class="label" for="daySelect">Choose a study day</label><select class="field" id="daySelect"></select></div>
+    <div class="actions"><button id="prevDay">← Previous</button><button id="todayDay">Today</button><button id="nextDay">Next →</button></div>
+   </div>
+   <div id="dayTasks"></div>
+   <div class="actions" style="margin-top:10px"><button class="primary" id="completeDay">Complete this day</button><button class="ghost" id="clearDay">Clear this day's checks</button></div>
+   <div class="note" id="dayStatus" style="margin-top:8px"></div>
+   <details><summary>View all 35 days</summary><div class="day-grid" id="allDays" style="margin-top:10px"></div><div class="note" style="margin-top:8px">Tap any day to open its sessions. Your checks are saved on this device.</div></details>
+  </section>
+
+  <section class="card s4" id="timer">
+   <h2>Focus timer <span class="tag">In-app alarm</span></h2>
+   <p class="note">Choose a session length and start. At zero, the sound repeats until stopped. Keep this page open and your device volume on.</p>
+   <div class="timer" id="clock">25:00</div>
+   <div class="split"><div><label class="label" for="minutes">Minutes</label><input class="field" id="minutes" type="number" min="1" max="180" value="25"></div><div><label class="label" for="timerPreset">Quick preset</label><select class="field" id="timerPreset"><option value="25">25 min focus</option><option value="50">50 min deep work</option><option value="90">90 min study block</option><option value="5">5 min break</option></select></div></div>
+   <div class="actions" style="justify-content:center;margin-top:10px"><button class="primary" id="startTimer">Start</button><button id="pauseTimer">Pause</button><button id="resetTimer">Reset</button><button class="danger hidden" id="stopAlarm">Stop alarm</button></div>
+   <div class="note" id="timerStatus" style="text-align:center;margin-top:9px">Ready when you are.</div>
+  </section>
+
+  <section class="card s12" id="courses">
+   <div class="row"><h2>Your study courses</h2><span class="note">Practical courses PHY 107, BIO 107 and CHM 107 are excluded.</span></div>
+   <div class="course-grid" id="courseGrid"></div>
+   <div class="note" style="margin-top:9px">Select a course to filter your PDF library and revision questions.</div>
+  </section>
+
+  <section class="card s6">
+   <h2>Study reminders</h2>
+   <div class="notice">Notifications are best-effort while this page is open. A browser/PWA cannot guarantee an exact alarm after it is closed or the phone is restarted.</div>
+   <div class="split" style="margin-top:10px">
+    <div><label class="label" for="morningTime">Morning reminder</label><input class="field" type="time" id="morningTime" value="06:00"></div>
+    <div><label class="label" for="nightTime">Night reminder</label><input class="field" type="time" id="nightTime" value="21:30"></div>
+   </div>
+   <div class="actions" style="margin-top:10px"><button id="saveReminders">Save times</button><button class="ghost" id="testReminder">Test notification</button></div>
+   <div class="note" id="reminderStatus" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card s6" id="notesPanel">
+   <h2>My study notes & mistake log</h2>
+   <label class="label" for="notesCourse">Save notes under</label><select class="field" id="notesCourse"></select>
+   <textarea class="field" id="notes" placeholder="Write what you understood, confusing points, mistakes, formulas and topics to revisit…" style="margin-top:8px"></textarea>
+   <div class="row" style="margin-top:8px"><span class="note" id="notesStatus">Auto-saves on this device.</span><button class="ghost" id="clearNotes">Clear these notes</button></div>
+  </section>
+
+  <section class="card s6" id="library">
+   <div class="row"><h2>PDF library</h2><span class="tag" id="pdfCount">0 documents</span></div>
+   <p class="note">Upload your lecture PDFs. The actual files are stored in this browser's IndexedDB, not just their names. Open or download them later on this device. Storage depends on free space in your browser.</p>
+   <input class="field" type="file" id="pdfInput" accept="application/pdf,.pdf" multiple>
+   <div class="note" id="pdfStatus" style="margin-top:8px">No PDFs uploaded yet.</div>
+   <div id="pdfList"></div>
+   <div class="card" style="margin-top:12px;background:#081a30;border:1px solid #17416c">
+    <div class="row"><h3 style="margin:0">MedStudy built-in course materials</h3><span class="tag" id="builtInCount">Loading catalogue…</span></div>
+    <p class="note">13 uploaded course PDFs are included in this version. Add only the documents you need to this device; each file downloads once and is then stored in this browser for offline reading and text extraction.</p>
+    <div id="builtInList"></div>
+   </div>
+  </section>
+
+  <section class="card s6" id="tutor">
+   <h2>AI Nursing Tutor & PDF study assistant</h2>
+   <div class="notice">Choose a PDF and extract its text to let MedStudy ground explanations, flashcards and practice questions in your lecture material. AI features require an internet connection. Your API key stays on the server.</div>
+   <label class="label" for="docSelect" style="margin-top:10px">Choose a PDF</label><select class="field" id="docSelect"><option value="">No extracted documents yet</option></select>
+   <label class="label" for="docQuestion" style="margin-top:10px">What do you want explained?</label><textarea class="field" id="docQuestion" placeholder="Example: Why do we use initial moles for both the weak acid and its salt in a buffer calculation?"></textarea>
+   <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Ask AI tutor</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy question + passages</button></div>
+   <div class="split" style="margin-top:12px">
+    <div><label class="label" for="aiCount">Number of generated items</label><select class="field" id="aiCount"><option value="5">5 items</option><option value="10" selected>10 items</option><option value="15">15 items</option></select></div>
+    <div><label class="label">Create from selected PDF</label><div class="actions"><button id="makeFlashcards">Generate flashcards</button><button id="makeCBT">Generate CBT questions</button></div></div>
+   </div>
+   <div class="note" id="helperStatus" style="margin-top:8px">Select a PDF with extracted text, or enter a topic/question for the AI tutor.</div>
+   <div class="result hidden" id="aiResults" aria-live="polite"></div>
+   <div class="result hidden" id="passageResults"></div>
+  </section>
+
+  <section class="card s12" id="revision">
+   <div class="row"><h2>Revision & exam practice studio</h2><span class="tag">Active recall beats rereading alone</span></div>
+   <div class="tabs">
+    <button class="active" data-tab="flashTab">Flashcards</button>
+    <button data-tab="questionTab">Question bank</button>
+    <button data-tab="quizTab">Test yourself</button>
+    <button data-tab="clinicalTab">Clinical learning map</button>
+   </div>
+
+   <div id="flashTab">
+    <div class="split">
+     <div><label class="label" for="flashCourse">Course</label><select class="field" id="flashCourse"></select></div>
+     <div><label class="label" for="flashFront">Flashcard question / term</label><input class="field" id="flashFront" placeholder="e.g. Define osmosis"></div>
+    </div>
+    <label class="label" for="flashBack" style="margin-top:8px">Answer / explanation</label><textarea class="field" id="flashBack" placeholder="Write the explanation in your own words…"></textarea>
+    <div class="actions" style="margin-top:8px"><button class="primary" id="addFlash">Add flashcard</button><button class="ghost" id="reviewFlash">Review due cards</button></div>
+    <div id="flashReview" class="hidden" style="margin-top:12px">
+     <div class="tag" id="flashPosition">Card 1</div><div class="result" id="flashPrompt"></div>
+     <button id="revealFlash" class="secondary" style="margin-top:8px">Reveal answer</button>
+     <div id="flashAnswer" class="result hidden"></div>
+     <div class="actions" style="margin-top:8px"><button class="danger" id="flashAgain">Review again</button><button class="primary" id="flashKnown">I know this</button><button class="ghost" id="closeFlash">Close review</button></div>
+    </div>
+    <div id="flashList" style="margin-top:12px"></div>
+   </div>
+
+   <div id="questionTab" class="hidden">
+    <div class="split">
+     <div><label class="label" for="bankCourse">Course</label><select class="field" id="bankCourse"></select></div>
+     <div><label class="label" for="bankQuestion">Question</label><input class="field" id="bankQuestion" placeholder="Write a past-question or recall prompt"></div>
+    </div>
+    <label class="label" for="bankAnswer" style="margin-top:8px">Expected answer / marking points</label><textarea class="field" id="bankAnswer" placeholder="Write the key points you expect in a good answer…"></textarea>
+    <div class="actions" style="margin-top:8px"><button class="primary" id="addQuestion">Add to question bank</button><span class="note" id="bankCount"></span></div>
+    <div id="bankList" style="margin-top:12px"></div>
+   </div>
+
+   <div id="quizTab" class="hidden">
+    <div class="split">
+     <div><label class="label" for="quizCourse">Choose course</label><select class="field" id="quizCourse"></select></div>
+     <div><label class="label" for="quizMode">Question order</label><select class="field" id="quizMode"><option value="random">Random</option><option value="order">In order</option></select></div>
+    </div>
+    <div class="actions" style="margin-top:9px"><button class="primary" id="startQuiz">Start self-test</button><span class="note" id="quizStatus">Add your questions to create a test.</span></div>
+    <div id="quizBox" class="hidden" style="margin-top:12px">
+     <div class="tag" id="quizPosition"></div><div class="result" id="quizPrompt"></div>
+     <button class="secondary" id="showQuizAnswer">Show expected answer</button><div class="result hidden" id="quizAnswer"></div>
+     <div class="actions" style="margin-top:8px"><button class="primary" id="markCorrect">I got it</button><button class="danger" id="markWrong">Need to revise</button><button class="ghost" id="nextQuiz">Next question</button></div>
+    </div>
+   </div>
+
+   <div id="clinicalTab" class="hidden">
+    <div class="module-grid">
+     <div class="module"><b>🫀 Anatomy & physiology</b><p>Organ systems, structures, functions, homeostasis and body coordination.</p></div>
+     <div class="module"><b>🧬 Medical terminology</b><p>Build terms from prefixes, roots and suffixes. Keep a vocabulary list.</p></div>
+     <div class="module"><b>🩺 Nursing foundations</b><p>Professional concepts, communication, ethics and supervised patient-care principles.</p></div>
+     <div class="module"><b>🔬 Basic sciences</b><p>Connect chemistry, physics and biology concepts to scientific reasoning.</p></div>
+     <div class="module"><b>🧠 Active recall</b><p>Turn headings into questions, answer without looking, then check your notes.</p></div>
+     <div class="module"><b>📝 Exam technique</b><p>Practise under timed conditions and keep an error log for corrections.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">Use lecturer-approved materials and supervised training for clinical skills. This learning map is educational, not a clinical procedure guide.</p>
+   </div>
+  </section>
+
+  <section class="card s12" id="backup">
+   <h2>Data safety & backup</h2>
+   <div class="notice">Progress, notes, flashcards and questions are saved in this browser on this device. Export a backup regularly. Uploaded PDF files are stored separately and are not included in the JSON backup; download important PDFs individually from the library.</div>
+   <div class="actions" style="margin-top:11px"><button class="primary" id="backupNow">Download study backup</button><label class="pill" style="cursor:pointer">Restore study backup <input type="file" id="restoreInput" accept="application/json" hidden></label><button class="ghost" id="exportPDFList">Export PDF list</button></div>
+   <div class="note" id="backupStatus" style="margin-top:8px">Keep a copy outside this browser. Restoring a backup replaces the current study data.</div>
+   <details style="margin-top:12px"><summary>What works online and offline?</summary>
+    <p class="note">Offline after the app has been opened and cached: the timetable, saved progress, notes, flashcards, question bank, timer and previously extracted PDF text. Uploaded PDFs remain on this device. Online: first-time PDF text extraction (loads PDF.js from a CDN) and any future connected services. AI tutor, AI flashcard generation and AI CBT generation require an internet connection and configured server API access. Automatic cloud sync and guaranteed alarms while the app is closed are not provided.</p>
+   </details>
+  </section>
+ </div>
+ <div class="footer">MedStudy V6 • Premium Nursing Study Centre • Focus • Understanding • Revision • Consistency.</div>
+</main>
+
+<dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
+
+<script>
+"use strict";
+const COURSES=["MTH 101","GST 101","GST 103","ENT 101","CHM 101","PHY 101","CSC 101","BIO 101"];
+const SCHEDULE=[
+["MTH 101 — Set theory","CHM 101 — Physical quantities and errors"],
+["BIO 101 — Introduction and classification","PHY 101 — Dimensions, units and conversions"],
+["MTH 101 — Real numbers","GST 101 — Morphemes and speech sounds"],
+["CHM 101 — Atomic structure","BIO 101 — Diversity and classification"],
+["PHY 101 — Kinematics","CSC 101 — Introduction and computer components"],
+["MTH 101 — Mathematical induction","CHM 101 — States of matter"],
+["BIO 101 — Cytology","ENT 101 — Introduction and basic concepts"],
+["CHM 101 — Mole concept","PHY 101 — Motion in one dimension"],
+["MTH 101 — Sequences and series","GST 103 — Library use"],
+["BIO 101 — Reproduction","CSC 101 — Application areas"],
+["PHY 101 — Vectors","CHM 101 — Atomic masses and stoichiometry"],
+["MTH 101 — Polynomials","GST 101 — Suprasegmental features and phrases"],
+["BIO 101 — Interrelationships of organisms","PHY 101 — Vectors and fundamental laws"],
+["CHM 101 — Acids, bases and salts","GST 103 — Serials, references, services and intellectual property"],
+["MTH 101 — Binomial theorem","CHM 101 — Bonding and intermolecular forces"],
+["BIO 101 — Heredity","PHY 101 — Newton's laws, statics, dynamics and friction"],
+["MTH 101 — Matrices and determinants","GST 101 — Listening, brainstorming and essay writing"],
+["CHM 101 — Equilibrium and thermodynamics","BIO 101 — Evolution"],
+["PHY 101 — Conservation laws","CSC 101 — Networking and data communication"],
+["MTH 101 — Complex numbers and circle measure","GST 103 — Book anatomy, citation and referencing"],
+["BIO 101 — Ecology and biological life cycle","CHM 101 — Chemical kinetics and nuclear chemistry"],
+["PHY 101 — Space, time and Galilean invariance","CHM 101 — Colligative properties"],
+["CHM 101 — Redox","BIO 101 — Revision"],
+["PHY 101 — Relativity","MTH 101 — Revision"],
+["GST 101 — Concord, question tags and vocabulary","CSC 101 — Operating systems"],
+["GST 103 — Software, databases and information sources","ENT 101 — Lecture-note revision"],
+["CSC 101 — Word, spreadsheets, PowerPoint and graphics","PHY 101 — Gravitation, work and energy"],
+["GST 101 — Reading, comprehension, note-taking and word formation","GST 103 — Online searching, conservation and ICT"],
+["MTH 101 — Past questions","CHM 101 — Past questions"],
+["BIO 101 — Past questions","PHY 101 — Past questions"],
+["MTH 101 — Difficult calculations","CHM 101 — Difficult calculations"],
+["BIO 101 — Difficult topics","PHY 101 — Difficult calculations"],
+["GST 101 + GST 103 — Past questions","CSC 101 — Past questions"],
+["ENT 101 — Past questions and notes","MTH 101 — Mock practice"],
+["CHM 101 + BIO 101 — Final recall","PHY 101 — Final recall and formula review"]
+];
+const KEY="medStudyV5";
+const OLD_KEYS=["studyCommandCentreV1"];
+const $=id=>document.getElementById(id);
+const blankState=()=>({version:6,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
+if(!state){
+ state=blankState();
+ for(const k of OLD_KEYS){try{const old=JSON.parse(localStorage.getItem(k)||"null");if(old){state.startDate=old.startDate||state.startDate;state.days=old.days||{};state.seconds=old.seconds||0;state.reminders=old.reminders||state.reminders;if(old.notes)state.notesByCourse["ALL"]=old.notes;break;}}catch(e){}}
+}
+state={...blankState(),...state};
+state.days=state.days||{};state.notesByCourse=state.notesByCourse||{};state.flashcards=state.flashcards||[];state.questions=state.questions||[];state.reminders=state.reminders||{morning:"06:00",night:"21:30"};
+let selectedDay=calcDay();let timerLeft=1500,timerId=null,timerRunning=false,audioCtx=null,alarmInterval=null,activePdfUrl=null,timerEndsAt=0,timerLastTick=0;
+let flashQueue=[],flashIndex=0,quizQueue=[],quizIndex=0,quizCorrect=0;
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveStatus").textContent="Saved on this device";}catch(e){$("saveStatus").textContent="Storage is full — export a backup and remove large notes.";}}
+function calcDay(){return Math.min(34,Math.max(0,Math.floor((Date.now()-(state.startDate||Date.now()))/86400000)));}
+function dayData(d){if(!state.days[d])state.days[d]={checks:[false,false],complete:false};if(!Array.isArray(state.days[d].checks))state.days[d].checks=[false,false];return state.days[d];}
+function completedDays(){return Object.values(state.days).filter(x=>x.complete).length;}
+function completedTasks(){return Object.values(state.days).reduce((n,x)=>n+(x.checks||[]).filter(Boolean).length,0);}
+function currentStreak(){let n=0;const today=calcDay();let i=today;if(!state.days[i]?.complete)i--;for(;i>=0;i--){if(state.days[i]?.complete)n++;else break;}return n;}
+function renderStats(){
+ const d=completedDays(),t=completedTasks();$("daysDone").textContent=d+"/35";$("tasksDone").textContent=t+"/70";$("streak").textContent=currentStreak();$("hours").textContent=((state.seconds||0)/3600).toFixed(1)+"h";$("progressBar").style.width=(d/35*100)+"%";$("progressText").textContent=`${d} of 35 days complete • ${Math.round(d/35*100)}% mission progress • ${t} of 70 sessions checked`;
+}
+function setDay(d){selectedDay=Math.max(0,Math.min(34,d));renderDay();}
+function renderDay(){
+ $("daySelect").value=String(selectedDay);
+ const item=dayData(selectedDay);
+ $("dayTasks").innerHTML=SCHEDULE[selectedDay].map((x,i)=>`<div class="task"><input type="checkbox" id="session${i}" ${item.checks[i]?"checked":""}><label for="session${i}"><span class="note">${i===0?"MORNING • 6:00–7:30 AM":"NIGHT • 9:30–11:00 PM"}</span><strong>${escapeHTML(x)}</strong></label><span class="tag">90 min</span></div>`).join("");
+ SCHEDULE[selectedDay].forEach((_,i)=>$("session"+i).addEventListener("change",e=>{const x=dayData(selectedDay);x.checks[i]=e.target.checked;x.complete=x.checks.every(Boolean);save();renderStats();renderDayGrid();$("dayStatus").textContent=x.complete?"Both sessions checked — day completed.":"Session progress saved."; }));
+ $("dayStatus").textContent=item.complete?"Both sessions checked — day completed.":`${item.checks.filter(Boolean).length}/2 sessions checked.`;
+ $("completeDay").textContent=item.complete?"Mark day incomplete":"Complete this day";
+}
+function renderDayGrid(){
+ $("allDays").innerHTML=SCHEDULE.map((_,i)=>`<button class="day-chip ${state.days[i]?.complete?"done":""} ${i===selectedDay?"current":""}" data-day="${i}">Day ${i+1}${state.days[i]?.complete?" ✓":""}</button>`).join("");
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{setDay(+b.dataset.day);$("daySelect").scrollIntoView({block:"nearest",behavior:"smooth"});});
+}
+function fillCourseSelects(){
+ const opts=COURSES.map(c=>`<option>${c}</option>`).join("");
+ ["notesCourse","flashCourse","bankCourse","quizCourse"].forEach(id=>$(id).innerHTML=opts);
+ $("notesCourse").insertAdjacentHTML("afterbegin",'<option value="ALL">General notes</option>');
+ $("notesCourse").value=state.notesCourse||"ALL";
+}
+function renderCourses(){
+ $("courseGrid").innerHTML=COURSES.map(c=>`<button class="course" data-course="${c}"><b>${c}</b><small>${state.questions.filter(q=>q.course===c).length} questions • ${state.flashcards.filter(f=>f.course===c).length} cards</small></button>`).join("");
+ document.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>{state.activeCourse=b.dataset.course;$("docSelect").value="";renderPdfList();$("bankCourse").value=b.dataset.course;$("quizCourse").value=b.dataset.course;$("flashCourse").value=b.dataset.course;});
+}
+function renderNotes(){const key=$("notesCourse").value||"ALL";$("notes").value=state.notesByCourse[key]||"";}
+$("notesCourse").onchange=()=>{state.notesCourse=$("notesCourse").value;renderNotes();save();};
+$("notes").oninput=()=>{const key=$("notesCourse").value||"ALL";state.notesByCourse[key]=$("notes").value;save();$("notesStatus").textContent="Saved just now.";};
+$("clearNotes").onclick=()=>{const key=$("notesCourse").value||"ALL";if(confirm("Clear notes for "+key+"?")){state.notesByCourse[key]="";save();renderNotes();}};
+
+$("daySelect").innerHTML=SCHEDULE.map((_,i)=>`<option value="${i}">Day ${i+1}</option>`).join("");
+$("daySelect").onchange=()=>setDay(+$("daySelect").value);
+$("prevDay").onclick=()=>setDay(selectedDay-1);$("nextDay").onclick=()=>setDay(selectedDay+1);$("todayDay").onclick=()=>setDay(calcDay());
+$("completeDay").onclick=()=>{const x=dayData(selectedDay);x.complete=!x.complete;if(x.complete)x.checks=[true,true];else x.checks=[false,false];save();renderStats();renderDay();renderDayGrid();};
+$("clearDay").onclick=()=>{if(confirm("Clear both session checks for Day "+(selectedDay+1)+"?")){state.days[selectedDay]={checks:[false,false],complete:false};save();renderStats();renderDay();renderDayGrid();}};
+
+$("minutes").onchange=()=>{timerLeft=Math.max(1,Math.min(180,+$("minutes").value||25))*60;showClock();};
+$("timerPreset").onchange=()=>{$("minutes").value=$("timerPreset").value;timerLeft=+$("minutes").value*60;showClock();};
+function showClock(){$("clock").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0");}
+function playTone(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();const now=audioCtx.currentTime;[0,.32,.64].forEach((o,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=i===1?1046:880;gain.gain.setValueAtTime(.0001,now+o);gain.gain.exponentialRampToValueAtTime(.2,now+o+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+o+.23);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+o);osc.stop(now+o+.25);});}catch(e){}}
+function stopAlarm(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;if(navigator.vibrate)navigator.vibrate(0);$("stopAlarm").classList.add("hidden");}
+function startAlarm(){stopAlarm();$("stopAlarm").classList.remove("hidden");$("timerStatus").textContent="Time is up — alarm ringing. Stop it when ready.";playTone();alarmInterval=setInterval(playTone,1300);if(navigator.vibrate)navigator.vibrate([300,150,300,150,600]);}
+$("startTimer").onclick=()=>{if(timerRunning)return;timerRunning=true;timerLastTick=Date.now();timerEndsAt=timerLastTick+timerLeft*1000;$("timerStatus").textContent="Focus session running.";timerId=setInterval(()=>{const now=Date.now();const remaining=Math.max(0,Math.ceil((timerEndsAt-now)/1000));const elapsed=Math.max(0,Math.floor((now-timerLastTick)/1000));timerLastTick=now;timerLeft=remaining;state.seconds=(state.seconds||0)+elapsed;showClock();if(state.seconds%15===0){save();renderStats();}if(timerLeft<=0){clearInterval(timerId);timerRunning=false;timerLeft=0;showClock();save();renderStats();startAlarm();if("Notification"in window&&Notification.permission==="granted")new Notification("Focus session complete",{body:"Your study timer has finished."});}},1000);};
+$("pauseTimer").onclick=()=>{if(timerRunning){const now=Date.now();timerLeft=Math.max(0,Math.ceil((timerEndsAt-now)/1000));state.seconds=(state.seconds||0)+Math.max(0,Math.floor((now-timerLastTick)/1000));timerLastTick=now;}clearInterval(timerId);timerRunning=false;$("timerStatus").textContent="Paused.";showClock();save();};
+$("resetTimer").onclick=()=>{clearInterval(timerId);timerRunning=false;timerEndsAt=0;stopAlarm();timerLeft=Math.max(1,Math.min(180,+$("minutes").value||25))*60;showClock();$("timerStatus").textContent="Timer reset.";};
+$("stopAlarm").onclick=()=>{stopAlarm();$("timerStatus").textContent="Alarm stopped.";};
+
+function connection(){ $("connection").textContent=navigator.onLine?"Online • device-local data":"Offline • device-local mode"; }
+addEventListener("online",connection);addEventListener("offline",connection);connection();
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+
+let dbPromise;
+function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open("MedStudyPDFStore",1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("pdfs"))db.createObjectStore("pdfs",{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return dbPromise;}
+async function dbPut(rec){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction("pdfs","readwrite");tx.objectStore("pdfs").put(rec);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+async function dbGetAll(){const db=await openDB();return new Promise((res,rej)=>{const req=db.transaction("pdfs","readonly").objectStore("pdfs").getAll();req.onsuccess=()=>res(req.result||[]);req.onerror=()=>rej(req.error);});}
+async function dbGet(id){const db=await openDB();return new Promise((res,rej)=>{const req=db.transaction("pdfs","readonly").objectStore("pdfs").get(id);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});}
+async function dbDelete(id){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction("pdfs","readwrite");tx.objectStore("pdfs").delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+function fmtSize(bytes){return bytes<1048576?(bytes/1024).toFixed(0)+" KB":(bytes/1048576).toFixed(1)+" MB";}
+let builtInDocs=[];
+async function loadBuiltInCatalogue(){
+ try{const r=await fetch('./study-library.json');if(!r.ok)throw new Error('Catalogue unavailable');builtInDocs=await r.json();}
+ catch(e){builtInDocs=[];$('builtInCount').textContent='Catalogue unavailable';$('builtInList').innerHTML='<p class="note">Built-in catalogue could not load. You can still upload PDFs manually.</p>';}
+}
+async function addBuiltInPdf(id){
+ const d=builtInDocs.find(x=>x.id===id);if(!d)return;
+ const btn=document.querySelector(`[data-addbuiltin="${id}"]`);if(btn){btn.disabled=true;btn.textContent='Downloading…';}
+ try{const response=await fetch(d.path);if(!response.ok)throw new Error('Download failed ('+response.status+')');const blob=await response.blob();if(blob.type&&blob.type!=='application/pdf'&&!d.name.toLowerCase().endsWith('.pdf'))throw new Error('File is not a PDF');
+ await dbPut({id:'builtin-'+d.id,name:d.title+'.pdf',size:blob.size,blob,course:d.course,text:'',added:Date.now(),builtIn:true});
+ $('pdfStatus').textContent=d.title+' added to this device. Extract its text to use it with the AI study tools.';
+ await renderPdfList();
+ }catch(e){$('pdfStatus').textContent='Could not add '+d.title+': '+e.message;if(btn){btn.disabled=false;btn.textContent='Add to this device';}}
+}
+async function renderPdfList(){
+ try{const files=await dbGetAll();$('pdfCount').textContent=files.length+' documents on this device';const filtered=state.activeCourse&&state.activeCourse!=='ALL'?files.filter(f=>!f.course||f.course===state.activeCourse):files;
+ $('pdfList').innerHTML=filtered.length?filtered.map(f=>`<div class="file-row"><div style="min-width:0"><b>${escapeHTML(f.name)}</b><div class="note">${fmtSize(f.size)} • ${escapeHTML(f.course||'Uncategorised')} • ${f.text?'Text extracted':'Text not extracted'}${f.builtIn?' • Built-in material':''}</div></div><div class="file-actions"><button data-openpdf="${f.id}">Open</button><button data-extractpdf="${f.id}">${f.text?'Re-extract':'Extract text'}</button><button data-downloadpdf="${f.id}">Save</button><button class="danger" data-deletepdf="${f.id}">Remove</button></div></div>`).join(''):'<p class="note">No PDFs added to this device yet. Choose from the built-in catalogue below or upload your own.</p>';
+ $('docSelect').innerHTML='<option value="">Choose extracted PDF</option>'+files.filter(f=>f.text).map(f=>`<option value="${f.id}">${escapeHTML(f.name)}</option>`).join('');
+ document.querySelectorAll('[data-openpdf]').forEach(b=>b.onclick=()=>openPdf(b.dataset.openpdf));document.querySelectorAll('[data-extractpdf]').forEach(b=>b.onclick=()=>extractPdf(b.dataset.extractpdf));document.querySelectorAll('[data-downloadpdf]').forEach(b=>b.onclick=()=>downloadPdf(b.dataset.downloadpdf));document.querySelectorAll('[data-deletepdf]').forEach(b=>b.onclick=()=>removePdf(b.dataset.deletepdf));
+ const installed=new Set(files.map(f=>f.id));const cat=state.activeCourse&&state.activeCourse!=='ALL'?builtInDocs.filter(d=>d.course===state.activeCourse):builtInDocs;
+ $('builtInCount').textContent=builtInDocs.length+' included';$('builtInList').innerHTML=cat.map(d=>{const id='builtin-'+d.id;const done=installed.has(id);return `<div class="file-row"><div style="min-width:0"><b>${escapeHTML(d.title)}</b><div class="note">${escapeHTML(d.course)} • ${fmtSize(d.size)} • ${done?'Added to this device':'Available to add'}</div></div><div class="file-actions"><button data-addbuiltin="${d.id}" ${done?'disabled':''}>${done?'Added':'Add to this device'}</button></div></div>`;}).join('')||'<p class="note">No built-in PDFs for this course.</p>';
+ document.querySelectorAll('[data-addbuiltin]').forEach(b=>b.onclick=()=>addBuiltInPdf(b.dataset.addbuiltin));
+ }catch(e){$('pdfStatus').textContent='PDF storage could not be opened in this browser: '+e.message;}
+}
+$("pdfInput").onchange=async e=>{const files=[...e.target.files||[]];if(!files.length)return;$("pdfStatus").textContent="Saving PDF files…";for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});}catch(err){$("pdfStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}e.target.value="";$("pdfStatus").textContent="PDF upload complete. Files stay in this browser on this device.";await renderPdfList();};
+async function openPdf(id){try{const f=await dbGet(id);if(!f)return;if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=URL.createObjectURL(f.blob);$("pdfDialogTitle").textContent=f.name;$("pdfFrame").src=activePdfUrl;$("pdfDialog").showModal();}catch(e){alert("Could not open PDF: "+e.message);}}
+function closePdf(){ $("pdfDialog").close();$("pdfFrame").src="about:blank";if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}
+$("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(activePdfUrl){URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}});
+async function downloadPdf(id){const f=await dbGet(id);if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement("a");a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+async function removePdf(id){if(!confirm("Remove this PDF from this browser?"))return;await dbDelete(id);await renderPdfList();$("pdfStatus").textContent="PDF removed from this device.";}
+async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF reader did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};script.onerror=()=>reject(new Error("Could not load the PDF text reader. Connect to the internet and try again."));document.head.appendChild(script);});}
+async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>x.str).join(" ");full+=`\n\n[Page ${p}]\n${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.numPages;await dbPut(f);$("pdfStatus").textContent=`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;await renderPdfList();}catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}}
+async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
+function words(s){return (s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how"].includes(w));}
+let lastPrompt="";
+$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.\n\nQuestion: ${q}\n\nSource: ${doc.name}\n\nRelevant PDF passages:\n${ranked.map((x,i)=>`Passage ${i+1}:\n${x.chunk.slice(0,2300)}`).join("\n\n")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits\n${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review them, then copy the prepared question to ChatGPT for a full explanation.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+$("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied. Paste them into ChatGPT for explanation.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
+
+async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
+async function callStudyAI(action){
+ const question=$("docQuestion").value.trim();let doc=null;
+ try{doc=await selectedAiDocument();}catch(e){}
+ if(!question&&!doc){$("helperStatus").textContent="Enter a question or select a PDF with extracted text first.";return null;}
+ const buttonIds={tutor:"askTutor",flashcards:"makeFlashcards",cbt:"makeCBT"};
+ const button=$(buttonIds[action]);const old=button.textContent;button.disabled=true;button.textContent="Working…";$("helperStatus").textContent="MedStudy is preparing your study material. Keep this page open…";$("aiResults").classList.remove("hidden");$("aiResults").textContent="Connecting to the study assistant…";
+ try{
+  const response=await fetch("/api/study",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,question,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science",count:+$("aiCount").value||10,document:doc?{name:doc.name,text:doc.text.slice(0,18000)}:{}})});
+  const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+  if(!response.ok)throw new Error(payload.error||`Request failed (${response.status}).`);
+  if(action==="tutor"){$("aiResults").textContent=payload.text||"No explanation was returned.";$("helperStatus").textContent="Explanation ready. Check it against your lecturer's notes.";}
+  if(action==="flashcards"){
+   const cards=payload.data?.cards||[];if(!cards.length)throw new Error("No flashcards were returned. Try a clearer topic or another PDF.");
+   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
+   cards.forEach(c=>{if(c.front&&c.back)state.flashcards.push({id:Date.now()+Math.random(),course,front:String(c.front).slice(0,500),back:String(c.back).slice(0,1800),topic:String(c.topic||"AI generated"),source:doc?.name||"Topic prompt",due:0,interval:0});});
+   save();renderFlashList();renderCourses();$("aiResults").textContent=`Added ${cards.length} AI-generated flashcards to your saved deck. Open the Flashcards tab to review them.`;$("helperStatus").textContent=`${cards.length} flashcards generated and saved on this device.`;
+  }
+  if(action==="cbt"){
+   const qs=payload.data?.questions||[];if(!qs.length)throw new Error("No CBT questions were returned. Try another topic or PDF.");
+   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
+   qs.forEach(q=>{if(q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4){state.questions.push({id:Date.now()+Math.random(),course,question:String(q.question),options:q.options.map(String),correctIndex:q.correctIndex,explanation:String(q.explanation||"Review the source material."),answer:`Correct answer: ${q.options[q.correctIndex]}\nExplanation: ${q.explanation||"Review the source material."}`,topic:q.topic||"AI generated"});}});
+   save();renderBank();renderCourses();$("aiResults").textContent=`Added ${qs.length} AI-generated CBT questions to your question bank. Open Question bank or Test yourself to practise.`;$("helperStatus").textContent=`${qs.length} CBT questions generated and saved on this device.`;
+  }
+  return payload;
+ }catch(error){$("aiResults").textContent=error.message+"\n\nCheck your internet connection and try again. If the problem continues, the server's AI configuration or usage limit may need checking.";$("helperStatus").textContent="The AI request did not complete.";return null;}
+ finally{button.disabled=false;button.textContent=old;}
+}
+$("askTutor").onclick=()=>callStudyAI("tutor");
+$("makeFlashcards").onclick=()=>callStudyAI("flashcards");
+$("makeCBT").onclick=()=>callStudyAI("cbt");
+
+function fillReminderFields(){$("morningTime").value=state.reminders.morning||"06:00";$("nightTime").value=state.reminders.night||"21:30";}
+$("notifyBtn").onclick=async()=>{if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return;}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed. Keep the app open for reminder checks.":"Notification permission was not granted.";};
+$("saveReminders").onclick=()=>{state.reminders={morning:$("morningTime").value,night:$("nightTime").value};save();$("reminderStatus").textContent="Reminder times saved on this device.";};
+$("testReminder").onclick=()=>{if("Notification"in window&&Notification.permission==="granted")new Notification("MedStudy reminder",{body:"This is a test notification."});else $("reminderStatus").textContent="Enable notifications first, then test again.";};
+function checkReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),k=now.toDateString()+hm;if([state.reminders.morning,state.reminders.night].includes(hm)&&state.lastReminder!==k){state.lastReminder=k;save();new Notification("Time to study",{body:"Your scheduled study session is starting."});}}
+setInterval(checkReminders,20000);
+
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["flashTab","questionTab","quizTab","clinicalTab"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));});
+function renderFlashList(){const list=state.flashcards;$("flashList").innerHTML=list.length?list.map((f,i)=>`<div class="list-row"><div><b>${escapeHTML(f.front)}</b><div class="note">${escapeHTML(f.course)} • ${f.due&&f.due>Date.now()?"Scheduled for review":"Due now"}</div></div><button class="danger" data-delflash="${i}">Delete</button></div>`).join(""):'<p class="note">No flashcards yet. Add a question and answer above.</p>';document.querySelectorAll("[data-delflash]").forEach(b=>b.onclick=()=>{state.flashcards.splice(+b.dataset.delflash,1);save();renderFlashList();renderCourses();});}
+$("addFlash").onclick=()=>{const front=$("flashFront").value.trim(),back=$("flashBack").value.trim();if(!front||!back){alert("Add both the front and answer.");return;}state.flashcards.push({id:Date.now()+Math.random(),course:$("flashCourse").value,front,back,due:0,interval:0});$("flashFront").value="";$("flashBack").value="";save();renderFlashList();renderCourses();};
+$("reviewFlash").onclick=()=>{flashQueue=state.flashcards.filter(f=>!f.due||f.due<=Date.now());flashIndex=0;if(!flashQueue.length){alert("No flashcards are due. Add cards or review again later.");return;}$("flashReview").classList.remove("hidden");showFlash();};
+function showFlash(){const f=flashQueue[flashIndex];if(!f)return;$("flashPosition").textContent=`Card ${flashIndex+1} of ${flashQueue.length} • ${f.course}`;$("flashPrompt").textContent=f.front;$("flashAnswer").textContent=f.back;$("flashAnswer").classList.add("hidden");$("revealFlash").classList.remove("hidden");}
+$("revealFlash").onclick=()=>{$("flashAnswer").classList.remove("hidden");$("revealFlash").classList.add("hidden");};
+function gradeFlash(known){const f=flashQueue[flashIndex];if(!f)return;const live=state.flashcards.find(x=>x.id===f.id);if(live){if(known){live.interval=Math.max(1,(live.interval||0)*2||1);live.due=Date.now()+live.interval*86400000;}else{live.interval=0;live.due=Date.now();}}save();flashIndex++;if(flashIndex>=flashQueue.length){$("flashReview").classList.add("hidden");alert("Review session complete.");}else showFlash();renderFlashList();}
+$("flashAgain").onclick=()=>gradeFlash(false);$("flashKnown").onclick=()=>gradeFlash(true);$("closeFlash").onclick=()=>$("flashReview").classList.add("hidden");
+
+function renderBank(){const list=state.questions;$("bankCount").textContent=list.length+" questions saved";$("bankList").innerHTML=list.length?list.map((q,i)=>`<details><summary>${escapeHTML(q.course)} • ${escapeHTML(q.question)}</summary><p class="small">${escapeHTML(q.answer)}</p><button class="danger" data-delq="${i}">Delete question</button></details>`).join(""):'<p class="note">No questions saved yet.</p>';document.querySelectorAll("[data-delq]").forEach(b=>b.onclick=()=>{state.questions.splice(+b.dataset.delq,1);save();renderBank();renderCourses();});}
+$("addQuestion").onclick=()=>{const question=$("bankQuestion").value.trim(),answer=$("bankAnswer").value.trim();if(!question||!answer){alert("Add both a question and its expected answer.");return;}state.questions.push({id:Date.now()+Math.random(),course:$("bankCourse").value,question,answer});$("bankQuestion").value="";$("bankAnswer").value="";save();renderBank();renderCourses();};
+$("startQuiz").onclick=()=>{const course=$("quizCourse").value;quizQueue=state.questions.filter(q=>q.course===course);if(!quizQueue.length){$("quizStatus").textContent="No questions for this course yet. Add some in the Question bank tab.";return;}if($("quizMode").value==="random")quizQueue.sort(()=>Math.random()-.5);quizIndex=0;quizCorrect=0;$("quizBox").classList.remove("hidden");$("quizStatus").textContent=`${quizQueue.length} questions loaded.`;showQuiz();};
+function showQuiz(){const q=quizQueue[quizIndex];if(!q)return;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;$("quizPrompt").textContent=q.question;$("quizAnswer").textContent=q.answer;$("quizAnswer").classList.add("hidden");$("quizFeedback").classList.add("hidden");$("quizOptions").innerHTML="";const isMCQ=Array.isArray(q.options)&&q.options.length===4;$("quizOptions").classList.toggle("hidden",!isMCQ);$("showQuizAnswer").classList.toggle("hidden",isMCQ);$("markCorrect").classList.toggle("hidden",isMCQ);$("markWrong").classList.toggle("hidden",isMCQ);if(isMCQ){$("quizOptions").innerHTML=q.options.map((o,i)=>`<button class="secondary" data-answer-index="${i}">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join("");document.querySelectorAll("[data-answer-index]").forEach(b=>b.onclick=()=>{if($("quizFeedback").dataset.answered)return;$("quizFeedback").dataset.answered="yes";const chosen=+b.dataset.answerIndex,correct=chosen===q.correctIndex;if(correct)quizCorrect++;document.querySelectorAll("[data-answer-index]").forEach(x=>x.disabled=true);$("quizFeedback").classList.remove("hidden");$("quizFeedback").textContent=(correct?"Correct. ":"Not quite. ")+`Correct answer: ${String.fromCharCode(65+q.correctIndex)}. ${q.options[q.correctIndex]}\n${q.explanation||""}`;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;});}else{$("quizOptions").classList.add("hidden");$("showQuizAnswer").classList.remove("hidden");$("markCorrect").classList.remove("hidden");$("markWrong").classList.remove("hidden");}}
+$("showQuizAnswer").onclick=()=>$("quizAnswer").classList.remove("hidden");
+function nextQuiz(){quizIndex++;if(quizIndex>=quizQueue.length){$("quizPrompt").textContent=`Test finished. You answered ${quizCorrect} of ${quizQueue.length} MCQ items correctly (manual recall items are self-marked).`;$("quizPosition").textContent="Session complete";$("quizAnswer").classList.add("hidden");$("quizOptions").classList.add("hidden");$("quizFeedback").classList.add("hidden");$("showQuizAnswer").classList.add("hidden");$("markCorrect").classList.add("hidden");$("markWrong").classList.add("hidden");return;}showQuiz();}
+$("markCorrect").onclick=()=>{quizCorrect++;nextQuiz();};$("markWrong").onclick=()=>nextQuiz();$("nextQuiz").onclick=()=>nextQuiz();
+
+function backupData(){return {app:"MedStudy Command Centre",version:6,exportedAt:new Date().toISOString(),state};}
+function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-v6-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
+$("exportBtn").onclick=exportBackup;$("backupNow").onclick=exportBackup;
+$("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Restore this backup? Current study data will be replaced."))return;const restored={...blankState(),...incoming};restored.flashcards=Array.isArray(incoming.flashcards)?incoming.flashcards:[];restored.questions=Array.isArray(incoming.questions)?incoming.questions:[];restored.notesByCourse=incoming.notesByCourse&&typeof incoming.notesByCourse==="object"?incoming.notesByCourse:{};if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;restored.days=incoming.days||{};state=restored;save();location.reload();}catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
+$("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs.map(f=>({name:f.name,size:f.size,course:f.course||"",textExtracted:!!f.text,pages:f.pages||null}));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-pdf-library-list.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
+
+async function init(){
+ try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadBuiltInCatalogue();await renderPdfList();showClock();
+}
+init().catch(e=>console.error(e));
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
+</script>
+</body>
+</html>
