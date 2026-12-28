@@ -159,17 +159,18 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
   <section class="card s6" id="tutor">
    <h2>AI Nursing Tutor & PDF study assistant</h2>
-   <div class="notice">Choose a PDF and extract its text to let MedStudy ground explanations, flashcards and practice questions in your lecture material. AI features require an internet connection. Your API key stays on the server.</div>
+   <div class="notice">Use ChatGPT Free without API credits. Select a PDF with extracted text or enter a topic, prepare a prompt, then paste it into the ChatGPT tab that opens. For flashcards and CBT, request JSON and import ChatGPT response below. ChatGPT runs separately from MedStudy.</div>
    <label class="label" for="docSelect" style="margin-top:10px">Choose a PDF</label><select class="field" id="docSelect"><option value="">No extracted documents yet</option></select>
    <label class="label" for="docQuestion" style="margin-top:10px">What do you want explained?</label><textarea class="field" id="docQuestion" placeholder="Example: Why do we use initial moles for both the weak acid and its salt in a buffer calculation?"></textarea>
-   <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Ask AI tutor</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy question + passages</button></div>
+   <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Ask ChatGPT</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy prepared prompt</button></div>
    <div class="split" style="margin-top:12px">
     <div><label class="label" for="aiCount">Number of generated items</label><select class="field" id="aiCount"><option value="5">5 items</option><option value="10" selected>10 items</option><option value="15">15 items</option></select></div>
-    <div><label class="label">Create from selected PDF</label><div class="actions"><button id="makeFlashcards">Generate flashcards</button><button id="makeCBT">Generate CBT questions</button></div></div>
+    <div><label class="label">Create from selected PDF</label><div class="actions"><button id="makeFlashcards">Prepare flashcard prompt</button><button id="makeCBT">Prepare CBT prompt</button></div></div>
    </div>
    <div class="note" id="helperStatus" style="margin-top:8px">Select a PDF with extracted text, or enter a topic/question for the AI tutor.</div>
    <div class="result hidden" id="aiResults" aria-live="polite"></div>
    <div class="result hidden" id="passageResults"></div>
+   <div class="card" style="margin-top:12px;background:#081a30;border:1px solid #17416c"><h3>Import AI study materials from ChatGPT</h3><p class="note">After ChatGPT returns the requested JSON for flashcards or CBT, copy its response and paste it here. Tutor explanations do not need importing.</p><label class="label" for="chatImportType">Response type</label><select class="field" id="chatImportType"><option value="flashcards">Flashcards</option><option value="cbt">CBT questions</option></select><label class="label" for="chatResponse" style="margin-top:8px">Paste ChatGPT response</label><textarea class="field" id="chatResponse" rows="5" placeholder="Paste the JSON response here"></textarea><div class="actions" style="margin-top:8px"><button class="primary" id="importChatResponse">Import into MedStudy</button></div><div class="note" id="chatImportStatus" style="margin-top:8px">Your imported cards and questions are saved on this device.</div></div>
   </section>
 
   <section class="card s12" id="revision">
@@ -239,7 +240,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    <div class="actions" style="margin-top:11px"><button class="primary" id="backupNow">Download study backup</button><label class="pill" style="cursor:pointer">Restore study backup <input type="file" id="restoreInput" accept="application/json" hidden></label><button class="ghost" id="exportPDFList">Export PDF list</button></div>
    <div class="note" id="backupStatus" style="margin-top:8px">Keep a copy outside this browser. Restoring a backup replaces the current study data.</div>
    <details style="margin-top:12px"><summary>What works online and offline?</summary>
-    <p class="note">Offline after the app has been opened and cached: the timetable, saved progress, notes, flashcards, question bank, timer and previously extracted PDF text. Uploaded PDFs remain on this device. Online: first-time PDF text extraction (loads PDF.js from a CDN) and AI tutor, AI flashcard generation and AI CBT generation through the connected server API. The built-in catalogue currently contains three uploaded PDFs; add the remaining course PDFs when they are available. Automatic cloud sync and guaranteed alarms while the app is closed are not provided.</p>
+    <p class="note">Offline after the app has been opened and cached: the timetable, saved progress, notes, flashcards, question bank, timer and previously extracted PDF text. Uploaded PDFs remain on this device. Online: first-time PDF text extraction (loads PDF.js from a CDN). ChatGPT study prompts open ChatGPT separately; ChatGPT Free usage limits apply. Flashcards and CBT responses can be imported manually. The built-in catalogue currently contains three uploaded PDFs; add the remaining course PDFs when they are available. Automatic cloud sync and guaranteed alarms while the app is closed are not provided.</p>
    </details>
   </section>
  </div>
