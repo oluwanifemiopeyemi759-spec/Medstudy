@@ -99,13 +99,92 @@ $("clearDay").onclick=()=>{if(confirm("Clear both session checks for Day "+(sele
 $("minutes").onchange=()=>{timerLeft=Math.max(1,Math.min(180,+$("minutes").value||25))*60;showClock();};
 $("timerPreset").onchange=()=>{$("minutes").value=$("timerPreset").value;timerLeft=+$("minutes").value*60;showClock();};
 function showClock(){$("clock").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0");}
-function playTone(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();const now=audioCtx.currentTime;[0,.32,.64].forEach((o,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=i===1?1046:880;gain.gain.setValueAtTime(.0001,now+o);gain.gain.exponentialRampToValueAtTime(.2,now+o+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+o+.23);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+o);osc.stop(now+o+.25);});}catch(e){}}
+function playTone(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+  const ctx=audioCtx,t=ctx.currentTime,notes=[659.25,783.99,987.77,1174.66,987.77,1318.51];
+  notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+i*.19;o.type="triangle";o.frequency.setValueAtTime(hz,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.105,at+.025);g.gain.exponentialRampToValueAtTime(.0001,at+.48);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.5);});
+  const length=Math.floor(ctx.sampleRate*.62),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+  [0,.11,.22,.33,.44].forEach((offset,i)=>{const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain(),at=t+offset;src.buffer=buffer;filter.type="bandpass";filter.frequency.value=1450+i*90;filter.Q.value=.8;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.035,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+.105);src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start(at);src.stop(at+.12);});
+  [0,.42].forEach(offset=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+offset;o.type="sine";o.frequency.setValueAtTime(125,at);o.frequency.exponentialRampToValueAtTime(58,at+.16);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.13,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.2);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.22);});
+ }catch(e){}
+}
 function stopAlarm(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;if(navigator.vibrate)navigator.vibrate(0);$("stopAlarm").classList.add("hidden");}
-function startAlarm(){stopAlarm();$("stopAlarm").classList.remove("hidden");$("timerStatus").textContent="Time is up — alarm ringing. Stop it when ready.";playTone();alarmInterval=setInterval(playTone,1300);if(navigator.vibrate)navigator.vibrate([300,150,300,150,600]);}
+function startAlarm(){stopAlarm();$("stopAlarm").classList.remove("hidden");$("timerStatus").textContent="Time is up — alarm ringing. Stop it when ready.";playTone();alarmInterval=setInterval(playTone,2600);if(navigator.vibrate)navigator.vibrate([300,150,300,150,600]);}
 $("startTimer").onclick=()=>{if(timerRunning)return;timerRunning=true;timerLastTick=Date.now();timerEndsAt=timerLastTick+timerLeft*1000;$("timerStatus").textContent="Focus session running.";timerId=setInterval(()=>{const now=Date.now();const remaining=Math.max(0,Math.ceil((timerEndsAt-now)/1000));const elapsed=Math.max(0,Math.floor((now-timerLastTick)/1000));timerLastTick=now;timerLeft=remaining;state.seconds=(state.seconds||0)+elapsed;showClock();if(state.seconds%15===0){save();renderStats();}if(timerLeft<=0){clearInterval(timerId);timerRunning=false;timerLeft=0;showClock();save();renderStats();startAlarm();if("Notification"in window&&Notification.permission==="granted")new Notification("Focus session complete",{body:"Your study timer has finished."});}},1000);};
 $("pauseTimer").onclick=()=>{if(timerRunning){const now=Date.now();timerLeft=Math.max(0,Math.ceil((timerEndsAt-now)/1000));state.seconds=(state.seconds||0)+Math.max(0,Math.floor((now-timerLastTick)/1000));timerLastTick=now;}clearInterval(timerId);timerRunning=false;$("timerStatus").textContent="Paused.";showClock();save();};
 $("resetTimer").onclick=()=>{clearInterval(timerId);timerRunning=false;timerEndsAt=0;stopAlarm();timerLeft=Math.max(1,Math.min(180,+$("minutes").value||25))*60;showClock();$("timerStatus").textContent="Timer reset.";};
 $("stopAlarm").onclick=()=>{stopAlarm();$("timerStatus").textContent="Alarm stopped.";};
+
+let cbtBank=[],cbtQueue=[],cbtAnswers={},cbtIndex=0,cbtTimerId=null,cbtEndsAt=0,cbtDurationSeconds=0,cbtStartedAt=0,cbtSubmitting=false;
+function formatCbtTime(seconds){const s=Math.max(0,Math.floor(seconds));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+async function loadCbtBank(){
+ try{
+  const response=await fetch("./question-bank.json");if(!response.ok)throw new Error("Question bank file unavailable");
+  const data=await response.json(),raw=Array.isArray(data.questions)?data.questions:[];
+  cbtBank=raw.filter(q=>q&&q.course&&q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&q.explanation);
+  $("cbtPoolCount").textContent=cbtBank.length.toLocaleString()+" validated questions loaded • bank capacity 5,000";
+  $("cbtStart").disabled=cbtBank.length===0;
+  $("cbtCourse").addEventListener("change",updateCbtPoolCount);$("cbtQuestionCount").addEventListener("change",updateCbtPoolCount);updateCbtPoolCount();
+ }catch(e){cbtBank=[];$("cbtPoolCount").textContent="Question bank could not load: "+e.message;$("cbtStart").disabled=true;}
+}
+function updateCbtPoolCount(){
+ const course=$("cbtCourse").value,available=cbtBank.filter(q=>course==="ALL"||q.course===course).length;
+ const choice=$("cbtQuestionCount").value,requested=choice==="all"?available:Number(choice);
+ $("cbtPoolCount").textContent=available.toLocaleString()+" available for this selection • "+Math.min(available,requested).toLocaleString()+" will be used";
+}
+function renderCbtNav(){
+ const nav=$("cbtNavGrid");
+ nav.innerHTML=cbtQueue.map((q,i)=>'<button type="button" class="'+(cbtAnswers[i]!==undefined?"answered ":"")+(i===cbtIndex?"current":"")+'" data-cbtnav="'+i+'" aria-label="Go to question '+(i+1)+'">'+(i+1)+'</button>').join("");
+ nav.querySelectorAll("[data-cbtnav]").forEach(b=>b.onclick=()=>{cbtIndex=Number(b.dataset.cbtnav);renderCbtQuestion();});
+ $("cbtAnswered").textContent=Object.keys(cbtAnswers).length+" of "+cbtQueue.length+" answered";
+}
+function renderCbtQuestion(){
+ const q=cbtQueue[cbtIndex];if(!q)return;
+ $("cbtCourseLabel").textContent=q.course;$("cbtPosition").textContent="Question "+(cbtIndex+1)+" of "+cbtQueue.length;
+ $("cbtTopic").textContent=q.topic||q.sourceTitle||"Course question";$("cbtPrompt").textContent=q.question;
+ $("cbtOptions").innerHTML=q.options.map((option,i)=>'<button type="button" class="cbt-option '+(cbtAnswers[cbtIndex]===i?"selected":"")+'" data-cbtopt="'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHTML(option)+'</button>').join("");
+ $("cbtOptions").querySelectorAll("[data-cbtopt]").forEach(b=>b.onclick=()=>{if(cbtSubmitting)return;cbtAnswers[cbtIndex]=Number(b.dataset.cbtopt);renderCbtQuestion();});
+ $("cbtPrev").disabled=cbtIndex===0;$("cbtNext").disabled=cbtIndex===cbtQueue.length-1;
+ $("cbtProgressBar").style.width=(Object.keys(cbtAnswers).length/cbtQueue.length*100)+"%";renderCbtNav();
+}
+function startCbtClock(){
+ clearInterval(cbtTimerId);cbtEndsAt=Date.now()+cbtDurationSeconds*1000;
+ const tick=()=>{const left=Math.max(0,Math.ceil((cbtEndsAt-Date.now())/1000));$("cbtTimer").textContent=formatCbtTime(left);if(left<=0){clearInterval(cbtTimerId);cbtTimerId=null;submitCbt(true);}};
+ tick();cbtTimerId=setInterval(tick,1000);
+}
+function startCbtExam(){
+ const course=$("cbtCourse").value,pool=cbtBank.filter(q=>course==="ALL"||q.course===course);
+ if(!pool.length){$("cbtPoolCount").textContent="No questions are available for this course.";return;}
+ const selected=$("cbtQuestionCount").value,requested=selected==="all"?pool.length:Number(selected),count=Math.min(pool.length,requested,5000);
+ if(!count){$("cbtPoolCount").textContent="No valid questions found.";return;}
+ cbtQueue=pool.slice();if($("cbtOrder").value==="random"){for(let i=cbtQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cbtQueue[i],cbtQueue[j]]=[cbtQueue[j],cbtQueue[i]];}}
+ cbtQueue=cbtQueue.slice(0,count);cbtAnswers={};cbtIndex=0;cbtSubmitting=false;
+ cbtDurationSeconds=Math.max(1,Number($("cbtDuration").value)||60)*60;cbtStartedAt=Date.now();
+ $("cbtResult").classList.add("hidden");$("cbtExam").classList.remove("hidden");
+ try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}catch(e){}
+ renderCbtQuestion();startCbtClock();$("cbtExam").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function submitCbt(autoSubmit){
+ if(cbtSubmitting||!cbtQueue.length)return;
+ if(!autoSubmit&&Object.keys(cbtAnswers).length<cbtQueue.length&&!confirm("Some questions are unanswered. Submit now? Unanswered questions receive zero."))return;
+ cbtSubmitting=true;clearInterval(cbtTimerId);cbtTimerId=null;
+ const used=Math.min(cbtDurationSeconds,Math.max(0,Math.floor((Date.now()-cbtStartedAt)/1000)));
+ let correct=0,unanswered=0;const missed=[];
+ cbtQueue.forEach((q,i)=>{const chosen=cbtAnswers[i];if(chosen===undefined)unanswered++;else if(chosen===q.correctIndex)correct++;if(chosen!==q.correctIndex)missed.push({q,i,chosen});});
+ const percent=Math.round(correct/cbtQueue.length*100);
+ $("cbtScore").textContent=correct+"/"+cbtQueue.length;$("cbtPercent").textContent=percent+"%";$("cbtUnanswered").textContent=unanswered;$("cbtTimeUsed").textContent=formatCbtTime(used);
+ $("cbtResultMessage").textContent=(autoSubmit?"Time expired. Your examination was submitted automatically. ":"Examination submitted. ")+(percent>=70?"Good work — review the explanations to strengthen retention.":percent>=50?"Keep practising. Review the missed concepts before your next attempt.":"Use the answer review to revisit the topics, then try another timed attempt.");
+ $("cbtReview").innerHTML=missed.length?missed.map(({q,i,chosen})=>'<details class="cbt-review-item"><summary>Q'+(i+1)+' • '+escapeHTML(q.course)+' • '+escapeHTML(q.topic||q.sourceTitle||"Review")+' — '+(chosen===undefined?"Unanswered":"Incorrect")+'</summary><p><b>'+escapeHTML(q.question)+'</b></p><p>Your answer: '+(chosen===undefined?"No answer":escapeHTML(q.options[chosen]))+'</p><p>Correct answer: <b>'+escapeHTML(q.options[q.correctIndex])+'</b></p><p>'+escapeHTML(q.explanation)+'</p><p class="note">Source: '+escapeHTML(q.sourceTitle||q.sourceType||"MedStudy question bank")+(q.page?" • page "+escapeHTML(q.page):"")+'</p></details>').join(""):'<p class="note">Excellent — all answers were correct. No corrections are needed.</p>';
+ if(!Array.isArray(state.cbtHistory))state.cbtHistory=[];state.cbtHistory.unshift({date:Date.now(),course:$("cbtCourse").value,count:cbtQueue.length,correct,percent,unanswered,timeUsed:used});state.cbtHistory=state.cbtHistory.slice(0,30);save();
+ $("cbtExam").classList.add("hidden");$("cbtResult").classList.remove("hidden");if(autoSubmit)startAlarm();$("cbtResult").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("cbtStart").onclick=startCbtExam;
+$("cbtPrev").onclick=()=>{if(cbtIndex>0){cbtIndex--;renderCbtQuestion();}};
+$("cbtNext").onclick=()=>{if(cbtIndex<cbtQueue.length-1){cbtIndex++;renderCbtQuestion();}};
+$("cbtSubmit").onclick=()=>submitCbt(false);
+$("cbtNewExam").onclick=()=>{$("cbtResult").classList.add("hidden");$("cbtExam").classList.add("hidden");cbtQueue=[];cbtAnswers={};cbtSubmitting=false;$("cbtCourse").focus();};
 
 function connection(){ $("connection").textContent=navigator.onLine?"Online • device-local data":"Offline • device-local mode"; }
 addEventListener("online",connection);addEventListener("offline",connection);connection();
@@ -264,14 +343,27 @@ function gradeFlash(known){const f=flashQueue[flashIndex];if(!f)return;const liv
 $("flashAgain").onclick=()=>gradeFlash(false);$("flashKnown").onclick=()=>gradeFlash(true);$("closeFlash").onclick=()=>$("flashReview").classList.add("hidden");
 
 const BIO_DIAGRAMS=[
-{title:"Animal cell",prompt:"Identify the numbered organelles.",svg:'<svg viewBox="0 0 420 220" role="img" aria-label="Animal cell"><ellipse cx="210" cy="110" rx="175" ry="85" fill="#173d61" stroke="#72caff" stroke-width="5"/><ellipse cx="210" cy="110" rx="55" ry="43" fill="#754a9c" stroke="#d5b8ff" stroke-width="3"/><circle cx="210" cy="110" r="14" fill="#d6a6ff"/><g fill="#54d9c2"><ellipse cx="105" cy="145" rx="24" ry="10"/><ellipse cx="310" cy="75" rx="24" ry="10"/></g><g fill="#fff" font-size="16"><circle cx="210" cy="110" r="14" fill="#10253c"/><text x="205" y="116">1</text><circle cx="105" cy="145" r="14" fill="#10253c"/><text x="100" y="151">2</text><circle cx="310" cy="75" r="14" fill="#10253c"/><text x="305" y="81">3</text></g></svg>',answers:["1. Nucleus — contains DNA and controls cell activities.","2. Mitochondrion — produces ATP during cellular respiration.","3. Ribosome — site of protein synthesis."]},
-{title:"Plant cell",prompt:"Identify the numbered plant-cell structures.",svg:'<svg viewBox="0 0 420 220" role="img" aria-label="Plant cell"><rect x="35" y="25" width="350" height="170" rx="18" fill="#24583e" stroke="#9df0ad" stroke-width="8"/><rect x="50" y="40" width="320" height="140" rx="14" fill="#173d54" stroke="#7bd8d1" stroke-width="4"/><rect x="155" y="65" width="145" height="95" rx="16" fill="#2e7891"/><circle cx="105" cy="95" r="25" fill="#8454a5"/><g fill="#8be09d"><ellipse cx="95" cy="150" rx="22" ry="10"/><ellipse cx="330" cy="65" rx="22" ry="10"/></g><g fill="#fff" font-size="16"><circle cx="40" cy="25" r="14" fill="#10253c"/><text x="35" y="31">1</text><circle cx="225" cy="110" r="14" fill="#10253c"/><text x="220" y="116">2</text><circle cx="95" cy="150" r="14" fill="#10253c"/><text x="90" y="156">3</text></g></svg>',answers:["1. Cell wall — support and protection.","2. Large central vacuole — stores cell sap and maintains turgor.","3. Chloroplast — contains chlorophyll for photosynthesis."]},
-{title:"Neuron",prompt:"Identify the parts and trace the impulse direction.",svg:'<svg viewBox="0 0 420 200" role="img" aria-label="Neuron"><g fill="none" stroke="#75d9ff" stroke-width="6" stroke-linecap="round"><path d="M115 100 L40 45 M115 100 L35 150 M115 100 L120 30 M155 100 H330 M330 100 L390 55 M330 100 L390 150"/></g><circle cx="135" cy="100" r="30" fill="#704c9b" stroke="#d8b8ff" stroke-width="4"/><path d="M170 100 H325" stroke="#ffc56f" stroke-width="16" stroke-linecap="round"/><g fill="#fff" font-size="16"><circle cx="40" cy="45" r="14" fill="#10253c"/><text x="35" y="51">1</text><circle cx="135" cy="100" r="14" fill="#10253c"/><text x="130" y="106">2</text><circle cx="245" cy="100" r="14" fill="#10253c"/><text x="240" y="106">3</text><circle cx="390" cy="55" r="14" fill="#10253c"/><text x="385" y="61">4</text></g></svg>',answers:["1. Dendrites — receive signals.","2. Cell body — contains nucleus.","3. Axon — conducts impulses away from the cell body.","4. Axon terminals — communicate with the next cell."]},
-{title:"Typical flower",prompt:"Identify the numbered flower structures.",svg:'<svg viewBox="0 0 420 220" role="img" aria-label="Flower"><path d="M210 115 V210" stroke="#75d98c" stroke-width="10"/><g fill="#d95b9e" stroke="#ffb1d2" stroke-width="3"><ellipse cx="210" cy="55" rx="32" ry="52"/><ellipse cx="155" cy="90" rx="32" ry="52" transform="rotate(-55 155 90)"/><ellipse cx="265" cy="90" rx="32" ry="52" transform="rotate(55 265 90)"/></g><path d="M210 30 V125" stroke="#e9d77b" stroke-width="7"/><circle cx="210" cy="28" r="10" fill="#fff1a1"/><ellipse cx="210" cy="125" rx="18" ry="22" fill="#75bb67"/><g fill="#fff" font-size="16"><circle cx="210" cy="28" r="14" fill="#10253c"/><text x="205" y="34">1</text><circle cx="210" cy="125" r="14" fill="#10253c"/><text x="205" y="131">2</text><circle cx="155" cy="90" r="14" fill="#10253c"/><text x="150" y="96">3</text></g></svg>',answers:["1. Stigma — receives pollen.","2. Ovary — contains ovules.","3. Petal — attracts pollinators."]},
-{title:"Digestive tract",prompt:"Identify the numbered organs in the digestive pathway.",svg:'<svg viewBox="0 0 420 220" role="img" aria-label="Digestive system"><path d="M160 15 Q190 45 175 75" fill="none" stroke="#e6b46c" stroke-width="14"/><path d="M175 75 Q270 60 275 110 Q280 155 220 145 Q175 140 185 100" fill="none" stroke="#ed8a75" stroke-width="20"/><path d="M125 100 Q75 90 80 150 Q90 200 160 190 Q250 180 310 190 Q360 190 350 130" fill="none" stroke="#77c58a" stroke-width="15"/><g fill="#fff" font-size="16"><circle cx="160" cy="20" r="14" fill="#10253c"/><text x="155" y="26">1</text><circle cx="250" cy="100" r="14" fill="#10253c"/><text x="245" y="106">2</text><circle cx="300" cy="190" r="14" fill="#10253c"/><text x="295" y="196">3</text></g></svg>',answers:["1. Oesophagus — moves food to the stomach.","2. Stomach — churns food and begins protein digestion.","3. Large intestine — absorbs water and forms faeces."]}
+ {title:"Plant and animal cell comparison",prompt:"Study the labelled cell structures. Which structures are shared by both cells, and which are characteristic of plant cells?",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Simple_plant_and_animal_cell.svg",source:"https://commons.wikimedia.org/wiki/File:Simple_plant_and_animal_cell.svg",credit:"Tomáš Kebert & umimeto.org • CC BY-SA 4.0",answers:["Both cells contain a cell membrane, cytoplasm, nucleus, mitochondria and ribosomes.","Plant cells characteristically have a cellulose cell wall, chloroplasts and a large central vacuole.","Animal cells do not have a cellulose cell wall or chloroplasts."]},
+ {title:"Neuron structure",prompt:"Trace how a signal travels through a neuron. Identify the dendrites, cell body, axon, myelin sheath and axon terminals.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Complete_neuron_cell_diagram_en.svg",source:"https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg",credit:"LadyofHats • Public domain",answers:["Dendrites receive incoming signals.","The cell body (soma) contains the nucleus and integrates signals.","The axon carries nerve impulses away from the cell body.","The myelin sheath insulates the axon and increases conduction speed.","Axon terminals communicate with another neuron, muscle or gland."]},
+ {title:"Human heart anatomy",prompt:"Use the anatomical illustration to identify the chambers, major vessels and valves. Then trace the route of blood through the heart.",image:"https://f4zrqxltqjqrvhuu.public.blob.vercel-storage.com/assets/media/human-heart-anatomy.svg",source:"https://www.entermedschool.org/en/resources/media/human-heart-anatomy",credit:"EnterMedSchool.org • CC BY 4.0",answers:["The right atrium receives deoxygenated blood from the body.","The right ventricle pumps blood to the lungs through the pulmonary artery.","The left atrium receives oxygenated blood from the lungs through the pulmonary veins.","The left ventricle pumps oxygenated blood into the aorta for distribution to the body.","Valves prevent backflow and maintain one-way blood flow."]},
+ {title:"Mature flower structure",prompt:"Identify the male and female reproductive structures of a flower and explain the role of petals and sepals.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Mature_flower_diagram.svg",source:"https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg",credit:"Mariana Ruiz (LadyofHats) • Public domain",answers:["The stamen is the male reproductive part and consists of anther and filament.","The carpel/pistil is the female reproductive part and includes stigma, style and ovary.","The anther produces pollen grains; the stigma receives pollen.","The ovary contains ovules, which develop into seeds after fertilisation.","Petals often attract pollinators; sepals protect the developing flower bud."]},
+ {title:"Human digestive system",prompt:"Follow the pathway taken by food and identify the accessory organs that contribute digestive secretions.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Digestive_system_diagram_en.svg",source:"https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg",credit:"Mariana Ruiz (LadyofHats) • Public domain",answers:["Food passes through the mouth, pharynx, oesophagus, stomach, small intestine, large intestine, rectum and anus.","The stomach stores and churns food and begins substantial protein digestion.","Most digestion and nutrient absorption occur in the small intestine.","The liver produces bile; the gallbladder stores and concentrates it.","The pancreas releases digestive enzymes and bicarbonate into the small intestine."]},
+ {title:"Mitochondrion structure",prompt:"Study the double-membrane structure. Explain how the inner membrane and its folds support ATP production.",image:"https://f4zrqxltqjqrvhuu.public.blob.vercel-storage.com/assets/media/mitochondria-structure.svg",source:"https://www.entermedschool.org/en/resources/media/mitochondria-structure",credit:"EnterMedSchool.org • CC BY 4.0",answers:["The outer membrane forms the organelle's outer boundary.","The inner membrane contains components of the electron transport chain.","Cristae are folds of the inner membrane that increase surface area.","The matrix contains enzymes involved in aerobic respiration, including the Krebs cycle.","Mitochondria are major sites of ATP production during aerobic respiration."]}
 ];
 let bioDiagramIndex=0;
-function renderBioDiagram(){const d=BIO_DIAGRAMS[bioDiagramIndex];if(!d)return;$("bioDiagramPosition").textContent="Diagram "+(bioDiagramIndex+1)+" of "+BIO_DIAGRAMS.length;$("bioDiagramTitle").textContent=d.title;$("bioDiagramPrompt").textContent=d.prompt;$("bioDiagramSvg").innerHTML=d.svg;$("bioDiagramAnswer").classList.add("hidden");$("bioDiagramAnswer").innerHTML="";$("bioDiagramReveal").textContent="Reveal labels and answers";}
+function renderBioDiagram(){
+ const d=BIO_DIAGRAMS[bioDiagramIndex];if(!d)return;
+ $("bioDiagramPosition").textContent="Diagram "+(bioDiagramIndex+1)+" of "+BIO_DIAGRAMS.length;
+ $("bioDiagramTitle").textContent=d.title;$("bioDiagramPrompt").textContent=d.prompt;
+ const host=$("bioDiagramSvg"),img=document.createElement("img");
+ img.src=d.image;img.alt=d.title+" educational diagram";img.loading="lazy";img.referrerPolicy="no-referrer";
+ img.onerror=()=>{host.textContent="This illustration could not load. Check your connection or open the credited source.";};
+ const credit=document.createElement("a");credit.href=d.source;credit.target="_blank";credit.rel="noopener noreferrer";credit.className="bio-diagram-credit";credit.textContent=d.credit+" • View source";
+ const frame=document.createElement("div");frame.className="bio-diagram-image";frame.appendChild(img);
+ host.replaceChildren(frame,credit);
+ $("bioDiagramAnswer").classList.add("hidden");$("bioDiagramAnswer").innerHTML="";
+ $("bioDiagramReveal").textContent="Reveal labels and answers";
+}
 function syncBioDiagram(){const on=$("flashCourse").value==="BIO 101";$("bioDiagramModule").classList.toggle("hidden",!on);if(on)renderBioDiagram();}
 $("flashCourse").addEventListener("change",()=>{renderFlashList();syncBioDiagram();});
 $("bioDiagramPrev").onclick=()=>{bioDiagramIndex=(bioDiagramIndex+BIO_DIAGRAMS.length-1)%BIO_DIAGRAMS.length;renderBioDiagram();};
@@ -294,7 +386,7 @@ $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs
 
 async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
- fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();syncBioDiagram();renderBank();await loadBuiltInCatalogue();await renderPdfList();showClock();
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();syncBioDiagram();renderBank();await loadCbtBank();await loadBuiltInCatalogue();await renderPdfList();showClock();
 }
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
