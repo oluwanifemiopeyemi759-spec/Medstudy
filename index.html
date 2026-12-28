@@ -463,18 +463,22 @@ ${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.
 async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
 function words(s){return (s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how"].includes(w));}
 let lastPrompt="";
-$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.
-
-Question: ${q}
-
-Source: ${doc.name}
-
-Relevant PDF passages:
-${ranked.map((x,i)=>`Passage ${i+1}:
-${x.chunk.slice(0,2300)}`).join("
-
-")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits
-${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+$("findPassages").onclick=async()=>{
+ const q=$("docQuestion").value.trim();
+ if(!q){$("helperStatus").textContent="Enter a question first.";return;}
+ try{
+  const doc=await getSelectedDocument();
+  if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}
+  const terms=[...new Set(words(q))];
+  const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
+  const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+  if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}
+  lastPrompt="Please explain this question clearly at first-year university level.\\n\\nQuestion: "+q+"\\n\\nSource: "+doc.name+"\\n\\nRelevant PDF passages:\\n"+ranked.map((x,i)=>"Passage "+(i+1)+":\\n"+x.chunk.slice(0,2300)).join("\\n\\n");
+  $("passageResults").classList.remove("hidden");
+  $("passageResults").textContent=ranked.map((x,i)=>"MATCH "+(i+1)+" • "+x.score+" keyword hits\\n"+x.chunk.slice(0,1700)).join("\\n\\n────────────────────────\\n\\n");
+  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Review the retrieved source passages to locate the answer in your notes.";
+ }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
+};
 $("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied for use in your own study notes.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
