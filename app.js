@@ -146,7 +146,7 @@ function renderCbtQuestion(){
  $("cbtTopic").textContent=q.topic||q.sourceTitle||"Course question";$("cbtPrompt").textContent=q.question;
  $("cbtOptions").innerHTML=q.options.map((option,i)=>'<button type="button" class="cbt-option '+(cbtAnswers[cbtIndex]===i?"selected":"")+'" data-cbtopt="'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHTML(option)+'</button>').join("");
  $("cbtOptions").querySelectorAll("[data-cbtopt]").forEach(b=>b.onclick=()=>{if(cbtSubmitting)return;cbtAnswers[cbtIndex]=Number(b.dataset.cbtopt);renderCbtQuestion();});
- $("cbtPrev").disabled=cbtIndex===0;$("cbtNext").disabled=cbtIndex===cbtQueue.length-1;
+ $("cbtPrev").disabled=cbtIndex===0;$("cbtNext").disabled=false;$("cbtNext").textContent=cbtIndex===cbtQueue.length-1?"Submit & see result →":"Save answer & next →";
  $("cbtProgressBar").style.width=(Object.keys(cbtAnswers).length/cbtQueue.length*100)+"%";renderCbtNav();
 }
 function startCbtClock(){
@@ -183,7 +183,7 @@ function submitCbt(autoSubmit){
 }
 $("cbtStart").onclick=startCbtExam;
 $("cbtPrev").onclick=()=>{if(cbtIndex>0){cbtIndex--;renderCbtQuestion();}};
-$("cbtNext").onclick=()=>{if(cbtIndex<cbtQueue.length-1){cbtIndex++;renderCbtQuestion();}};
+$("cbtNext").onclick=()=>{if(cbtIndex<cbtQueue.length-1){cbtIndex++;renderCbtQuestion();}else submitCbt(false);};
 $("cbtSubmit").onclick=()=>submitCbt(false);
 $("cbtNewExam").onclick=()=>{$("cbtResult").classList.add("hidden");$("cbtExam").classList.add("hidden");cbtQueue=[];cbtAnswers={};cbtSubmitting=false;$("cbtCourse").focus();};
 
@@ -356,12 +356,11 @@ function renderBioDiagram(){
  const d=BIO_DIAGRAMS[bioDiagramIndex];if(!d)return;
  $("bioDiagramPosition").textContent="Diagram "+(bioDiagramIndex+1)+" of "+BIO_DIAGRAMS.length;
  $("bioDiagramTitle").textContent=d.title;$("bioDiagramPrompt").textContent=d.prompt;
- const host=$("bioDiagramSvg"),img=document.createElement("img");
- img.src=d.image;img.alt=d.title+" educational diagram";img.loading="lazy";img.referrerPolicy="no-referrer";
- img.onerror=()=>{host.textContent="This illustration could not load. Check your connection or open the credited source.";};
- const credit=document.createElement("a");credit.href=d.source;credit.target="_blank";credit.rel="noopener noreferrer";credit.className="bio-diagram-credit";credit.textContent=d.credit+" • View source";
- const frame=document.createElement("div");frame.className="bio-diagram-image";frame.appendChild(img);
- host.replaceChildren(frame,credit);
+ const host=$("bioDiagramSvg");
+ if(d.svg){host.innerHTML=d.svg;const svg=host.querySelector("svg");if(svg){svg.removeAttribute("width");svg.removeAttribute("height");svg.setAttribute("preserveAspectRatio","xMidYMid meet");}}
+ else if(d.image){const img=document.createElement("img");img.src=d.image;img.alt=d.title+" educational diagram";img.loading="lazy";img.onerror=()=>{host.textContent="This illustration could not load. Check your connection or open the credited source.";};host.replaceChildren(img);}
+ else host.textContent="Diagram unavailable.";
+ if(d.source){const credit=document.createElement("a");credit.href=d.source;credit.target="_blank";credit.rel="noopener noreferrer";credit.className="bio-diagram-credit";credit.textContent=(d.credit||"Source")+" • View source";host.appendChild(credit);}
  $("bioDiagramAnswer").classList.add("hidden");$("bioDiagramAnswer").innerHTML="";
  $("bioDiagramReveal").textContent="Reveal labels and answers";
 }
