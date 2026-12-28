@@ -126,12 +126,12 @@ async function loadCbtBank(){
   cbtBank=raw.filter(q=>q&&q.course&&q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&q.explanation);
   $("cbtPoolCount").textContent=cbtBank.length.toLocaleString()+" validated questions loaded • bank capacity 5,000";
   $("cbtStart").disabled=cbtBank.length===0;
-  $("cbtCourse").addEventListener("change",updateCbtPoolCount);$("cbtQuestionCount").addEventListener("change",updateCbtPoolCount);updateCbtPoolCount();
+  $("cbtCourse").addEventListener("change",updateCbtPoolCount);$("cbtQuestionCount").addEventListener("input",updateCbtPoolCount);updateCbtPoolCount();
  }catch(e){cbtBank=[];$("cbtPoolCount").textContent="Question bank could not load: "+e.message;$("cbtStart").disabled=true;}
 }
 function updateCbtPoolCount(){
  const course=$("cbtCourse").value,available=cbtBank.filter(q=>course==="ALL"||q.course===course).length;
- const choice=$("cbtQuestionCount").value,requested=choice==="all"?available:Number(choice);
+ const requested=Math.max(1,Math.min(5000,Number($("cbtQuestionCount").value)||1));
  $("cbtPoolCount").textContent=available.toLocaleString()+" available for this selection • "+Math.min(available,requested).toLocaleString()+" will be used";
 }
 function renderCbtNav(){
@@ -157,11 +157,12 @@ function startCbtClock(){
 function startCbtExam(){
  const course=$("cbtCourse").value,pool=cbtBank.filter(q=>course==="ALL"||q.course===course);
  if(!pool.length){$("cbtPoolCount").textContent="No questions are available for this course.";return;}
- const selected=$("cbtQuestionCount").value,requested=selected==="all"?pool.length:Number(selected),count=Math.min(pool.length,requested,5000);
+ const requested=Math.max(1,Math.min(5000,Math.floor(Number($("cbtQuestionCount").value)||40))),count=Math.min(pool.length,requested);
+ $("cbtQuestionCount").value=String(requested);
  if(!count){$("cbtPoolCount").textContent="No valid questions found.";return;}
  cbtQueue=pool.slice();if($("cbtOrder").value==="random"){for(let i=cbtQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cbtQueue[i],cbtQueue[j]]=[cbtQueue[j],cbtQueue[i]];}}
  cbtQueue=cbtQueue.slice(0,count);cbtAnswers={};cbtIndex=0;cbtSubmitting=false;
- cbtDurationSeconds=Math.max(1,Number($("cbtDuration").value)||60)*60;cbtStartedAt=Date.now();
+ const durationMinutes=Math.max(1,Math.min(240,Math.floor(Number($("cbtDuration").value)||60)));$("cbtDuration").value=String(durationMinutes);cbtDurationSeconds=durationMinutes*60;cbtStartedAt=Date.now();
  $("cbtResult").classList.add("hidden");$("cbtExam").classList.remove("hidden");
  try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}catch(e){}
  renderCbtQuestion();startCbtClock();$("cbtExam").scrollIntoView({behavior:"smooth",block:"start"});
