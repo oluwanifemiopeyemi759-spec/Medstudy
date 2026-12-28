@@ -1,5 +1,5 @@
 const CACHE = 'medstudy-v6-shell-7';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './study-content.json'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './study-content.json', './question-bank.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
   self.skipWaiting();
