@@ -267,6 +267,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
      <div class="actions" style="margin-top:8px"><button class="danger" id="flashAgain">Review again</button><button class="primary" id="flashKnown">I know this</button><button class="ghost" id="closeFlash">Close review</button></div>
     </div>
     <div id="flashList" style="margin-top:12px"></div>
+    <p class="note" style="margin-top:8px">BIO 101 visual revision: choose <b>BIO 101</b> in the Course selector to open the eight numbered diagram flashcards. Reveal the labels only after testing yourself.</p>
    <div id="bioDiagramModule" class="card bio-diagram-module hidden" style="margin-top:14px">
      <div class="row"><div><span class="eyebrow">BIO 101 • VISUAL REVISION</span><h3 style="margin:4px 0">Biology diagram flashcards</h3></div><span class="tag">BIO 101 only</span></div>
      <p class="note">Study the numbered diagram, name each structure from memory, then reveal the labelled key and explanation.</p>
@@ -502,31 +503,89 @@ $("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(a
 async function downloadPdf(id){const f=await dbGet(id);if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement("a");a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
 async function removePdf(id){if(!confirm("Remove this PDF from this browser?"))return;await dbDelete(id);await renderPdfList();$("pdfStatus").textContent="PDF removed from this device.";}
 async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF reader did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};script.onerror=()=>reject(new Error("Could not load the PDF text reader. Connect to the internet and try again."));document.head.appendChild(script);});}
-async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>x.str).join(" ");full+=`
+async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>String(x.str||"")+(x.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").trim();full+=`
 
 [Page ${p}]
 ${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.numPages;await dbPut(f);$("pdfStatus").textContent=`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;await renderPdfList();}catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}}
 async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
-function words(s){return (s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how"].includes(w));}
+const SEARCH_STOPWORDS=new Set(["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how","can","could","would","should","please","find","answer","explain","describe","define","give","show","course","notes","pdf","tell","me","is","are","of","in","on","to","a","an"]);
+function words(s){return (String(s||"").toLowerCase().match(/[a-z0-9]{2,}/g)||[]).filter(w=>!SEARCH_STOPWORDS.has(w));}
+function stemSearchTerm(w){return w.replace(/ies$/,"y").replace(/(ingly|edly|ing|ed|es|s)$/,"");}
+const SEARCH_SYNONYMS={
+ meaning:["definition","defined","refers","means"],define:["definition","meaning","describe"],
+ function:["role","purpose","work","performs"],role:["function","purpose"],
+ cause:["reason","factor"],effect:["result","outcome","consequence"],
+ process:["mechanism","procedure","steps"],structure:["part","component","organ"],
+ cell:["cytology","organelle","membrane","nucleus"],reproduction:["fertilisation","fertilization","gamete"],
+ heredity:["genetics","gene","allele","inheritance"],classification:["taxonomy","classify","kingdom","species"],
+ entrepreneur:["entrepreneurship","enterprise","business","venture"],entrepreneurship:["entrepreneur","enterprise","venture","innovation","opportunity","business"],
+ enterprise:["entrepreneurship","entrepreneur","venture","business"],business:["enterprise","venture","startup","entrepreneurship"],
+ opportunity:["need","market","customer","venture"],innovation:["invention","creative","improvement"],
+ risk:["uncertainty","threat","challenge"],market:["customer","consumer","demand"],
+ capital:["fund","finance","money"],profit:["revenue","income"],
+ communication:["message","sender","receiver","feedback","transmission"],listening:["hearing","attention","feedback"],
+ library:["catalogue","opac","circulation","classification","resources","information"],
+ catalogue:["opac","index","library"],serial:["journal","periodical","issn"],
+ biology:["organism","life","cell","ecology","reproduction"],physics:["motion","force","energy","measurement"],
+ chemistry:["atom","molecule","reaction","bond","stoichiometry"],mathematics:["equation","calculation","matrix","sequence"],
+ computer:["hardware","software","network","data","processing"],ict:["information","communication","technology","computer"],
+ diagram:["structure","label","parts","organelles","illustration"],concord:["agreement","subject","predicate","verb"],
+ grammar:["concord","syntax","sentence","morpheme","speech"]
+};
+function splitPdfChunks(text){
+ const raw=String(text||"").trim();if(!raw)return[];
+ const pages=raw.split(/(?=\[Page\s+\d+\])/i).map(x=>x.trim()).filter(Boolean),out=[];
+ pages.forEach((pageText,i)=>{
+  const m=pageText.match(/^\[Page\s+(\d+)\]/i),page=m?m[1]:String(i+1);
+  const body=pageText.replace(/^\[Page\s+\d+\]\s*/i,"").replace(/\s+/g," ").trim();
+  for(let n=0;n<body.length;n+=920){const chunk=body.slice(n,n+1100).trim();if(chunk.length>30)out.push({page,text:chunk});if(n+1100>=body.length)break;}
+ });
+ return out;
+}
+function makeSearchGrams(value){
+ const result=new Set();String(value||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean).forEach(word=>{if(word.length<3)return;for(let i=0;i<word.length-2;i++)result.add(word.slice(i,i+3));});
+ return result;
+}
+function rankPdfPassages(query,text){
+ const terms=[...new Set(words(query))];if(!terms.length)return[];
+ const expanded=new Set(terms);terms.forEach(word=>(SEARCH_SYNONYMS[word]||[]).forEach(item=>expanded.add(item)));
+ const chunks=splitPdfChunks(text);if(!chunks.length)return[];
+ let ranked=chunks.map((chunk,index)=>{
+  const body=chunk.text.toLowerCase(),tokens=new Set(words(body));let hits=0,score=0;const matched=[];
+  terms.forEach(word=>{
+   if(tokens.has(word)||tokens.has(stemSearchTerm(word))){hits++;score+=5;matched.push(word);}
+   else if(word.length>3&&body.includes(word)){hits++;score+=3;matched.push(word);}
+  });
+  expanded.forEach(word=>{if(!terms.includes(word)&&(tokens.has(word)||tokens.has(stemSearchTerm(word))))score+=1;});
+  if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=8;
+  score+=3*hits/Math.max(1,terms.length);
+  return {...chunk,index,hits,score,matched};
+ }).sort((a,b)=>b.score-a.score);
+ let found=ranked.filter(item=>item.score>=2).slice(0,5);
+ if(!found.length){
+  const queryGrams=makeSearchGrams(terms.join(" "));
+  ranked=ranked.map(item=>{
+   const chunkGrams=makeSearchGrams(item.text),intersection=[...queryGrams].filter(g=>chunkGrams.has(g)).length;
+   return {...item,score:intersection/Math.max(1,queryGrams.size)};
+  }).sort((a,b)=>b.score-a.score);
+  found=ranked.filter(item=>item.score>=0.055).slice(0,3);
+ }
+ return found;
+}
 let lastPrompt="";
 $("findPassages").onclick=async()=>{
- const q=$("docQuestion").value.trim();
- if(!q){$("helperStatus").textContent="Enter a question first.";return;}
+ const question=$("docQuestion").value.trim();if(!question){$("helperStatus").textContent="Enter a question first.";return;}
  try{
-  const doc=await getSelectedDocument();
-  if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}
-  const terms=[...new Set(words(q))];
-  const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
-  const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
-  if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}
-  lastPrompt="Please explain this question clearly at first-year university level.\\n\\nQuestion: "+q+"\\n\\nSource: "+doc.name+"\\n\\nRelevant PDF passages:\\n"+ranked.map((x,i)=>"Passage "+(i+1)+":\\n"+x.chunk.slice(0,2300)).join("\\n\\n");
+  const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF and extract its text first. Scanned PDFs may require OCR before they can be searched.";return;}
+  if(doc.text.trim().length<120){$("helperStatus").textContent=doc.name+" has very little selectable text. It may be a scanned PDF; opening it works, but the text finder needs OCR text.";return;}
+  const ranked=rankPdfPassages(question,doc.text);
+  if(!ranked.length){$("helperStatus").textContent="No relevant passage was found in "+doc.name+". Try the main topic or a key term used in the notes. Check that text extraction completed.";return;}
+  lastPrompt="Explain this first-year university question using the supplied lecture passages. Separate PDF-supported facts from any general explanation.\n\nQuestion: "+question+"\nSource: "+doc.name+"\n\n"+ranked.map((item,i)=>"Passage "+(i+1)+" (PDF page "+item.page+"):\n"+item.text.slice(0,1900)).join("\n\n");
   $("passageResults").classList.remove("hidden");
-  $("passageResults").textContent=ranked.map((x,i)=>"MATCH "+(i+1)+" • "+x.score+" keyword hits\\n"+x.chunk.slice(0,1700)).join("\\n\\n────────────────────────\\n\\n");
-  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Review the retrieved source passages to locate the answer in your notes.";
- }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
+  $("passageResults").textContent=ranked.map((item,i)=>"MATCH "+(i+1)+" • PDF page "+item.page+" • "+item.score.toFixed(1)+" relevance points\n"+item.text.slice(0,1500)).join("\n\n────────────────────────\n\n");
+  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Related terms and overlapping text sections are included.";
+ }catch(error){$("helperStatus").textContent="Could not search this PDF: "+error.message;}
 };
-$("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied for use in your own study notes.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
-
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
 function makeChatPrompt(action,question,doc){
  const nl=String.fromCharCode(10);
@@ -581,27 +640,25 @@ async function answerFromStudyPdf(){
  try{
   const doc=await selectedAiDocument();
   if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text first. In PDF Library, select Extract text if needed.";return;}
-  const terms=[...new Set(words(question))];
-  if(!terms.length){$("helperStatus").textContent="Add a few specific topic words so MedStudy can search your notes.";return;}
-  const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
-  const ranked=chunks.map((chunk,index)=>{
-   const lower=chunk.toLowerCase();
-   const matched=terms.filter(term=>lower.includes(term));
-   const score=matched.reduce((total,term)=>total+(lower.split(term).length-1),0)+matched.length*2;
-   return {chunk,index,score,matched};
-  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
-  if(!ranked.length){$("aiResults").classList.remove("hidden");$("aiResults").textContent="I couldn't find a close match in "+doc.name+". Try using key terms from your lecture notes, or check that the PDF text was extracted correctly.";$("helperStatus").textContent="No matching passage found.";return;}
+  if(doc.text.trim().length<120){
+   $("aiResults").classList.remove("hidden");$("aiResults").textContent="This PDF contains too little selectable text for a reliable answer. It may be a scanned/image-only file. You can still open it in the PDF Library; text search requires OCR.";
+   $("helperStatus").textContent="Text extraction found very little readable text in "+doc.name+".";return;
+  }
+  const ranked=rankPdfPassages(question,doc.text);
+  if(!ranked.length){
+   $("aiResults").classList.remove("hidden");$("aiResults").textContent="No close passage was found in "+doc.name+". Try the topic heading, a key term, or a shorter question. Make sure the PDF text has been extracted.";
+   $("helperStatus").textContent="No relevant passage matched in "+doc.name+".";return;
+  }
   const output=["SOURCE-BASED RESULT","Question: "+question,"Document: "+doc.name,"","Closest passages from your notes:"];
   ranked.forEach((item,index)=>{
-   const page=(item.chunk.match(/^\[Page (\d+)\]/)||[])[1]||"unknown";
-   const excerpt=item.chunk.replace(/^\[Page \d+\]\s*/,"").replace(/\s+/g," ").trim().slice(0,1900);
-   output.push("",(index+1)+". Page "+page+" • "+item.matched.length+" matching terms",excerpt);
+   output.push("",(index+1)+". PDF page "+item.page+" • "+item.hits+" matched terms",item.text.replace(/\s+/g," ").trim().slice(0,1900));
   });
-  output.push("","Study tip: Read the strongest passage first, compare it with your question, then explain the idea in your own words. These are retrieved source excerpts, not an AI-generated explanation.");
+  output.push("","Study note: These are retrieved passages from your PDF, not an AI-generated explanation. Use them as evidence and explain the idea in your own words.");
   $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("\n");
   $("passageResults").classList.add("hidden");
-  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your answer evidence is shown inside MedStudy.";
- }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
+  lastPrompt="Explain this first-year university question using the supplied lecture passages. Separate PDF-supported facts from any general explanation.\n\nQuestion: "+question+"\nSource: "+doc.name+"\n\n"+ranked.map((item,i)=>"Passage "+(i+1)+" (PDF page "+item.page+"):\n"+item.text.slice(0,1900)).join("\n\n");
+  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your source evidence is shown above.";
+ }catch(error){$("helperStatus").textContent="Could not search this PDF: "+error.message;}
 }
 async function prepareForChatGPT(action){
  const question=$("docQuestion").value.trim();let doc=null;
