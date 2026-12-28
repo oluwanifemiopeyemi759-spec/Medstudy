@@ -908,12 +908,26 @@ let cbtState=null,cbtTimerId=null;
 let bioDiagramIndex=0,bioDiagramRevealed=false;
 async function loadQuestionBank(){
  try{
-  const response=await fetch("./question-bank.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const payload=await response.json();questionBankData=Array.isArray(payload.questions)?payload.questions:[];
+  const files=["./question-bank.json","./question-bank-expansion-a.json","./question-bank-expansion-b.json"];
+  const responses=await Promise.all(files.map(url=>fetch(url,{cache:"no-store"})));
+  const failed=responses.findIndex(r=>!r.ok);
+  if(failed>=0)throw new Error("Could not load question file "+(failed+1)+" (HTTP "+responses[failed].status+")");
+  const payloads=await Promise.all(responses.map(r=>r.json()));
+  const all=[];
+  payloads.forEach((payload,index)=>{
+   const rows=index===0?payload.questions:payload.questions;
+   if(!Array.isArray(rows))throw new Error("Invalid question data in file "+(index+1));
+   all.push(...rows);
+  });
+  const ids=new Set();
+  const valid=all.filter(q=>q&&q.id&&!ids.has(q.id)&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&q.answer===q.options[q.correctIndex]&&q.question&&q.explanation&&q.topic);
+  if(valid.length!==all.length)throw new Error("Question validation failed: "+(all.length-valid.length)+" invalid or duplicate records");
+  questionBankData=valid;
   if($("cbtPoolCount"))$("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" validated questions loaded • "+COURSES.length+" courses";
+  renderCourses();
  }catch(error){
-  questionBankData=[];if($("cbtPoolCount"))$("cbtPoolCount").textContent="Question bank unavailable: "+error.message;
+  questionBankData=[];
+  if($("cbtPoolCount"))$("cbtPoolCount").textContent="Question bank unavailable: "+error.message;
  }
 }
 async function loadStudyLessons(){
