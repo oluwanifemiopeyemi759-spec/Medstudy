@@ -646,8 +646,10 @@ function renderDailyLesson(){
  if(!lesson){$("lessonBody").textContent="A full lesson for this session has not been added yet. The lesson library is being expanded across your 35-day timetable. You can still use your uploaded PDF in the Study Assistant.";return;}
  const defs=lesson.definitions.map(d=>'<li><b>'+escapeHTML(d[0])+':</b> '+escapeHTML(d[1])+'</li>').join("");
  const points=lesson.points.map(p=>'<li>'+escapeHTML(p)+'</li>').join("");
+ const examples=(lesson.workedExamples||[]).map((x,i)=>'<li><b>Worked example '+(i+1)+':</b> '+escapeHTML(x[0])+'<br><span>'+escapeHTML(x[1])+'</span></li>').join("");
+ const tricky=(lesson.trickyParts||[]).map(x=>'<li>'+escapeHTML(x)+'</li>').join("");
  const questions=lesson.questions.map((q,i)=>'<details><summary>CBT '+(i+1)+': '+escapeHTML(q[0])+'</summary><div class="small" style="margin-top:8px">'+q[2].map((o,j)=>'<div>'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</div>').join("")+'<p><b>Answer: '+String.fromCharCode(65+q[3])+'. '+escapeHTML(q[2][q[3]])+'</b></p><p class="note">'+escapeHTML(q[4])+'</p></div></details>').join("");
- $("lessonBody").innerHTML='<div class="eyebrow">'+escapeHTML(lesson.course)+' • DAY '+lesson.day+'</div><h3 style="font-size:19px;margin:5px 0 8px">'+escapeHTML(lesson.title)+'</h3><p>'+escapeHTML(lesson.overview)+'</p><h3>Key definitions</h3><ul>'+defs+'</ul><h3>Remember these points</h3><ul>'+points+'</ul><h3>Practice CBT</h3>'+questions+'<p class="note">Try each question before opening its answer. These are original practice questions, not claimed past-exam questions.</p>';
+ $("lessonBody").innerHTML='<div class="eyebrow">'+escapeHTML(lesson.course)+' • DAY '+lesson.day+'</div><h3 style="font-size:19px;margin:5px 0 8px">'+escapeHTML(lesson.title)+'</h3><p>'+escapeHTML(lesson.overview)+'</p><h3>Key definitions</h3><ul>'+defs+'</ul><h3>Remember these points</h3><ul>'+points+'</ul>'+(examples?'<h3>Step-by-step worked examples</h3><ol>'+examples+'</ol>':'')+(tricky?'<h3>CBT tricky points</h3><ul>'+tricky+'</ul>':'')+'<h3>Practice CBT</h3>'+questions+'<p class="note">Try each question before opening its answer. These are original practice questions, not claimed past-exam questions.</p>';
  $("lessonAddCards").disabled=false;$("lessonAddCBT").disabled=false;
 }
 $("lessonDay").onchange=renderDailyLesson;$("lessonSession").onchange=renderDailyLesson;
