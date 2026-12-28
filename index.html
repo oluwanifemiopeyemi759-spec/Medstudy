@@ -893,6 +893,7 @@ function finishCBT(autoSubmitted){
   return '<details><summary>Q'+(i+1)+' • '+status+' • '+escapeHTML(q.question)+'</summary><p class="small"><b>Your answer:</b> '+escapeHTML(your)+'</p><p class="small"><b>Correct answer:</b> '+escapeHTML(right)+'</p><p class="small">'+escapeHTML(q.explanation||"")+'</p><p class="note">Source: '+escapeHTML(source)+(q.sourcePoint?" • Point "+q.sourcePoint:"")+(q.page?" • Page "+q.page:"")+'</p></details>';
  }).join("");
  $("cbtExam").classList.add("hidden");$("cbtResult").classList.remove("hidden");$("cbtStart").disabled=false;
+ renderWeakness();
  $("cbtResult").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("cbtNewExam").onclick=()=>{
