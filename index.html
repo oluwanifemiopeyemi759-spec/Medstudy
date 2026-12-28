@@ -133,7 +133,12 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 #skipSplash{position:relative;margin-top:24px;border:1px solid #58bfff80;border-radius:30px;background:#0e3151;color:#dff5ff;padding:10px 22px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}#skipSplash:hover{background:#14517e;transform:translateY(-2px)}
 @keyframes splashRotate{to{transform:rotate(360deg)}}@keyframes splashFloat{50%{transform:translateY(-9px) scale(1.035)}}@keyframes splashPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){#medstudySplash *{animation:none!important}#medstudySplash{transition:none}}
-</style>\n</head>
+</style>\n
+<style id="calculator-compact-polish">
+#scientificCalc>.row{margin-bottom:8px}.calc-shell{padding:12px}.calc-screen{min-height:76px;margin:8px 0;padding:11px}.calc-input{margin:0;padding:11px 10px}.calc-bottom{margin-top:8px}.calc-keys{gap:6px}.calc-keys button{padding:11px 3px}.soh-panel{margin-top:12px}
+@media(max-width:600px){.calc-shell{padding:9px}.calc-keys{gap:5px}.calc-keys button{padding:10px 2px}}
+</style>
+</head>
 <body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
  <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
  <div class="splash-emblem"><span class="splash-cross">✚</span><span class="splash-pulse"></span></div>
@@ -207,8 +212,8 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
   <section class="card s12" id="scientificCalc">
    <div class="row"><h2>Scientific calculator</h2><span class="tag">DEG / RAD</span></div>
    
-   <div class="calc-shell"><div class="calc-top"><span>SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><label class="calc-expression" for="calcInput"></label><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0"><div id="calcExpression" class="calc-expression" aria-hidden="true"></div><output id="calcOutput" aria-live="polite">0</output></div>
-    <div class="calc-controls"><button type="button" id="calcAngle" class="primary">DEG</button><button type="button" id="calcShift">SHIFT: OFF</button><button type="button" id="calcClear">AC</button><button type="button" id="calcDelete">DEL</button></div>
+   <div class="calc-shell"><div class="calc-screen"><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0"><output id="calcOutput" aria-live="polite">0</output></div>
+    <div class="calc-controls"><button type="button" id="calcAngle" class="primary">DEG</button><button type="button" id="calcClear">AC</button><button type="button" id="calcDelete">DEL</button></div>
     <div class="calc-keys">
      <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="^2">x²</button>
      <button type="button" data-calc="asin(">sin⁻¹</button><button type="button" data-calc="acos(">cos⁻¹</button><button type="button" data-calc="atan(">tan⁻¹</button><button type="button" data-calc="log(">log</button><button type="button" data-calc="ln(">ln</button>
