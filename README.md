@@ -1,4 +1,4 @@
-# MedStudy V6 — Premium Nursing Study Centre
+# MedStudy — Nursing Study Centre
 
 ## Included
 - Personal 35-day mission and two-session daily tracker
