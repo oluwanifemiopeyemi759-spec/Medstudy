@@ -159,10 +159,10 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
   <section class="card s6" id="tutor">
    <h2>AI Nursing Tutor & PDF study assistant</h2>
-   <div class="notice">Use ChatGPT Free without API credits. Select a PDF with extracted text or enter a topic, prepare a prompt, then paste it into the ChatGPT tab that opens. For flashcards and CBT, request JSON and import ChatGPT response below. ChatGPT runs separately from MedStudy.</div>
+   <div class="notice">PDF answer finder: ask a question and MedStudy will search your extracted course notes and show the closest source passages here. It works without an AI API, but it does not generate a ChatGPT-style explanation. Flashcards and CBT prompts can still be prepared for an external AI and imported below.</div>
    <label class="label" for="docSelect" style="margin-top:10px">Choose a PDF</label><select class="field" id="docSelect"><option value="">No extracted documents yet</option></select>
    <label class="label" for="docQuestion" style="margin-top:10px">What do you want explained?</label><textarea class="field" id="docQuestion" placeholder="Example: Why do we use initial moles for both the weak acid and its salt in a buffer calculation?"></textarea>
-   <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Copy question for ChatGPT</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy prepared prompt</button></div>
+   <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Find answer in PDF</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy prepared prompt</button></div>
    <div class="split" style="margin-top:12px">
     <div><label class="label" for="aiCount">Number of generated items</label><select class="field" id="aiCount"><option value="5">5 items</option><option value="10" selected>10 items</option><option value="15">15 items</option></select></div>
     <div><label class="label">Create from selected PDF</label><div class="actions"><button id="makeFlashcards">Prepare flashcard prompt</button><button id="makeCBT">Prepare CBT prompt</button></div></div>
@@ -404,8 +404,8 @@ async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text ext
 async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
 function words(s){return (s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how"].includes(w));}
 let lastPrompt="";
-$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.\n\nQuestion: ${q}\n\nSource: ${doc.name}\n\nRelevant PDF passages:\n${ranked.map((x,i)=>`Passage ${i+1}:\n${x.chunk.slice(0,2300)}`).join("\n\n")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits\n${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review them, then copy the prepared question to ChatGPT for a full explanation.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
-$("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied. Paste them into ChatGPT for explanation.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
+$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.\n\nQuestion: ${q}\n\nSource: ${doc.name}\n\nRelevant PDF passages:\n${ranked.map((x,i)=>`Passage ${i+1}:\n${x.chunk.slice(0,2300)}`).join("\n\n")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits\n${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+$("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied for use in your own study notes.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
 function makeChatPrompt(action,question,doc){
@@ -417,25 +417,51 @@ function makeChatPrompt(action,question,doc){
  if(action==="flashcards")return base+nl+nl+"Create "+(+$("aiCount").value||10)+" useful revision flashcards from the supplied topic/source. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"cards":[{"front":"question or term","back":"clear answer and explanation","topic":"topic"}]}'+". Make the cards accurate and non-duplicative."+nl+nl+"TOPIC/REQUEST: "+(question||"Create cards covering the selected PDF.")+source;
  return base+nl+nl+"Create "+(+$("aiCount").value||10)+" university-level multiple-choice practice questions. Each must have exactly four options and one correct answer. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"...","topic":"..."}]}'+". correctIndex must be 0, 1, 2 or 3."+nl+nl+"TOPIC/REQUEST: "+(question||"Create questions covering the selected PDF.")+source;
 }
+async function answerFromStudyPdf(){
+ const question=$("docQuestion").value.trim();
+ if(!question){$("helperStatus").textContent="Type a question first.";return;}
+ try{
+  const doc=await selectedAiDocument();
+  if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text first. In PDF Library, select Extract text if needed.";return;}
+  const terms=[...new Set(words(question))];
+  if(!terms.length){$("helperStatus").textContent="Add a few specific topic words so MedStudy can search your notes.";return;}
+  const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
+  const ranked=chunks.map((chunk,index)=>{
+   const lower=chunk.toLowerCase();
+   const matched=terms.filter(term=>lower.includes(term));
+   const score=matched.reduce((total,term)=>total+(lower.split(term).length-1),0)+matched.length*2;
+   return {chunk,index,score,matched};
+  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+  if(!ranked.length){$("aiResults").classList.remove("hidden");$("aiResults").textContent="I couldn't find a close match in "+doc.name+". Try using key terms from your lecture notes, or check that the PDF text was extracted correctly.";$("helperStatus").textContent="No matching passage found.";return;}
+  const output=["SOURCE-BASED RESULT","Question: "+question,"Document: "+doc.name,"","Closest passages from your notes:"];
+  ranked.forEach((item,index)=>{
+   const page=(item.chunk.match(/^\[Page (\d+)\]/)||[])[1]||"unknown";
+   const excerpt=item.chunk.replace(/^\[Page \d+\]\s*/,"").replace(/\s+/g," ").trim().slice(0,1900);
+   output.push("",(index+1)+". Page "+page+" • "+item.matched.length+" matching terms",excerpt);
+  });
+  output.push("","Study tip: Read the strongest passage first, compare it with your question, then explain the idea in your own words. These are retrieved source excerpts, not an AI-generated explanation.");
+  $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("\n");
+  $("passageResults").classList.add("hidden");
+  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your answer evidence is shown inside MedStudy.";
+ }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
+}
 async function prepareForChatGPT(action){
- const chatTab=window.open("https://chatgpt.com/","_blank");
  const question=$("docQuestion").value.trim();let doc=null;
  try{doc=await selectedAiDocument();}catch(e){}
- if(!question&&!doc){if(chatTab)chatTab.close();$("helperStatus").textContent="Enter a topic/question or select a PDF with extracted text first.";return;}
+ if(!question&&!doc){$("helperStatus").textContent="Enter a topic/question or select a PDF with extracted text first.";return;}
  const prompt=makeChatPrompt(action,question,doc);lastPrompt=prompt;
  $("aiResults").classList.remove("hidden");
- $("aiResults").textContent=action==="tutor"?"Your study prompt is ready. Paste it into the ChatGPT tab to receive your explanation.":"Your generation prompt is ready. Paste it into ChatGPT, then copy its JSON response back into the import box below.";
- $("helperStatus").textContent="Opening ChatGPT and copying your prepared prompt…";
- try{await navigator.clipboard.writeText(prompt);$("helperStatus").textContent="Prompt copied. In the ChatGPT tab, paste it and send. No API credits are used.";}
- catch(e){$("helperStatus").textContent="ChatGPT opened. Clipboard access was blocked; use Copy prepared prompt and paste it into ChatGPT.";}
- if(!chatTab)$("helperStatus").textContent+=" If the tab did not open, allow pop-ups for this site.";
+ $("aiResults").textContent="Your "+(action==="flashcards"?"flashcard":"CBT")+" prompt is ready. Copy it and use it with an external AI, then import its JSON response below.";
+ $("helperStatus").textContent="Preparing your prompt without opening another tab…";
+ try{await navigator.clipboard.writeText(prompt);$("helperStatus").textContent="Prompt copied. You can paste it into an AI chat and import the returned JSON here.";}
+ catch(e){$("helperStatus").textContent="Clipboard access was blocked. Use Copy prepared prompt if available.";}
 }
-$("askTutor").onclick=()=>prepareForChatGPT("tutor");
+$("askTutor").onclick=answerFromStudyPdf;
 $("makeFlashcards").onclick=()=>prepareForChatGPT("flashcards");
 $("makeCBT").onclick=()=>prepareForChatGPT("cbt");
 $("copyStudyPrompt").onclick=async()=>{
  if(!lastPrompt){$("helperStatus").textContent="Prepare a ChatGPT request first.";return;}
- try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Prepared prompt copied. Paste it into ChatGPT.";}
+ try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Prepared prompt copied. Paste it into an AI chat.";}
  catch(e){$("helperStatus").textContent="Clipboard blocked. Use browser clipboard permission or manually select the prompt if shown.";}
 };
 $("importChatResponse").onclick=()=>{
