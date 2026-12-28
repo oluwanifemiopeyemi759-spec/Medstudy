@@ -163,9 +163,37 @@ function splitPdfChunks(text){
  for(let n=0;n<body.length;n+=920){const t=body.slice(n,n+1100).trim();if(t.length>30)out.push({page,text:t});if(n+1100>=body.length)break;}});
  return out;
 }
-function rankPdfPassages(query,text){const terms=words(query),expanded=new Set(terms);terms.forEach(w=>(SEARCH_SYNONYMS[w]||[]).forEach(x=>expanded.add(x)));const chunks=splitPdfChunks(text);let ranked=chunks.map((c,i)=>{const body=c.text.toLowerCase(),tokens=new Set(words(body));let hits=0,score=0;terms.forEach(w=>{if(tokens.has(w)||tokens.has(stemSearchTerm(w))){hits++;score+=4;}else if(w.length>3&&body.includes(w)){hits++;score+=2;}});expanded.forEach(w=>{if(!terms.includes(w)&&(tokens.has(w)||tokens.has(stemSearchTerm(w))))score+=1;});if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=8;score+=terms.length?3*hits/terms.length:0;return {...c,index:i,hits,score};}).sort((x,y)=>y.score-x.score);let found=ranked.filter(x=>x.score>0).slice(0,5);if(!found.length&&terms.length){const grams=v=>{const z=new Set();v.replace(/[^a-z0-9 ]/g," ").replace(/\\s+/g," ").trim().split(" ").filter(Boolean).forEach(w=>{for(let i=0;i<w.length-2;i++)z.add(w.slice(i,i+3));});return z;};const qg=grams(terms.join(" "));ranked=ranked.map(x=>{const cg=grams(x.text),n=[...qg].filter(g=>cg.has(g)).length;return {...x,score:n/Math.max(1,qg.size)};}).sort((x,y)=>y.score-x.score);found=ranked.filter(x=>x.score>=0.04).slice(0,3);}return found;}
+function rankPdfPassages(query,text){
+ const terms=words(query),expanded=new Set(terms);terms.forEach(w=>(SEARCH_SYNONYMS[w]||[]).forEach(x=>expanded.add(x)));
+ const chunks=splitPdfChunks(text);
+ let ranked=chunks.map((c,i)=>{const body=c.text.toLowerCase(),tokens=new Set(words(body));let hits=0,score=0;
+  terms.forEach(w=>{if(tokens.has(w)||tokens.has(stemSearchTerm(w))){hits++;score+=4;}else if(w.length>3&&body.includes(w)){hits++;score+=2;}});
+  expanded.forEach(w=>{if(!terms.includes(w)&&(tokens.has(w)||tokens.has(stemSearchTerm(w))))score+=1;});
+  if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=8;
+  score+=terms.length?3*hits/terms.length:0;return {...c,index:i,hits,score};
+ }).sort((x,y)=>y.score-x.score);
+ let found=ranked.filter(x=>x.score>0).slice(0,5);
+ if(!found.length&&terms.length){
+  const grams=v=>{const z=new Set();v.replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean).forEach(w=>{for(let i=0;i<w.length-2;i++)z.add(w.slice(i,i+3));});return z;};
+  const qg=grams(terms.join(" "));
+  ranked=ranked.map(x=>{const cg=grams(x.text),n=[...qg].filter(g=>cg.has(g)).length;return {...x,score:n/Math.max(1,qg.size)};}).sort((x,y)=>y.score-x.score);
+  found=ranked.filter(x=>x.score>=0.04).slice(0,3);
+ }
+ return found;
+}
 let lastPrompt="";
-$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text. Scanned PDFs may need OCR.";return;}const ranked=rankPdfPassages(q,doc.text);if(!ranked.length){$("helperStatus").textContent="No readable passage matched. Try a shorter topic phrase or check that text extraction completed.";return;}lastPrompt="Explain this first-year university question using the lecture passages, even when wording differs. Separate PDF-supported facts from general explanation.\\n\\nQuestion: "+q+"\\nSource: "+doc.name+"\\n\\n"+ranked.map((x,i)=>"Passage "+(i+1)+" (PDF page "+x.page+"):\\n"+x.text.slice(0,1900)).join("\\n\\n");$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>"MATCH "+(i+1)+" • PDF page "+x.page+" • "+x.score.toFixed(1)+" relevance points\\n"+x.text.slice(0,1500)).join("\\n\\n────────────────────────\\n\\n");$("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Related terms and overlapping text sections are included."; }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+$("findPassages").onclick=async()=>{
+ const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}
+ try{
+  const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text. Scanned PDFs may need OCR.";return;}
+  const ranked=rankPdfPassages(q,doc.text);
+  if(!ranked.length){$("helperStatus").textContent="No readable passage matched. Try a shorter topic phrase or check that text extraction completed.";return;}
+  lastPrompt="Explain this first-year university question using the lecture passages, even when wording differs. Separate PDF-supported facts from general explanation.\n\nQuestion: "+q+"\nSource: "+doc.name+"\n\n"+ranked.map((x,i)=>"Passage "+(i+1)+" (PDF page "+x.page+"):\n"+x.text.slice(0,1900)).join("\n\n");
+  $("passageResults").classList.remove("hidden");
+  $("passageResults").textContent=ranked.map((x,i)=>"MATCH "+(i+1)+" • PDF page "+x.page+" • "+x.score.toFixed(1)+" relevance points\n"+x.text.slice(0,1500)).join("\n\n────────────────────────\n\n");
+  $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Related terms and overlapping text sections are included.";
+ }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
+};
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
 function makeChatPrompt(action,question,doc){
  const nl=String.fromCharCode(10);
