@@ -1,7 +1,7 @@
 {
   "version": "6.1",
   "generatedFrom": "35-day lesson pack plus source-checked items from uploaded Chemistry, Biology, GST 101, GST 103 and Physics PDFs",
-  "description": "Validated four-option MCQ bank combining original lesson questions, uploaded-PDF-derived questions and additional questions aligned to the uploaded 100L first-semester course outline. Counts show actual available questions; 5,000 is a configurable ceiling, not the current bank size.",
+  "description": "Eight-course 100L first-semester CBT bank. Counts show actual available questions. PHY 101 currently exceeds the per-course minimum; the other courses remain marked by their actual counts.",
   "total": 2312,
   "counts": {
     "MTH 101": 240,
@@ -10,9 +10,8 @@
     "PHY 101": 1008,
     "GST 101": 142,
     "CSC 101": 131,
-    "ENT 101": 62,
-    "GST 103": 143,
-    "GST 105": 5
+    "ENT 101": 67,
+    "GST 103": 143
   },
   "questions": [
     {
@@ -40022,7 +40021,7 @@
     },
     {
       "id": "outline-0036",
-      "course": "GST 105",
+      "course": "ENT 101",
       "question": "An entrepreneur typically…",
       "options": [
         "Identifies opportunities and organises resources",
@@ -40033,13 +40032,13 @@
       "correctIndex": 0,
       "answer": "Identifies opportunities and organises resources",
       "explanation": "Entrepreneurs identify opportunities and organise resources to create value.",
-      "topic": "Entrepreneurship",
+      "topic": "Entrepreneurship: meaning, value and basic concepts",
       "sourceType": "course-outline-derived",
-      "sourceTitle": "100L First Semester Course Outline"
+      "sourceTitle": "100L First Semester Course Outline • Entrepreneurship section"
     },
     {
       "id": "outline-0037",
-      "course": "GST 105",
+      "course": "ENT 101",
       "question": "A central feature of entrepreneurship is…",
       "options": [
         "Opportunity recognition",
@@ -40050,13 +40049,13 @@
       "correctIndex": 0,
       "answer": "Opportunity recognition",
       "explanation": "Recognising and pursuing opportunities is central to entrepreneurship.",
-      "topic": "Entrepreneurship",
+      "topic": "Entrepreneurship: meaning, value and basic concepts",
       "sourceType": "course-outline-derived",
-      "sourceTitle": "100L First Semester Course Outline"
+      "sourceTitle": "100L First Semester Course Outline • Entrepreneurship section"
     },
     {
       "id": "outline-0038",
-      "course": "GST 105",
+      "course": "ENT 101",
       "question": "Social entrepreneurship seeks primarily to…",
       "options": [
         "Address social problems sustainably",
@@ -40069,11 +40068,11 @@
       "explanation": "Social entrepreneurs develop sustainable approaches to social or environmental challenges.",
       "topic": "Social entrepreneurship",
       "sourceType": "course-outline-derived",
-      "sourceTitle": "100L First Semester Course Outline"
+      "sourceTitle": "100L First Semester Course Outline • Entrepreneurship section"
     },
     {
       "id": "outline-0039",
-      "course": "GST 105",
+      "course": "ENT 101",
       "question": "A business plan is…",
       "options": [
         "A written guide to a venture's goals and operations",
@@ -40084,13 +40083,13 @@
       "correctIndex": 0,
       "answer": "A written guide to a venture's goals and operations",
       "explanation": "A business plan outlines the venture, its market, operations and financial expectations.",
-      "topic": "Business plan",
+      "topic": "Business plan and its importance",
       "sourceType": "course-outline-derived",
-      "sourceTitle": "100L First Semester Course Outline"
+      "sourceTitle": "100L First Semester Course Outline • Entrepreneurship section"
     },
     {
       "id": "outline-0040",
-      "course": "GST 105",
+      "course": "ENT 101",
       "question": "Which business-plan section studies customers and competitors?",
       "options": [
         "Market analysis",
@@ -40103,7 +40102,7 @@
       "explanation": "Market analysis examines target customers, demand and competitors.",
       "topic": "Market analysis",
       "sourceType": "course-outline-derived",
-      "sourceTitle": "100L First Semester Course Outline"
+      "sourceTitle": "100L First Semester Course Outline • Entrepreneurship section"
     }
   ]
 }
