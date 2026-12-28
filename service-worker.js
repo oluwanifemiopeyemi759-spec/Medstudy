@@ -1,4 +1,4 @@
-const CACHE = 'medstudy-v6-shell-6';
+const CACHE = 'medstudy-v6-shell-7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './study-content.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', event => {
   // Course PDFs are stored in IndexedDB after the learner explicitly adds them.
   // Avoid caching a second copy of large PDFs in the service-worker cache.
   if (url.pathname.includes('/study-library/')) return;
-  // Always refresh lesson/catalogue JSON so new course content is not hidden by an old app cache.
+  // Refresh lesson and question-bank JSON before reuse; keep a cached copy as the offline fallback.
   if (url.pathname.endsWith('.json')) {
     event.respondWith(fetch(request, { cache: 'no-store' }).then(response => {
       if (response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone()));
