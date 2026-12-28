@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071923">
-<title>MedStudy V6 | Premium Nursing Study Centre</title>
+<title>MedStudy | Nursing Study Centre</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#071923;--panel:#102631;--panel2:#163440;--line:#28505a;--text:#edf8f8;--muted:#a6c0c4;--teal:#56d6c2;--blue:#72b8ff;--gold:#f3cb75;--red:#ff9292;--shadow:0 12px 30px #0003}
@@ -33,7 +33,7 @@ dialog{max-width:min(900px,95vw);width:95vw;max-height:90vh;background:#0a202a;c
 @media(max-width:540px){main{padding:15px 11px 40px}.stats{grid-template-columns:repeat(2,1fr)}.course-grid,.module-grid{grid-template-columns:1fr 1fr}.day-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.split{grid-template-columns:1fr}.card{padding:14px}header{padding:10px}.brand{font-size:16px}}
 </style>
 
-<style id="medstudy-v6-premium">
+<style id="medstudy-premium">
 :root{--bg:#030914;--panel:#071426;--panel2:#0b1c34;--line:#17375d;--text:#f2f7ff;--muted:#91a9c7;--teal:#22c9ff;--blue:#087dff;--gold:#e9c46a;--red:#ff7189;--shadow:0 18px 48px #0008}
 html{scroll-padding-top:22px}body{background:radial-gradient(ellipse at 75% 4%,#063b7a55,transparent 34%),radial-gradient(ellipse at 45% 80%,#071f4b55,transparent 38%),#030914;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .app-rail{position:fixed;z-index:20;inset:0 auto 0 0;width:238px;padding:24px 15px 16px;background:linear-gradient(180deg,#050d1cfa,#061326fa);border-right:1px solid #15345a;display:flex;flex-direction:column;align-items:stretch;gap:18px;backdrop-filter:blur(20px)}
@@ -63,6 +63,14 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .bio-diagram-card h3{font-size:17px}.bio-diagram-svg{width:100%;display:grid;place-items:center;overflow:hidden}
 .bio-diagram-svg svg{width:min(100%,540px);height:auto;display:block;max-height:340px}.bio-diagram-image{width:100%;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#f5f7fb;padding:8px}.bio-diagram-image img{display:block;width:auto;max-width:100%;height:auto;max-height:440px;object-fit:contain}.bio-diagram-credit{display:block;margin-top:8px;font-size:11px;color:#8fcfff;text-align:center;overflow-wrap:anywhere}.cbt-review-item{border-bottom:1px solid #21415f;padding:9px 0}.cbt-review-item summary{cursor:pointer;font-weight:700}
 @media(max-width:560px){.cbt-topbar{align-items:flex-start}.cbt-clock strong{font-size:25px}.cbt-question{font-size:16px}.cbt-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bio-diagram-module{border-color:#287fc0;background:linear-gradient(145deg,#0b2138,#071326);box-shadow:0 16px 38px #0005,inset 0 1px #ffffff12}
+.bio-diagram-card{padding:16px;border:1px solid #28547b;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#102f4c,#071426 75%);overflow:hidden}
+.bio-diagram-svg{width:100%;min-height:220px;display:grid;place-items:center;overflow:hidden}
+.bio-diagram-svg svg{width:min(100%,760px);height:auto;display:block;max-height:430px;filter:drop-shadow(0 12px 22px #0005)}
+.bio-diagram-credit{display:block;margin:10px 0 0;font-size:11px;color:#a8d8f6;text-align:center}
+.soh-panel{margin:14px auto 0;padding:15px;border:1px solid #285b78;border-radius:15px;background:linear-gradient(145deg,#0b2232,#071725);max-width:760px}
+.soh-panel h3{font-size:17px;margin:0}.soh-panel .split{align-items:end}.soh-panel .actions{display:flex;gap:8px}
+@media(max-width:560px){.bio-diagram-svg{min-height:185px}.bio-diagram-svg svg{max-height:340px}.soh-panel{padding:11px}.soh-panel .split{grid-template-columns:1fr}}
 </style>
 
 
@@ -129,14 +137,14 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 <body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
  <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
  <div class="splash-emblem"><span class="splash-cross">✚</span><span class="splash-pulse"></span></div>
- <div class="splash-wordmark">MEDSTUDY <b>V6</b></div>
+ <div class="splash-wordmark">MEDSTUDY</div>
  <div class="splash-kicker">YOUR NURSING JOURNEY • YOUR NEXT CHAPTER</div>
  <div class="splash-welcome">Welcome, <strong>SN Kayode Opeyemi Oluwanifemi</strong></div>
  <div class="splash-progress"><i></i></div><div class="splash-loading">Preparing your study space…</div>
  <button id="skipSplash" type="button">Enter MedStudy →</button>
 </div>
 <header class="app-rail">
- <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy <b>V6</b></div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
+ <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
   <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
  </nav>
@@ -197,9 +205,9 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
 
   <section class="card s12" id="scientificCalc">
-   <div class="row"><div><div class="eyebrow">MATHS • PHYSICS • CHEMISTRY</div><h2>Casio-style scientific calculator</h2></div><span class="tag">DEG / RAD • scientific functions</span></div>
-   <p class="note">A built-in scientific calculator for practice. It follows familiar Casio-style key functions, but it is not an official Casio product or a substitute for learning your physical calculator.</p>
-   <div class="calc-shell"><div class="calc-top"><span>MEDSTUDY SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><label class="calc-expression" for="calcInput">TYPE OR USE THE KEYS BELOW</label><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a calculation, e.g. sin(30) + 5²"><div id="calcExpression" class="calc-expression" aria-hidden="true"></div><output id="calcOutput" aria-live="polite">0</output></div>
+   <div class="row"><div><div class="eyebrow">MATHS • PHYSICS • CHEMISTRY</div><h2>Scientific calculator</h2></div><span class="tag">DEG / RAD • scientific functions</span></div>
+   
+   <div class="calc-shell"><div class="calc-top"><span>MEDSTUDY SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><label class="calc-expression" for="calcInput"></label><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a calculation, e.g. sin(30) + 5²"><div id="calcExpression" class="calc-expression" aria-hidden="true"></div><output id="calcOutput" aria-live="polite">0</output></div>
     <div class="calc-controls"><button type="button" id="calcAngle" class="primary">DEG</button><button type="button" id="calcShift">SHIFT: OFF</button><button type="button" id="calcClear">AC</button><button type="button" id="calcDelete">DEL</button></div>
     <div class="calc-keys">
      <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="^2">x²</button>
@@ -209,11 +217,26 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
      <button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button><button type="button" data-calc="*">×</button><button type="button" data-calc="Ans">Ans</button>
      <button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="-">−</button><button type="button" data-calc="%">%</button>
      <button type="button" data-calc="0">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="±">±</button><button type="button" data-calc="+">+</button><button type="button" id="calcEquals" class="primary">=</button>
-    </div><div class="calc-bottom"><span id="calcStatus">Ready • Keyboard input supported</span><button type="button" id="calcCopy" class="ghost">Copy result</button></div>
+    </div><div class="calc-bottom"><span id="calcStatus">Ready</span><button type="button" id="calcCopy" class="ghost">Copy result</button></div>
    </div>
-   <div class="calc-guide"><h3>Casio key guide</h3><div class="module-grid"><div class="module"><b>SHIFT</b><p>Accesses the secondary function printed above a key, such as inverse trigonometry on many models.</p></div><div class="module"><b>MODE / SETUP</b><p>Choose calculation mode and angle unit. Match DEG or RAD to the question before using trigonometry.</p></div><div class="module"><b>Ans</b><p>Recalls the previous answer so you can continue a multi-step calculation.</p></div><div class="module"><b>×10ˣ / EXP</b><p>Enters scientific notation. For example, 3.2 × 10⁵ is entered as 3.2 EXP 5 on many Casio models.</p></div></div>
-    <details><summary>Worked examples to practise</summary><p><b>Percentage:</b> 15% of 240 = 240 × 15 ÷ 100 = 36.</p><p><b>Scientific notation:</b> 3.2 × 10⁵ = 320000. Use the EXP key on a physical calculator.</p><p><b>Physics:</b> If u = 4 m/s, v = 16 m/s and t = 3 s, then a = (v − u) ÷ t = 4 m/s².</p><p><b>Chemistry:</b> For 10 g with molar mass 20 g/mol, n = m/M = 0.5 mol.</p><p class="note">Factorials are supported for non-negative integers up to 170. Trigonometric functions use the selected angle unit. Some advanced functions and matrix/statistical modes on physical Casio models are not included yet.</p></details>
+   <div class="soh-panel" id="sohSolver">
+    <div class="row"><h3>SOHCAHTOA solver</h3><span class="tag">Right-angled triangles</span></div>
+    <div class="split">
+     <div><label class="label" for="sohMode">Find</label><select class="field" id="sohMode">
+      <option value="sinOpp">SOH · Opposite side</option><option value="sinHyp">SOH · Hypotenuse</option><option value="sinAngle">SOH · Angle</option>
+      <option value="cosAdj">CAH · Adjacent side</option><option value="cosHyp">CAH · Hypotenuse</option><option value="cosAngle">CAH · Angle</option>
+      <option value="tanOpp">TOA · Opposite side</option><option value="tanAdj">TOA · Adjacent side</option><option value="tanAngle">TOA · Angle</option>
+     </select></div>
+     <div id="sohAngleField"><label class="label" for="sohAngle">Angle θ (degrees)</label><input class="field" id="sohAngle" type="number" min="0" max="90" step="any" value="30"></div>
+    </div>
+    <div class="split" style="margin-top:9px">
+     <div><label class="label" id="sohSideALabel" for="sohSideA">Hypotenuse</label><input class="field" id="sohSideA" type="number" min="0" step="any" placeholder="Enter side length"></div>
+     <div id="sohSideBField"><label class="label" id="sohSideBLabel" for="sohSideB">Second side</label><input class="field" id="sohSideB" type="number" min="0" step="any" placeholder="Enter side length"></div>
+    </div>
+    <div class="actions" style="margin-top:10px"><button class="primary" id="sohSolve">Solve triangle</button><button class="ghost" id="sohReset">Reset</button></div>
+    <div class="result hidden" id="sohResult" aria-live="polite" style="max-height:none;margin-top:10px"></div>
    </div>
+
   </section>
 
   <section class="card s12" id="dailyLesson">
@@ -384,7 +407,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    </details>
   </section>
  </div>
- <div class="footer">MedStudy V6 • Premium Nursing Study Centre • Focus • Understanding • Revision • Consistency.</div>
+ <div class="footer">MedStudy • Nursing Study Centre • Focus • Understanding • Revision • Consistency.</div>
 </main>
 
 <dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
@@ -873,7 +896,7 @@ $("flashCourse").onchange=renderBioDiagramModule;
 
 
 function backupData(){return {app:"MedStudy Command Centre",version:6,exportedAt:new Date().toISOString(),state};}
-function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-v6-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
+function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
 $("exportBtn").onclick=exportBackup;$("backupNow").onclick=exportBackup;
 $("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Restore this backup? Current study data will be replaced."))return;const restored={...blankState(),...incoming};restored.flashcards=Array.isArray(incoming.flashcards)?incoming.flashcards:[];restored.questions=Array.isArray(incoming.questions)?incoming.questions:[];restored.notesByCourse=incoming.notesByCourse&&typeof incoming.notesByCourse==="object"?incoming.notesByCourse:{};if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;restored.days=incoming.days||{};state=restored;save();location.reload();}catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
 $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs.map(f=>({name:f.name,size:f.size,course:f.course||"",textExtracted:!!f.text,pages:f.pages||null}));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-pdf-library-list.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
@@ -925,6 +948,49 @@ $("lessonAddCBT").onclick=()=>{
  save();renderBank();renderCourses();$("lessonStatus").textContent=added+" CBT questions added to the question bank from "+l.title+".";
 };
 
+
+
+// SOHCAHTOA solver for all three right-triangle ratios.
+const sohConfigs={
+ sinOpp:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false,formula:"opposite = hypotenuse × sin(θ)",solve:(a,ang)=>a*Math.sin(ang*Math.PI/180),unit:"side"},
+ sinHyp:{labelA:"Opposite side",labelB:"",angle:true,sideB:false,formula:"hypotenuse = opposite ÷ sin(θ)",solve:(a,ang)=>a/Math.sin(ang*Math.PI/180),unit:"side"},
+ sinAngle:{labelA:"Opposite side",labelB:"Hypotenuse",angle:false,sideB:true,formula:"θ = sin⁻¹(opposite ÷ hypotenuse)",solve:(a,b)=>Math.asin(a/b)*180/Math.PI,unit:"angle"},
+ cosAdj:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false,formula:"adjacent = hypotenuse × cos(θ)",solve:(a,ang)=>a*Math.cos(ang*Math.PI/180),unit:"side"},
+ cosHyp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false,formula:"hypotenuse = adjacent ÷ cos(θ)",solve:(a,ang)=>a/Math.cos(ang*Math.PI/180),unit:"side"},
+ cosAngle:{labelA:"Adjacent side",labelB:"Hypotenuse",angle:false,sideB:true,formula:"θ = cos⁻¹(adjacent ÷ hypotenuse)",solve:(a,b)=>Math.acos(a/b)*180/Math.PI,unit:"angle"},
+ tanOpp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false,formula:"opposite = adjacent × tan(θ)",solve:(a,ang)=>a*Math.tan(ang*Math.PI/180),unit:"side"},
+ tanAdj:{labelA:"Opposite side",labelB:"",angle:true,sideB:false,formula:"adjacent = opposite ÷ tan(θ)",solve:(a,ang)=>a/Math.tan(ang*Math.PI/180),unit:"side"},
+ tanAngle:{labelA:"Opposite side",labelB:"Adjacent side",angle:false,sideB:true,formula:"θ = tan⁻¹(opposite ÷ adjacent)",solve:(a,b)=>Math.atan(a/b)*180/Math.PI,unit:"angle"}
+};
+function sohUpdateFields(){
+ const mode=$("sohMode").value,c=sohConfigs[mode];
+ $("sohAngleField").classList.toggle("hidden",!c.angle);
+ $("sohSideBField").classList.toggle("hidden",!c.sideB);
+ $("sohSideALabel").textContent=c.labelA;
+ $("sohSideBLabel").textContent=c.labelB||"Not required";
+}
+function sohSolve(){
+ const mode=$("sohMode").value,c=sohConfigs[mode],a=Number($("sohSideA").value),b=Number($("sohSideB").value),ang=Number($("sohAngle").value),box=$("sohResult");
+ const fail=msg=>{box.innerHTML="<b>Check your values.</b><p>"+escapeHTML(msg)+"</p>";box.classList.remove("hidden");};
+ if(!Number.isFinite(a)||a<=0)return fail("Enter a positive value for "+c.labelA.toLowerCase()+".");
+ if(c.sideB&&(!Number.isFinite(b)||b<=0))return fail("Enter a positive value for "+c.labelB.toLowerCase()+".");
+ if(c.angle&&(!Number.isFinite(ang)||ang<=0||ang>=90))return fail("Angle θ must be greater than 0° and less than 90°.");
+ if(mode==="sinAngle"&&a>=b)return fail("Opposite side must be shorter than the hypotenuse.");
+ if(mode==="cosAngle"&&a>=b)return fail("Adjacent side must be shorter than the hypotenuse.");
+ const result=c.angle?c.solve(a,ang):c.solve(a,b);
+ if(!Number.isFinite(result)||result<=0||(c.unit==="angle"&&result>=90))return fail("These values do not form a valid acute right triangle.");
+ const rounded=Number(result.toPrecision(10));
+ const angleText=c.angle?ang+"°":rounded+"°";
+ const working=c.angle
+  ? c.formula+" = "+(mode.startsWith("sin")?mode==="sinOpp"?a+" × sin("+ang+"°)":mode==="sinHyp"?a+" ÷ sin("+ang+"°)": "":mode.startsWith("cos")?mode==="cosAdj"?a+" × cos("+ang+"°)":a+" ÷ cos("+ang+"°)":mode==="tanOpp"?a+" × tan("+ang+"°)":a+" ÷ tan("+ang+"°)")+" = "+rounded
+  : c.formula+" = "+a+" ÷ "+b+" = "+rounded;
+ box.innerHTML="<b>Result: "+rounded+(c.unit==="angle"?"°":" units")+"</b><p>"+escapeHTML(working)+"</p><p class='note'>SOH: sin θ = opposite/hypotenuse · CAH: cos θ = adjacent/hypotenuse · TOA: tan θ = opposite/adjacent.</p>";
+ box.classList.remove("hidden");
+}
+$("sohMode").addEventListener("change",sohUpdateFields);
+$("sohSolve").addEventListener("click",sohSolve);
+$("sohReset").addEventListener("click",()=>{$("sohAngle").value="30";$("sohSideA").value="";$("sohSideB").value="";$("sohResult").classList.add("hidden");});
+sohUpdateFields();
 
 // Scientific calculator: safe recursive-descent parser (no eval/Function).
 let calcText="",calcAns=0,calcDegrees=true,calcShift=false;
