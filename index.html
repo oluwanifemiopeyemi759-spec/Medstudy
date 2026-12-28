@@ -151,7 +151,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
@@ -242,6 +242,23 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
     <div class="result hidden" id="sohResult" aria-live="polite" style="max-height:none;margin-top:10px"></div>
    </div>
 
+  </section>
+
+
+  <section class="card s12 smart-panel" id="weakness">
+   <div class="row"><div><span class="eyebrow">PERSONALISED PERFORMANCE</span><h2>Smart Weakness Detector</h2></div><span class="tag" id="weaknessDataTag">Waiting for CBT attempts</span></div>
+   <p class="note">Analyses your submitted CBT answers by course and topic, highlights repeated gaps and recommends what to revise next. Results stay on this device.</p>
+   <div class="split"><div><label class="label" for="weaknessCourse">Course filter</label><select class="field" id="weaknessCourse"><option value="ALL">All courses</option><option>BIO 101</option><option>CHM 101</option><option>CSC 101</option><option>ENT 101</option><option>GST 101</option><option>GST 103</option><option>MTH 101</option><option>PHY 101</option></select></div><div class="actions" style="align-items:end"><button class="primary" id="refreshWeakness">Analyse my performance</button><span class="note" id="weaknessAttemptCount">0 attempts analysed</span></div></div>
+   <div class="stats" style="margin-top:12px"><div class="stat"><strong id="weaknessOverall">—</strong><small>Overall accuracy</small></div><div class="stat"><strong id="weaknessTopics">0</strong><small>Topics assessed</small></div><div class="stat"><strong id="weaknessNeedsWork">0</strong><small>Topics to revisit</small></div><div class="stat"><strong id="weaknessStrong">0</strong><small>Strong topics</small></div></div>
+   <div id="weaknessResults" class="weakness-results"><div class="notice">Complete and submit a CBT examination to build your topic report.</div></div>
+  </section>
+  <section class="card s12 smart-panel" id="formulaCentre">
+   <div class="row"><div><span class="eyebrow">LEARN • UNDERSTAND • CALCULATE</span><h2>Teach, Formula & Calculation Centre</h2></div><span class="tag">Step-by-step learning</span></div>
+   <p class="note">Choose a course, understand the symbols, study a worked example, then calculate using your own values.</p>
+   <div class="split"><div><label class="label" for="formulaCourse">Course</label><select class="field" id="formulaCourse"><option value="ALL">All courses</option><option>PHY 101</option><option>CHM 101</option><option>MTH 101</option><option>BIO 101</option></select></div><div><label class="label" for="formulaSearch">Search formulas</label><input class="field" id="formulaSearch" type="search" placeholder="e.g. density, acceleration, molarity"></div></div>
+   <div class="formula-layout" style="margin-top:14px"><div><div class="row"><h3>Formula lessons</h3><span class="note" id="formulaCount">0 formulas</span></div><div id="formulaList" class="formula-list"></div></div>
+    <div class="formula-calculator" id="formulaCalculatorAnchor"><h3>Formula calculator</h3><label class="label" for="formulaPicker">Select a calculation</label><select class="field" id="formulaPicker"></select><div id="formulaTeaching" class="formula-teaching"></div><div id="formulaInputs" class="formula-inputs"></div><button class="primary" id="formulaCalculate" style="width:100%;margin-top:10px">Calculate step by step</button><div id="formulaOutput" class="result hidden" style="max-height:none;margin-top:12px" aria-live="polite"></div></div>
+   </div>
   </section>
 
   <section class="card s12" id="dailyLesson">
@@ -417,6 +434,13 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
 <dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
 
+<style id="medstudy-learning-intelligence">
+.smart-panel{border:1px solid #1b4c7a;background:linear-gradient(145deg,#07172b,#081326);box-shadow:0 16px 42px #0005}.smart-panel h2{margin:3px 0 0}.smart-panel .eyebrow{font-size:10px;letter-spacing:1.5px;color:#64cfff;font-weight:800}
+.weakness-results{display:grid;gap:10px;margin-top:14px}.weak-topic{border:1px solid #1b3c61;border-radius:13px;background:#07182b;padding:13px}.weak-topic-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.weak-topic h4{margin:0;font-size:14px}.weak-topic small{color:#91a9c7}.weak-bar{height:8px;border-radius:9px;background:#142b46;overflow:hidden;margin:10px 0 7px}.weak-bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff9d63,#ffcf72)}.weak-topic.strong .weak-bar span{background:linear-gradient(90deg,#16a6a0,#49d6c2)}.weakness-recommend{font-size:12px;color:#b9cce3}
+.formula-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:14px;align-items:start}.formula-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formula-card{border:1px solid #1a3c62;border-radius:12px;padding:12px;background:linear-gradient(145deg,#0a1d34,#071326)}.formula-card h4{margin:0 0 5px;font-size:14px}.formula-equation{font-size:17px;font-weight:800;color:#8edcff;margin:8px 0;overflow-wrap:anywhere}.formula-card p{font-size:12px;color:#a8bdd8;margin:5px 0}.formula-card button{margin-top:8px;width:100%;font-size:12px}
+.formula-calculator{position:sticky;top:18px;border:1px solid #20517c;border-radius:15px;padding:15px;background:linear-gradient(145deg,#0b2039,#061326);box-shadow:0 12px 30px #0004}.formula-calculator h3{margin:0 0 12px}.formula-teaching{font-size:12px;color:#b2c7df;line-height:1.55;margin:10px 0}.formula-teaching strong{color:#e9f6ff}.formula-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formula-inputs label{font-size:11px;color:#a9bfd9}.formula-inputs input{margin-top:4px}.formula-output-step{padding:8px 0;border-bottom:1px solid #20405f;font-size:13px}.formula-output-step:last-child{border:0}
+@media(max-width:760px){.formula-layout{grid-template-columns:1fr}.formula-calculator{position:static}.formula-list{grid-template-columns:1fr}}@media(max-width:440px){.formula-inputs{grid-template-columns:1fr}.weak-topic-head{align-items:flex-start;flex-direction:column}}
+</style>
 <script>
 "use strict";
 const COURSES=["MTH 101","GST 101","GST 103","ENT 101","CHM 101","PHY 101","CSC 101","BIO 101"];
@@ -853,6 +877,10 @@ function finishCBT(autoSubmitted){
  const score=cbtState.questions.reduce((n,q,i)=>n+(cbtState.answers[i]===q.correctIndex?1:0),0);
  const total=cbtState.questions.length,percent=Math.round(score/total*100);
  const elapsed=Math.min(cbtState.duration*60,Math.max(0,Math.floor((Date.now()-cbtState.startedAt)/1000)));
+ if(!Array.isArray(state.weaknessAttempts))state.weaknessAttempts=[];
+ cbtState.questions.forEach((q,i)=>state.weaknessAttempts.push({date:Date.now(),course:q.course||cbtState.course,topic:q.topic||"General",questionId:q.id||"",correct:cbtState.answers[i]===q.correctIndex,answered:cbtState.answers[i]!==null}));
+ state.weaknessAttempts=state.weaknessAttempts.slice(-3000);save();
+
  $("cbtScore").textContent=score+"/"+total;$("cbtPercent").textContent=percent+"%";
  $("cbtUnanswered").textContent=unanswered;$("cbtTimeUsed").textContent=formatCBTTime(elapsed);
  $("cbtResultMessage").textContent=autoSubmitted?"Time expired. Your answers were submitted automatically.":"Your examination has been submitted. Answers and explanations are now unlocked for review.";
@@ -1051,9 +1079,71 @@ document.addEventListener("keydown",e=>{if(!document.querySelector("#scientificC
 // Front-end motion: reveal sections gently and keep navigation state in sync.
 (()=>{const sections=[...document.querySelectorAll("main section[id]")];sections.forEach((el,i)=>{if(i>0)el.classList.add("reveal-on-scroll")});if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});document.querySelectorAll(".reveal-on-scroll").forEach(el=>io.observe(el));}else document.querySelectorAll(".reveal-on-scroll").forEach(el=>el.classList.add("is-visible"));const links=[...document.querySelectorAll('.app-rail nav a[href^="#"]')];if("IntersectionObserver" in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));}}),{rootMargin:"-20% 0px -65% 0px"});sections.forEach(el=>navIO.observe(el));}links.forEach(a=>a.addEventListener("click",()=>{links.forEach(x=>x.classList.remove("active"));a.classList.add("active")}));})();
 
+
+const FORMULAS=[
+{id:"speed",course:"PHY 101",name:"Speed",topic:"Motion",eq:"Speed = distance ÷ time",symbols:"d = distance (m); t = time (s).",teach:"Speed is distance travelled per unit of time. Use matching units before substituting.",example:"120 m in 20 s: speed = 120 ÷ 20 = 6 m/s.",fields:[["d","Distance (m)"],["t","Time (s)"]],calc:v=>({n:v.d/v.t,u:"m/s",steps:["Write: speed = distance ÷ time","Substitute: "+v.d+" ÷ "+v.t,"Divide to get the speed."]})},
+{id:"acc",course:"PHY 101",name:"Acceleration",topic:"Motion",eq:"a = (v − u) ÷ t",symbols:"v = final velocity; u = initial velocity; t = time.",teach:"Acceleration is the rate of change of velocity. Keep velocity units consistent and use seconds for time.",example:"From 4 to 16 m/s in 3 s: (16 − 4) ÷ 3 = 4 m/s².",fields:[["v","Final velocity (m/s)"],["u","Initial velocity (m/s)"],["t","Time (s)"]],calc:v=>({n:(v.v-v.u)/v.t,u:"m/s²",steps:["Write: a = (v − u) ÷ t","Substitute: ("+v.v+" − "+v.u+") ÷ "+v.t,"Divide the change in velocity by time."]})},
+{id:"force",course:"PHY 101",name:"Force",topic:"Newton's second law",eq:"F = m × a",symbols:"F = force (N); m = mass (kg); a = acceleration (m/s²).",teach:"The resultant force on an object equals its mass multiplied by its acceleration.",example:"5 kg × 2 m/s² = 10 N.",fields:[["m","Mass (kg)"],["a","Acceleration (m/s²)"]],calc:v=>({n:v.m*v.a,u:"N",steps:["Write: F = m × a","Substitute: "+v.m+" × "+v.a,"Multiply mass by acceleration."]})},
+{id:"density",course:"PHY 101",name:"Density",topic:"Matter",eq:"ρ = mass ÷ volume",symbols:"m = mass; V = volume; ρ = density.",teach:"Density is mass per unit volume. Make sure the mass and volume units are compatible.",example:"60 g ÷ 20 cm³ = 3 g/cm³.",fields:[["m","Mass (g)"],["V","Volume (cm³)"]],calc:v=>({n:v.m/v.V,u:"g/cm³",steps:["Write: density = mass ÷ volume","Substitute: "+v.m+" ÷ "+v.V,"Divide mass by volume."]})},
+{id:"pressure",course:"PHY 101",name:"Pressure",topic:"Forces",eq:"P = F ÷ A",symbols:"F = force (N); A = area (m²); P = pressure (Pa).",teach:"Pressure is force acting per unit area. Area must be in square metres for the answer in pascals.",example:"100 N ÷ 2 m² = 50 Pa.",fields:[["F","Force (N)"],["A","Area (m²)"]],calc:v=>({n:v.F/v.A,u:"Pa",steps:["Write: P = F ÷ A","Substitute: "+v.F+" ÷ "+v.A,"Divide force by area."]})},
+{id:"work",course:"PHY 101",name:"Work done",topic:"Energy",eq:"W = F × d",symbols:"F = force (N); d = displacement (m); W = work (J).",teach:"For a constant force acting in the direction of displacement, work equals force multiplied by displacement.",example:"12 N × 3 m = 36 J.",fields:[["F","Force (N)"],["d","Displacement (m)"]],calc:v=>({n:v.F*v.d,u:"J",steps:["Write: W = F × d","Substitute: "+v.F+" × "+v.d,"Multiply force by displacement."]})},
+{id:"power",course:"PHY 101",name:"Power",topic:"Energy",eq:"P = W ÷ t",symbols:"W = work (J); t = time (s); P = power (W).",teach:"Power measures how quickly work is done or energy is transferred.",example:"180 J ÷ 6 s = 30 W.",fields:[["W","Work done (J)"],["t","Time (s)"]],calc:v=>({n:v.W/v.t,u:"W",steps:["Write: P = W ÷ t","Substitute: "+v.W+" ÷ "+v.t,"Divide work by time."]})},
+{id:"ke",course:"PHY 101",name:"Kinetic energy",topic:"Energy",eq:"KE = ½mv²",symbols:"m = mass (kg); v = speed (m/s); KE = energy (J).",teach:"Kinetic energy is energy due to motion. Square the speed first, then multiply by half the mass.",example:"½ × 2 × 3² = 9 J.",fields:[["m","Mass (kg)"],["v","Speed (m/s)"]],calc:v=>({n:.5*v.m*v.v*v.v,u:"J",steps:["Write: KE = ½mv²","Square speed: "+v.v+"² = "+v.v*v.v,"Substitute: 0.5 × "+v.m+" × "+(v.v*v.v),"Multiply to obtain energy."]})},
+{id:"pe",course:"PHY 101",name:"Gravitational potential energy",topic:"Energy",eq:"PE = mgh",symbols:"m = mass (kg); g = gravitational field strength (9.8 m/s² unless stated); h = height (m).",teach:"Gravitational potential energy depends on mass, gravity and vertical height.",example:"2 × 9.8 × 5 = 98 J.",fields:[["m","Mass (kg)"],["g","Gravity (m/s²)"],["h","Height (m)"]],calc:v=>({n:v.m*v.g*v.h,u:"J",steps:["Write: PE = mgh","Substitute: "+v.m+" × "+v.g+" × "+v.h,"Multiply the three values."]})},
+{id:"moles",course:"CHM 101",name:"Number of moles",topic:"Mole concept",eq:"n = mass ÷ molar mass",symbols:"n = amount (mol); mass in g; molar mass in g/mol.",teach:"This relates the mass of a sample to the molar mass of the substance. Calculate the molar mass from the complete chemical formula.",example:"18 g ÷ 18 g/mol = 1 mol.",fields:[["m","Mass (g)"],["M","Molar mass (g/mol)"]],calc:v=>({n:v.m/v.M,u:"mol",steps:["Write: n = mass ÷ molar mass","Substitute: "+v.m+" ÷ "+v.M,"Divide sample mass by molar mass."]})},
+{id:"molarity",course:"CHM 101",name:"Molar concentration",topic:"Solutions",eq:"C = n ÷ V",symbols:"n = amount (mol); V = solution volume (L); C = mol/L.",teach:"Molar concentration is moles of solute per litre of solution. Convert cm³ to litres before using the formula.",example:"0.5 mol ÷ 2 L = 0.25 mol/L.",fields:[["n","Amount (mol)"],["V","Volume (L)"]],calc:v=>({n:v.n/v.V,u:"mol/L",steps:["Write: C = n ÷ V","Substitute: "+v.n+" ÷ "+v.V,"Divide amount by volume in litres."]})},
+{id:"yield",course:"CHM 101",name:"Percentage yield",topic:"Stoichiometry",eq:"% yield = (actual ÷ theoretical) × 100",symbols:"Actual yield = amount obtained; theoretical yield = predicted maximum.",teach:"Compare actual product with the theoretical maximum. Both values must use the same unit.",example:"(8 g ÷ 10 g) × 100 = 80%.",fields:[["actual","Actual yield"],["theory","Theoretical yield"]],calc:v=>({n:v.actual/v.theory*100,u:"%",steps:["Write: % yield = (actual ÷ theoretical) × 100","Substitute: ("+v.actual+" ÷ "+v.theory+") × 100","Multiply the ratio by 100."]})},
+{id:"mean",course:"MTH 101",name:"Arithmetic mean",topic:"Statistics",eq:"Mean = sum of values ÷ number of values",symbols:"Sum = total of observations; n = number of observations.",teach:"Add all values, then divide the total by how many values were included.",example:"(2 + 4 + 6) ÷ 3 = 4.",fields:[["sum","Sum of values"],["n","Number of values"]],calc:v=>({n:v.sum/v.n,u:"",steps:["Write: mean = sum ÷ count","Substitute: "+v.sum+" ÷ "+v.n,"Divide the total by the count."]})},
+{id:"percent",course:"MTH 101",name:"Percentage",topic:"Ratio and proportion",eq:"Percentage = (part ÷ whole) × 100",symbols:"Part = amount being compared; whole = total amount.",teach:"A percentage expresses a part as a fraction of 100. Use the same unit for part and whole.",example:"(15 ÷ 60) × 100 = 25%.",fields:[["part","Part"],["whole","Whole"]],calc:v=>({n:v.part/v.whole*100,u:"%",steps:["Write: percentage = (part ÷ whole) × 100","Substitute: ("+v.part+" ÷ "+v.whole+") × 100","Multiply the fraction by 100."]})},
+{id:"interest",course:"MTH 101",name:"Simple interest",topic:"Commercial mathematics",eq:"I = PRT ÷ 100",symbols:"P = principal; R = annual rate (%); T = time in years.",teach:"Simple interest is calculated on the original principal. Convert time to years when the rate is annual.",example:"₦10,000 × 5 × 2 ÷ 100 = ₦1,000.",fields:[["P","Principal"],["R","Rate (%)"],["T","Time (years)"]],calc:v=>({n:v.P*v.R*v.T/100,u:"same unit as principal",steps:["Write: I = PRT ÷ 100","Substitute: "+v.P+" × "+v.R+" × "+v.T+" ÷ 100","Multiply, then divide by 100."]})},
+{id:"magnify",course:"BIO 101",name:"Magnification",topic:"Microscopy",eq:"Magnification = image size ÷ actual size",symbols:"Image size and actual size must be converted to the same unit.",teach:"Magnification tells how many times larger the image is than the real object. Convert both measurements to the same unit first.",example:"20 mm ÷ 2 mm = ×10.",fields:[["image","Image size"],["actual","Actual size"]],calc:v=>({n:v.image/v.actual,u:"×",steps:["Write: magnification = image size ÷ actual size","Substitute: "+v.image+" ÷ "+v.actual,"Divide image size by actual size."]})},
+{id:"popdensity",course:"BIO 101",name:"Population density",topic:"Ecology",eq:"Density = number of individuals ÷ area",symbols:"Number = individuals counted; area = area occupied.",teach:"Population density is the number of individuals living in a defined area.",example:"120 plants ÷ 6 m² = 20 plants/m².",fields:[["n","Number of individuals"],["area","Area (m²)"]],calc:v=>({n:v.n/v.area,u:"individuals/m²",steps:["Write: density = number ÷ area","Substitute: "+v.n+" ÷ "+v.area,"Divide individuals by area."]})}
+];
+function renderFormulaList(){
+ const c=$("formulaCourse").value,s=$("formulaSearch").value.trim().toLowerCase();
+ const rows=FORMULAS.filter(f=>(c==="ALL"||f.course===c)&&(!s||(f.name+" "+f.topic+" "+f.eq+" "+f.teach).toLowerCase().includes(s)));
+ $("formulaCount").textContent=rows.length+" formulas";
+ $("formulaList").innerHTML=rows.length?rows.map(f=>'<article class="formula-card"><small>'+escapeHTML(f.course)+' • '+escapeHTML(f.topic)+'</small><h4>'+escapeHTML(f.name)+'</h4><div class="formula-equation">'+escapeHTML(f.eq)+'</div><p>'+escapeHTML(f.teach)+'</p><button class="ghost" type="button" data-open-formula="'+f.id+'">Learn & calculate →</button></article>').join(""):'<div class="notice">No matching formula. Try another search or course.</div>';
+ $("formulaList").querySelectorAll("[data-open-formula]").forEach(b=>b.onclick=()=>{$("formulaPicker").value=b.dataset.openFormula;renderFormulaPicker();$("formulaCalculatorAnchor").scrollIntoView({behavior:"smooth",block:"center"});});
+}
+function renderFormulaPicker(){
+ const f=FORMULAS.find(x=>x.id===$("formulaPicker").value)||FORMULAS[0];if(!f)return;
+ $("formulaTeaching").innerHTML='<p><b>'+escapeHTML(f.course)+' • '+escapeHTML(f.topic)+'</b></p><p><b>Formula:</b> '+escapeHTML(f.eq)+'</p><p><b>Symbols:</b> '+escapeHTML(f.symbols)+'</p><p><b>Understand it:</b> '+escapeHTML(f.teach)+'</p><p><b>Worked example:</b> '+escapeHTML(f.example)+'</p>';
+ $("formulaInputs").innerHTML=f.fields.map(([k,label])=>'<label>'+escapeHTML(label)+'<input class="field" type="number" step="any" inputmode="decimal" data-formula-input="'+k+'" placeholder="Enter value"></label>').join("");
+ $("formulaOutput").classList.add("hidden");$("formulaOutput").innerHTML="";
+}
+function initFormulaCentre(){
+ $("formulaPicker").innerHTML=FORMULAS.map(f=>'<option value="'+f.id+'">'+f.course+" — "+f.name+'</option>').join("");
+ $("formulaCourse").onchange=renderFormulaList;$("formulaSearch").oninput=renderFormulaList;$("formulaPicker").onchange=renderFormulaPicker;
+ $("formulaCalculate").onclick=()=>{
+  const f=FORMULAS.find(x=>x.id===$("formulaPicker").value);if(!f)return;
+  const v={};let missing=false;
+  f.fields.forEach(([k,label])=>{const raw=$("formulaInputs").querySelector('[data-formula-input="'+k+'"]')?.value;if(raw===""||raw===undefined||!Number.isFinite(Number(raw)))missing=true;else v[k]=Number(raw);});
+  if(missing){$("formulaOutput").textContent="Enter a valid number in every field."; $("formulaOutput").classList.remove("hidden");return;}
+  const out=f.calc(v);
+  if(!Number.isFinite(out.n)){$("formulaOutput").textContent="This calculation is undefined. Check that no denominator is zero."; $("formulaOutput").classList.remove("hidden");return;}
+  $("formulaOutput").innerHTML='<b>Answer: '+Number(out.n.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8})+(out.u?" "+escapeHTML(out.u):"")+'</b>'+out.steps.map((s,i)=>'<div class="formula-output-step"><b>Step '+(i+1)+'.</b> '+escapeHTML(s)+'</div>').join("");
+  $("formulaOutput").classList.remove("hidden");
+ };
+ renderFormulaList();renderFormulaPicker();
+}
+function renderWeakness(){
+ const all=Array.isArray(state.weaknessAttempts)?state.weaknessAttempts:[],course=$("weaknessCourse").value;
+ const attempts=all.filter(a=>course==="ALL"||a.course===course),groups={};
+ attempts.forEach(a=>{const key=(a.course||"Course")+"|||"+(a.topic||"General");if(!groups[key])groups[key]={course:a.course||"Course",topic:a.topic||"General",total:0,correct:0};groups[key].total++;if(a.correct)groups[key].correct++;});
+ const topics=Object.values(groups).map(g=>({...g,accuracy:Math.round(g.correct/g.total*100)})).sort((a,b)=>a.accuracy-b.accuracy||b.total-a.total);
+ const answered=attempts.filter(a=>a.answered),right=answered.filter(a=>a.correct).length,accuracy=answered.length?Math.round(right/answered.length*100):null;
+ $("weaknessOverall").textContent=accuracy===null?"—":accuracy+"%";$("weaknessTopics").textContent=topics.length;
+ $("weaknessNeedsWork").textContent=topics.filter(t=>t.total>=2&&t.accuracy<70).length;$("weaknessStrong").textContent=topics.filter(t=>t.total>=2&&t.accuracy>=80).length;
+ $("weaknessAttemptCount").textContent=attempts.length+" attempts analysed";$("weaknessDataTag").textContent=attempts.length?attempts.length+" answers tracked":"Waiting for CBT attempts";
+ if(!attempts.length){$("weaknessResults").innerHTML='<div class="notice">No submitted CBT history for this selection yet. Complete a timed CBT and submit it; your report will start building automatically.</div>';return;}
+ $("weaknessResults").innerHTML=topics.map(t=>{const weak=t.total>=2&&t.accuracy<70,good=t.total>=2&&t.accuracy>=80;const status=t.total<2?"Need more attempts":weak?"Needs revision":good?"Strong":"Developing";const advice=weak?"Revise this lesson, then practise 5–10 targeted questions before retesting.":good?"Maintain this topic with a short review later this week.":"Complete more questions to confirm your understanding.";return '<article class="weak-topic '+(good?"strong":"")+'"><div class="weak-topic-head"><div><h4>'+escapeHTML(t.course)+' • '+escapeHTML(t.topic)+'</h4><small>'+t.correct+' correct from '+t.total+' attempts</small></div><b>'+t.accuracy+'% • '+status+'</b></div><div class="weak-bar"><span style="width:'+t.accuracy+'%"></span></div><div class="weakness-recommend">'+advice+'</div></article>';}).join("");
+}
+$("weaknessCourse").onchange=renderWeakness;$("refreshWeakness").onclick=renderWeakness;
+
 async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
- fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
 }
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
