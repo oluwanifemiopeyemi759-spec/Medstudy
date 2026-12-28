@@ -474,11 +474,7 @@ ${ranked.map((x,i)=>`Passage ${i+1}:
 ${x.chunk.slice(0,2300)}`).join("
 
 ")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits
-${x.chunk.slice(0,1700)}`).join("
-
-────────────────────────
-
-");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
 $("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied for use in your own study notes.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
@@ -524,16 +520,7 @@ async function autoCreateFlashcardsFromPdf(){
   cards.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front,back:c.back,topic:"Auto-generated from "+doc.name,source:doc.name,due:0,interval:0}));
   save();renderFlashList();renderCourses();
   $("aiResults").classList.remove("hidden");
-  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED
-Source: "+doc.name+"
-Added: "+cards.length+" cards
-
-"+cards.map((c,i)=>(i+1)+". "+c.front+"
-   "+c.back).join("
-
-")+"
-
-These cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
+  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED\nSource: "+doc.name+"\nAdded: "+cards.length+" cards\n\n"+cards.map((c,i)=>(i+1)+". "+c.front+"\n   "+c.back).join("\n\n")+"\n\nThese cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
   status.textContent=cards.length+" flashcards added to your revision deck and saved on this device.";
  }catch(e){status.textContent="Automatic flashcard creation failed: "+e.message;}
 }
@@ -561,8 +548,7 @@ async function answerFromStudyPdf(){
    output.push("",(index+1)+". Page "+page+" • "+item.matched.length+" matching terms",excerpt);
   });
   output.push("","Study tip: Read the strongest passage first, compare it with your question, then explain the idea in your own words. These are retrieved source excerpts, not an AI-generated explanation.");
-  $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("
-");
+  $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("\n");
   $("passageResults").classList.add("hidden");
   $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your answer evidence is shown inside MedStudy.";
  }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
@@ -667,8 +653,7 @@ $("lessonAddCards").onclick=()=>{
 };
 $("lessonAddCBT").onclick=()=>{
  const l=currentLesson();if(!l)return;
- let added=0;l.questions.forEach(q=>{const question=q[0];if(!state.questions.some(x=>x.question===question&&x.course===l.course)){state.questions.push({id:Date.now()+Math.random(),course:l.course,question,options:q[2],correctIndex:q[3],explanation:q[4],answer:"Correct answer: "+q[2][q[3]]+"
-Explanation: "+q[4],topic:l.title});added++;}});
+ let added=0;l.questions.forEach(q=>{const question=q[0];if(!state.questions.some(x=>x.question===question&&x.course===l.course)){state.questions.push({id:Date.now()+Math.random(),course:l.course,question,options:q[2],correctIndex:q[3],explanation:q[4],answer:"Correct answer: "+q[2][q[3]]+"\nExplanation: "+q[4],topic:l.title});added++;}});
  save();renderBank();renderCourses();$("lessonStatus").textContent=added+" CBT questions added to the question bank from "+l.title+".";
 };
 
