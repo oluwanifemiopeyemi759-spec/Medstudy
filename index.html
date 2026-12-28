@@ -61,7 +61,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .bio-diagram-module{border-color:#1761a5;background:linear-gradient(145deg,#0b2140,#071326)}
 .bio-diagram-card{padding:13px;border:1px solid #1e4772;border-radius:14px;background:#061426}
 .bio-diagram-card h3{font-size:17px}.bio-diagram-svg{width:100%;display:grid;place-items:center;overflow:hidden}
-.bio-diagram-svg svg{width:min(100%,540px);height:auto;display:block;max-height:340px}
+.bio-diagram-svg svg{width:min(100%,540px);height:auto;display:block;max-height:340px}.bio-diagram-image{width:100%;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#f5f7fb;padding:8px}.bio-diagram-image img{display:block;width:auto;max-width:100%;height:auto;max-height:440px;object-fit:contain}.bio-diagram-credit{display:block;margin-top:8px;font-size:11px;color:#8fcfff;text-align:center;overflow-wrap:anywhere}.cbt-review-item{border-bottom:1px solid #21415f;padding:9px 0}.cbt-review-item summary{cursor:pointer;font-weight:700}
 @media(max-width:560px){.cbt-topbar{align-items:flex-start}.cbt-clock strong{font-size:25px}.cbt-question{font-size:16px}.cbt-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 
@@ -293,7 +293,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
      <div class="row"><h3>Strict timed CBT examination</h3><span class="tag">Answers locked until submission</span></div>
      <div class="split">
       <div><label class="label" for="cbtCourse">Course</label><select class="field" id="cbtCourse"><option value="ALL">All 8 theory courses</option><option>MTH 101</option><option>GST 101</option><option>GST 103</option><option>ENT 101</option><option>CHM 101</option><option>PHY 101</option><option>CSC 101</option><option>BIO 101</option></select></div>
-      <div><label class="label" for="cbtQuestionCount">Number of questions</label><select class="field" id="cbtQuestionCount"><option value="20">20 questions</option><option value="40" selected>40 questions</option><option value="60">60 questions</option><option value="100">100 questions</option><option value="200">200 questions</option><option value="all">All available for this course</option></select></div>
+      <div><label class="label" for="cbtQuestionCount">Number of questions</label><select class="field" id="cbtQuestionCount"><option value="20">20 questions</option><option value="40" selected>40 questions</option><option value="60">60 questions</option><option value="100">100 questions</option><option value="200">200 questions</option><option value="500">500 questions</option><option value="1000">1,000 questions</option><option value="2000">2,000 questions</option><option value="5000">Up to 5,000 questions</option><option value="all">All available for this course</option></select></div>
      </div>
      <div class="split" style="margin-top:9px">
       <div><label class="label" for="cbtDuration">Time allowed</label><select class="field" id="cbtDuration"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div>
