@@ -66,11 +66,11 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .bio-diagram-module{border-color:#287fc0;background:linear-gradient(145deg,#0b2138,#071326);box-shadow:0 16px 38px #0005,inset 0 1px #ffffff12}
 .bio-diagram-card{padding:16px;border:1px solid #28547b;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#102f4c,#071426 75%);overflow:hidden}
 .bio-diagram-svg{width:100%;min-height:220px;display:grid;place-items:center;overflow:hidden}
-.bio-diagram-svg svg{width:min(100%,760px);height:auto;display:block;max-height:430px;filter:drop-shadow(0 12px 22px #0005)}
+.bio-diagram-svg{min-height:300px;padding:10px;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#173e5b,#071426 72%)}.bio-diagram-svg svg{width:100%;height:auto;display:block;max-height:560px;filter:drop-shadow(0 14px 26px #0008)}
 .bio-diagram-credit{display:block;margin:10px 0 0;font-size:11px;color:#a8d8f6;text-align:center}
 .soh-panel{margin:14px auto 0;padding:15px;border:1px solid #285b78;border-radius:15px;background:linear-gradient(145deg,#0b2232,#071725);max-width:760px}
-.soh-panel h3{font-size:17px;margin:0}.soh-panel .split{align-items:end}.soh-panel .actions{display:flex;gap:8px}
-@media(max-width:560px){.bio-diagram-svg{min-height:185px}.bio-diagram-svg svg{max-height:340px}.soh-panel{padding:11px}.soh-panel .split{grid-template-columns:1fr}}
+.soh-panel h3{font-size:17px;margin:0}.soh-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.soh-answer-grid span{padding:9px;border:1px solid #285b78;border-radius:10px;background:#061725;display:flex;justify-content:space-between;gap:8px}.soh-answer-grid b{color:#8de5d6}.soh-panel .split{align-items:end}.soh-panel .actions{display:flex;gap:8px}
+@media(max-width:560px){.bio-diagram-svg{min-height:185px}.bio-diagram-svg svg{max-height:340px}.soh-panel{padding:11px}.soh-panel .split{grid-template-columns:1fr}.soh-answer-grid{grid-template-columns:1fr}}
 </style>
 
 
@@ -205,9 +205,9 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
 
   <section class="card s12" id="scientificCalc">
-   <div class="row"><div><div class="eyebrow">MATHS • PHYSICS • CHEMISTRY</div><h2>Scientific calculator</h2></div><span class="tag">DEG / RAD • scientific functions</span></div>
+   <div class="row"><div><h2>Scientific calculator</h2></div><span class="tag">DEG / RAD</span></div>
    
-   <div class="calc-shell"><div class="calc-top"><span>MEDSTUDY SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><label class="calc-expression" for="calcInput"></label><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a calculation, e.g. sin(30) + 5²"><div id="calcExpression" class="calc-expression" aria-hidden="true"></div><output id="calcOutput" aria-live="polite">0</output></div>
+   <div class="calc-shell"><div class="calc-top"><span>SCIENTIFIC</span><span id="calcMode">DEG</span></div><div class="calc-screen"><label class="calc-expression" for="calcInput"></label><input id="calcInput" class="calc-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter expression"><div id="calcExpression" class="calc-expression" aria-hidden="true"></div><output id="calcOutput" aria-live="polite">0</output></div>
     <div class="calc-controls"><button type="button" id="calcAngle" class="primary">DEG</button><button type="button" id="calcShift">SHIFT: OFF</button><button type="button" id="calcClear">AC</button><button type="button" id="calcDelete">DEL</button></div>
     <div class="calc-keys">
      <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="^2">x²</button>
@@ -952,44 +952,54 @@ $("lessonAddCBT").onclick=()=>{
 
 // SOHCAHTOA solver for all three right-triangle ratios.
 const sohConfigs={
- sinOpp:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false,formula:"opposite = hypotenuse × sin(θ)",solve:(a,ang)=>a*Math.sin(ang*Math.PI/180),unit:"side"},
- sinHyp:{labelA:"Opposite side",labelB:"",angle:true,sideB:false,formula:"hypotenuse = opposite ÷ sin(θ)",solve:(a,ang)=>a/Math.sin(ang*Math.PI/180),unit:"side"},
- sinAngle:{labelA:"Opposite side",labelB:"Hypotenuse",angle:false,sideB:true,formula:"θ = sin⁻¹(opposite ÷ hypotenuse)",solve:(a,b)=>Math.asin(a/b)*180/Math.PI,unit:"angle"},
- cosAdj:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false,formula:"adjacent = hypotenuse × cos(θ)",solve:(a,ang)=>a*Math.cos(ang*Math.PI/180),unit:"side"},
- cosHyp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false,formula:"hypotenuse = adjacent ÷ cos(θ)",solve:(a,ang)=>a/Math.cos(ang*Math.PI/180),unit:"side"},
- cosAngle:{labelA:"Adjacent side",labelB:"Hypotenuse",angle:false,sideB:true,formula:"θ = cos⁻¹(adjacent ÷ hypotenuse)",solve:(a,b)=>Math.acos(a/b)*180/Math.PI,unit:"angle"},
- tanOpp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false,formula:"opposite = adjacent × tan(θ)",solve:(a,ang)=>a*Math.tan(ang*Math.PI/180),unit:"side"},
- tanAdj:{labelA:"Opposite side",labelB:"",angle:true,sideB:false,formula:"adjacent = opposite ÷ tan(θ)",solve:(a,ang)=>a/Math.tan(ang*Math.PI/180),unit:"side"},
- tanAngle:{labelA:"Opposite side",labelB:"Adjacent side",angle:false,sideB:true,formula:"θ = tan⁻¹(opposite ÷ adjacent)",solve:(a,b)=>Math.atan(a/b)*180/Math.PI,unit:"angle"}
+ sinOpp:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false},
+ sinHyp:{labelA:"Opposite side",labelB:"",angle:true,sideB:false},
+ sinAngle:{labelA:"Opposite side",labelB:"Hypotenuse",angle:false,sideB:true},
+ cosAdj:{labelA:"Hypotenuse",labelB:"",angle:true,sideB:false},
+ cosHyp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false},
+ cosAngle:{labelA:"Adjacent side",labelB:"Hypotenuse",angle:false,sideB:true},
+ tanOpp:{labelA:"Adjacent side",labelB:"",angle:true,sideB:false},
+ tanAdj:{labelA:"Opposite side",labelB:"",angle:true,sideB:false},
+ tanAngle:{labelA:"Opposite side",labelB:"Adjacent side",angle:false,sideB:true}
 };
 function sohUpdateFields(){
- const mode=$("sohMode").value,c=sohConfigs[mode];
+ const c=sohConfigs[$("sohMode").value];
  $("sohAngleField").classList.toggle("hidden",!c.angle);
  $("sohSideBField").classList.toggle("hidden",!c.sideB);
  $("sohSideALabel").textContent=c.labelA;
- $("sohSideBLabel").textContent=c.labelB||"Not required";
+ $("sohSideBLabel").textContent=c.labelB||"";
+ $("sohSideA").placeholder="Enter "+c.labelA.toLowerCase();
+ $("sohSideB").placeholder=c.labelB?"Enter "+c.labelB.toLowerCase():"";
 }
 function sohSolve(){
  const mode=$("sohMode").value,c=sohConfigs[mode],a=Number($("sohSideA").value),b=Number($("sohSideB").value),ang=Number($("sohAngle").value),box=$("sohResult");
- const fail=msg=>{box.innerHTML="<b>Check your values.</b><p>"+escapeHTML(msg)+"</p>";box.classList.remove("hidden");};
- if(!Number.isFinite(a)||a<=0)return fail("Enter a positive value for "+c.labelA.toLowerCase()+".");
- if(c.sideB&&(!Number.isFinite(b)||b<=0))return fail("Enter a positive value for "+c.labelB.toLowerCase()+".");
- if(c.angle&&(!Number.isFinite(ang)||ang<=0||ang>=90))return fail("Angle θ must be greater than 0° and less than 90°.");
- if(mode==="sinAngle"&&a>=b)return fail("Opposite side must be shorter than the hypotenuse.");
- if(mode==="cosAngle"&&a>=b)return fail("Adjacent side must be shorter than the hypotenuse.");
- const result=c.angle?c.solve(a,ang):c.solve(a,b);
- if(!Number.isFinite(result)||result<=0||(c.unit==="angle"&&result>=90))return fail("These values do not form a valid acute right triangle.");
- const rounded=Number(result.toPrecision(10));
- const angleText=c.angle?ang+"°":rounded+"°";
- const working=c.angle
-  ? c.formula+" = "+(mode.startsWith("sin")?mode==="sinOpp"?a+" × sin("+ang+"°)":mode==="sinHyp"?a+" ÷ sin("+ang+"°)": "":mode.startsWith("cos")?mode==="cosAdj"?a+" × cos("+ang+"°)":a+" ÷ cos("+ang+"°)":mode==="tanOpp"?a+" × tan("+ang+"°)":a+" ÷ tan("+ang+"°)")+" = "+rounded
-  : c.formula+" = "+a+" ÷ "+b+" = "+rounded;
- box.innerHTML="<b>Result: "+rounded+(c.unit==="angle"?"°":" units")+"</b><p>"+escapeHTML(working)+"</p><p class='note'>SOH: sin θ = opposite/hypotenuse · CAH: cos θ = adjacent/hypotenuse · TOA: tan θ = opposite/adjacent.</p>";
+ const fail=msg=>{box.innerHTML="<b>Check the values.</b><p>"+escapeHTML(msg)+"</p>";box.classList.remove("hidden");};
+ if(!Number.isFinite(a)||a<=0)return fail("Enter a positive "+c.labelA.toLowerCase()+".");
+ if(c.sideB&&(!Number.isFinite(b)||b<=0))return fail("Enter a positive "+c.labelB.toLowerCase()+".");
+ if(c.angle&&(!Number.isFinite(ang)||ang<=0||ang>=90))return fail("Use an angle greater than 0° and less than 90°.");
+ let result=0,opposite=0,adjacent=0,hypotenuse=0,theta=ang;
+ const rad=ang*Math.PI/180;
+ if(mode==="sinOpp"){hypotenuse=a;opposite=a*Math.sin(rad);adjacent=a*Math.cos(rad);result=opposite;}
+ if(mode==="sinHyp"){opposite=a;hypotenuse=a/Math.sin(rad);adjacent=Math.sqrt(hypotenuse*hypotenuse-opposite*opposite);result=hypotenuse;}
+ if(mode==="sinAngle"){opposite=a;hypotenuse=b;if(opposite>=hypotenuse)return fail("Opposite side must be shorter than the hypotenuse.");theta=Math.asin(opposite/hypotenuse)*180/Math.PI;adjacent=Math.sqrt(hypotenuse*hypotenuse-opposite*opposite);result=theta;}
+ if(mode==="cosAdj"){hypotenuse=a;adjacent=a*Math.cos(rad);opposite=a*Math.sin(rad);result=adjacent;}
+ if(mode==="cosHyp"){adjacent=a;hypotenuse=a/Math.cos(rad);opposite=Math.sqrt(hypotenuse*hypotenuse-adjacent*adjacent);result=hypotenuse;}
+ if(mode==="cosAngle"){adjacent=a;hypotenuse=b;if(adjacent>=hypotenuse)return fail("Adjacent side must be shorter than the hypotenuse.");theta=Math.acos(adjacent/hypotenuse)*180/Math.PI;opposite=Math.sqrt(hypotenuse*hypotenuse-adjacent*adjacent);result=theta;}
+ if(mode==="tanOpp"){adjacent=a;opposite=a*Math.tan(rad);hypotenuse=Math.hypot(adjacent,opposite);result=opposite;}
+ if(mode==="tanAdj"){opposite=a;adjacent=a/Math.tan(rad);hypotenuse=Math.hypot(adjacent,opposite);result=adjacent;}
+ if(mode==="tanAngle"){opposite=a;adjacent=b;theta=Math.atan(opposite/adjacent)*180/Math.PI;hypotenuse=Math.hypot(opposite,adjacent);result=theta;}
+ if(!Number.isFinite(result)||result<=0||(mode.endsWith("Angle")&&result>=90))return fail("These measurements do not form a valid acute right triangle.");
+ const n=x=>Number(x.toPrecision(8));
+ const angleOut=n(theta),oppOut=n(opposite),adjOut=n(adjacent),hypOut=n(hypotenuse);
+ const resultName=c.angle?({sinOpp:"Opposite",sinHyp:"Hypotenuse",cosAdj:"Adjacent",cosHyp:"Hypotenuse",tanOpp:"Opposite",tanAdj:"Adjacent"}[mode]):"Angle";
+ const resultText=n(result)+(c.angle?" units":"°");
+ const formula=({sinOpp:"opposite = hypotenuse × sin(θ)",sinHyp:"hypotenuse = opposite ÷ sin(θ)",sinAngle:"θ = sin⁻¹(opposite ÷ hypotenuse)",cosAdj:"adjacent = hypotenuse × cos(θ)",cosHyp:"hypotenuse = adjacent ÷ cos(θ)",cosAngle:"θ = cos⁻¹(adjacent ÷ hypotenuse)",tanOpp:"opposite = adjacent × tan(θ)",tanAdj:"adjacent = opposite ÷ tan(θ)",tanAngle:"θ = tan⁻¹(opposite ÷ adjacent)"})[mode];
+ box.innerHTML="<b>"+resultName+": "+resultText+"</b><p>"+escapeHTML(formula)+"</p><div class='soh-answer-grid'><span>Opposite <b>"+oppOut+"</b></span><span>Adjacent <b>"+adjOut+"</b></span><span>Hypotenuse <b>"+hypOut+"</b></span><span>Angle θ <b>"+angleOut+"°</b></span></div>";
  box.classList.remove("hidden");
 }
-$("sohMode").addEventListener("change",sohUpdateFields);
+$("sohMode").addEventListener("change",()=>{sohUpdateFields();$("sohResult").classList.add("hidden");});
 $("sohSolve").addEventListener("click",sohSolve);
-$("sohReset").addEventListener("click",()=>{$("sohAngle").value="30";$("sohSideA").value="";$("sohSideB").value="";$("sohResult").classList.add("hidden");});
+$("sohReset").addEventListener("click",()=>{$("sohAngle").value="30";$("sohSideA").value="";$("sohSideB").value="";$("sohResult").classList.add("hidden");sohUpdateFields();});
 sohUpdateFields();
 
 // Scientific calculator: safe recursive-descent parser (no eval/Function).
