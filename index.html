@@ -104,17 +104,17 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
   <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
- <div class="rail-profile"><div class="avatar">F</div><div><b>Femzy</b><small>Your Nursing journey</small></div></div>
+ <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
  <span class="pill" id="connection">Checking connection…</span>
 </header>
 <main>
  <section class="hero" id="home">
-  <div><h1>Good morning, <em>Femzy.</em></h1><div class="muted">Discipline today builds freedom tomorrow. Your Nursing study command centre is ready.</div></div>
+  <div><h1>Welcome, <em>Opeyemi.</em></h1><div class="muted">Discipline today builds freedom tomorrow. Your Nursing study command centre is ready.</div></div>
   <div class="actions"><button class="ghost" id="notifyBtn">Enable notifications</button><button class="secondary" id="exportBtn">Export backup</button></div>
  </section>
 
  <section class="welcome-banner">
-  <div class="welcome-copy"><span class="eyebrow">YOUR FUTURE IN NURSING STARTS HERE</span><h2>Study with purpose.<br><em>Grow with confidence.</em></h2><p>One focused session at a time. Your materials, mission and progress — all in one place.</p><div class="actions"><a class="cta" href="#mission">Continue your mission <b>→</b></a><span class="online-dot">● Personal workspace</span></div></div>
+  <div class="welcome-copy"><span class="eyebrow">YOUR FUTURE IN NURSING STARTS HERE</span><h2>Study with purpose.<br><em>Grow with confidence.</em></h2><p>My name is SN Kayode Opeyemi Oluwanifemi, a Nursing Science student at FUOYE. MedStudy is my personal learning space to build strong foundations, practise consistently and prepare confidently for my examinations.</p><div class="actions"><a class="cta" href="#mission">Continue your mission <b>→</b></a><span class="online-dot">● Personal workspace</span></div></div>
   <div class="welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="medical-symbol">✚</div><div class="pulse-line">〰〰〰〰〰</div><div class="cap">Graduation<br><b>Future Nurse</b></div></div>
  </section>
  <div class="section-kicker">YOUR STUDY OVERVIEW <span>LIVE • AUTO-SAVED ON THIS DEVICE</span></div>
@@ -292,11 +292,11 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
     <div class="cbt-config card">
      <div class="row"><h3>Strict timed CBT examination</h3><span class="tag">Answers locked until submission</span></div>
      <div class="split">
-      <div><label class="label" for="cbtCourse">Course</label><select class="field" id="cbtCourse"><option value="ALL">All 8 theory courses</option><option>MTH 101</option><option>GST 101</option><option>GST 103</option><option>ENT 101</option><option>CHM 101</option><option>PHY 101</option><option>CSC 101</option><option>BIO 101</option></select></div>
-      <div><label class="label" for="cbtQuestionCount">Number of questions</label><select class="field" id="cbtQuestionCount"><option value="20">20 questions</option><option value="40" selected>40 questions</option><option value="60">60 questions</option><option value="100">100 questions</option><option value="200">200 questions</option><option value="500">500 questions</option><option value="1000">1,000 questions</option><option value="2000">2,000 questions</option><option value="5000">Up to 5,000 questions</option><option value="all">All available for this course</option></select></div>
+      <div><label class="label" for="cbtCourse">Course</label><select class="field" id="cbtCourse"><option value="ALL">All available courses</option><option>MTH 101</option><option>GST 101</option><option>GST 103</option><option>ENT 101</option><option>GST 105</option><option>CHM 101</option><option>PHY 101</option><option>CSC 101</option><option>BIO 101</option></select></div>
+      <div><label class="label" for="cbtQuestionCount">Number of questions (custom)</label><input class="field" id="cbtQuestionCount" type="number" min="1" max="5000" step="1" value="40" inputmode="numeric"><small class="note">Choose any number from 1 to 5,000. The exam uses only questions available in your selected course.</small></div>
      </div>
      <div class="split" style="margin-top:9px">
-      <div><label class="label" for="cbtDuration">Time allowed</label><select class="field" id="cbtDuration"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div>
+      <div><label class="label" for="cbtDuration">Time allowed (minutes)</label><input class="field" id="cbtDuration" type="number" min="1" max="240" step="1" value="60" inputmode="numeric"><small class="note">Set your own duration from 1 to 240 minutes.</small></div>
       <div><label class="label" for="cbtOrder">Question order</label><select class="field" id="cbtOrder"><option value="random">Randomised</option><option value="order">Bank order</option></select></div>
      </div>
      <div class="actions" style="margin-top:12px"><button class="primary" id="cbtStart">Start examination</button><span class="note" id="cbtPoolCount">Loading validated question bank…</span></div>
