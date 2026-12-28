@@ -2222,6 +2222,1213 @@
           "That is plagiarism and violates academic integrity."
         ]
       ]
+    },
+    {
+      "day": 15,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Binomial theorem",
+      "overview": "The binomial theorem expands powers of a sum. Use combinations to obtain coefficients and carefully track powers and signs.",
+      "definitions": [
+        [
+          "Binomial",
+          "An algebraic expression containing two terms."
+        ],
+        [
+          "Combination",
+          "A selection in which order does not matter."
+        ],
+        [
+          "Binomial coefficient",
+          "The coefficient C(n,r)=n!/[r!(n−r)!] in a binomial expansion."
+        ],
+        [
+          "General term",
+          "The term that gives the coefficient and powers at a specified position."
+        ]
+      ],
+      "points": [
+        "(a+b)ⁿ=Σ C(n,r)aⁿ⁻ʳbʳ for r=0 to n.",
+        "The expansion has n+1 terms when like terms do not combine.",
+        "Powers of the first term descend; powers of the second term ascend.",
+        "For (a−b)ⁿ, signs alternate according to the power of b.",
+        "The sum of coefficients in (a+b)ⁿ is found by putting a=b=1."
+      ],
+      "workedExamples": [
+        [
+          "Expand (x+2)³",
+          "=x³+3x²(2)+3x(2²)+2³=x³+6x²+12x+8."
+        ],
+        [
+          "Find the coefficient of x² in (2x+1)⁴",
+          "General term for x² uses r=2 on the 1 term: C(4,2)(2x)²(1)²=6×4x²=24x². Coefficient=24."
+        ]
+      ],
+      "trickyParts": [
+        "The exponent n gives n+1 terms, not n terms.",
+        "In (a−b)ⁿ, the minus sign belongs to b and its powers; do not make every term negative.",
+        "C(n,r)=C(n,n−r), so coefficients are symmetric."
+      ],
+      "questions": [
+        [
+          "How many terms are in the expansion of (x+1)⁵?",
+          "6",
+          [
+            "5",
+            "6",
+            "10",
+            "25"
+          ],
+          1,
+          "A binomial power n has n+1 terms."
+        ],
+        [
+          "The coefficient of x² in (x+2)³ is",
+          "12",
+          [
+            "6",
+            "8",
+            "12",
+            "24"
+          ],
+          2,
+          "The expansion contains 3×x×2²=12x."
+        ],
+        [
+          "C(5,2) equals",
+          "10",
+          [
+            "5",
+            "10",
+            "20",
+            "25"
+          ],
+          1,
+          "5!/(2!3!)=10."
+        ]
+      ]
+    },
+    {
+      "day": 15,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Chemical bonding and intermolecular forces",
+      "overview": "Chemical bonding explains how atoms form stable substances. Distinguish ionic, covalent and metallic bonding from intermolecular attractions between molecules.",
+      "definitions": [
+        [
+          "Ionic bond",
+          "Electrostatic attraction between oppositely charged ions."
+        ],
+        [
+          "Covalent bond",
+          "A bond formed when atoms share electron pair(s)."
+        ],
+        [
+          "Metallic bond",
+          "Attraction between positive metal ions and delocalised electrons."
+        ],
+        [
+          "Electronegativity",
+          "A measure of an atom's ability to attract shared electrons in a bond."
+        ],
+        [
+          "Hydrogen bonding",
+          "A relatively strong intermolecular attraction involving H bonded to N, O or F and a lone pair on N, O or F nearby."
+        ]
+      ],
+      "points": [
+        "Ionic bonding commonly involves electron transfer and formation of a lattice.",
+        "Covalent bonding involves shared electron pairs; bonds may be polar or non-polar.",
+        "Metallic bonding helps explain electrical conductivity and malleability of metals.",
+        "London dispersion forces occur between all atoms and molecules; dipole-dipole forces act between polar molecules.",
+        "Hydrogen bonding affects properties such as water's unusually high boiling point."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Do not call every attraction between molecules a chemical bond; intermolecular forces are distinct from intramolecular bonds.",
+        "A polar covalent bond does not automatically make the whole molecule polar; molecular shape matters.",
+        "Ionic compounds conduct when molten or dissolved if ions are mobile, but not as solids."
+      ],
+      "questions": [
+        [
+          "A covalent bond involves",
+          "sharing of electron pairs",
+          [
+            "transfer of protons",
+            "sharing of electron pairs",
+            "sharing of neutrons",
+            "loss of all valence electrons"
+          ],
+          1,
+          "Covalent bonds form by shared electron pairs."
+        ],
+        [
+          "Which substance can form hydrogen bonds between its molecules?",
+          "H₂O",
+          [
+            "CH₄",
+            "H₂O",
+            "CO₂",
+            "H₂"
+          ],
+          1,
+          "Water has O−H bonds and lone pairs on oxygen."
+        ],
+        [
+          "Solid sodium chloride does not conduct electricity mainly because",
+          "its ions are fixed in the lattice",
+          [
+            "it has no ions",
+            "its ions are fixed in the lattice",
+            "it contains free electrons",
+            "it is a covalent gas"
+          ],
+          1,
+          "The ions cannot move freely in the solid lattice."
+        ]
+      ]
+    },
+    {
+      "day": 16,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Heredity and basic genetics",
+      "overview": "Heredity is the transmission of genetic information from parents to offspring. Learn genes, alleles, chromosomes, genotype, phenotype and simple Mendelian inheritance.",
+      "definitions": [
+        [
+          "Gene",
+          "A unit of hereditary information, usually a DNA sequence influencing a functional product or trait."
+        ],
+        [
+          "Allele",
+          "An alternative form of a gene at a particular locus."
+        ],
+        [
+          "Genotype",
+          "The genetic constitution or allele combination of an organism."
+        ],
+        [
+          "Phenotype",
+          "Observable characteristics arising from genotype and environmental influence."
+        ],
+        [
+          "Homozygous",
+          "Having two identical alleles at a gene locus."
+        ],
+        [
+          "Heterozygous",
+          "Having two different alleles at a gene locus."
+        ]
+      ],
+      "points": [
+        "A dominant allele can influence phenotype in a heterozygote; recessive phenotype usually requires two recessive alleles in simple Mendelian examples.",
+        "A monohybrid cross examines inheritance of one gene; a Punnett square organises possible allele combinations.",
+        "Segregation means allele pairs separate during gamete formation.",
+        "Genotype is not the same as phenotype; environmental factors can affect expression."
+      ],
+      "workedExamples": [
+        [
+          "Tt × Tt",
+          "Possible genotypes: TT, Tt, Tt, tt. Genotypic ratio 1:2:1; with complete dominance, phenotypic ratio 3:1."
+        ]
+      ],
+      "trickyParts": [
+        "Dominant does not mean common, stronger or better; it describes expression in a heterozygote.",
+        "A 3:1 phenotype ratio applies to a simple monohybrid cross with complete dominance, not every inheritance pattern.",
+        "Gametes carry one allele from each gene pair in a simple diploid Mendelian model."
+      ],
+      "questions": [
+        [
+          "An organism with two identical alleles is",
+          "homozygous",
+          [
+            "heterozygous",
+            "homozygous",
+            "hybrid only",
+            "haploid"
+          ],
+          1,
+          "Homozygous means identical alleles."
+        ],
+        [
+          "For Tt × Tt, the probability of tt offspring is",
+          "1/4",
+          [
+            "0",
+            "1/4",
+            "1/2",
+            "3/4"
+          ],
+          1,
+          "One of four equally likely combinations is tt."
+        ],
+        [
+          "Observable characteristics are called the",
+          "phenotype",
+          [
+            "genotype",
+            "phenotype",
+            "allele",
+            "locus"
+          ],
+          1,
+          "Phenotype refers to observable traits."
+        ]
+      ]
+    },
+    {
+      "day": 16,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Newton's laws, statics, dynamics and friction",
+      "overview": "Newton's laws connect forces with changes in motion. Apply free-body diagrams, equilibrium conditions, friction and the relationship between force and acceleration.",
+      "definitions": [
+        [
+          "Newton's first law",
+          "An object remains at rest or in uniform straight-line motion unless acted on by a resultant external force."
+        ],
+        [
+          "Newton's second law",
+          "The resultant force equals the rate of change of momentum; for constant mass, ΣF=ma."
+        ],
+        [
+          "Newton's third law",
+          "When body A exerts a force on body B, B exerts an equal and opposite force on A."
+        ],
+        [
+          "Static friction",
+          "Friction that adjusts to oppose impending relative motion up to a limiting value."
+        ],
+        [
+          "Kinetic friction",
+          "Friction acting between surfaces sliding relative to one another."
+        ]
+      ],
+      "points": [
+        "Draw a free-body diagram before writing equations.",
+        "On a horizontal surface, normal reaction may equal weight only when there are no other vertical forces and no vertical acceleration.",
+        "Limiting friction fₘₐₓ=μₛN; kinetic friction is often modelled as fₖ=μₖN.",
+        "On an incline, resolve weight into mg sinθ parallel and mg cosθ perpendicular to the plane.",
+        "Newton's third-law forces act on different bodies, so they do not cancel on one body's free-body diagram."
+      ],
+      "workedExamples": [
+        [
+          "A 5 kg object experiences a net force of 20 N",
+          "a=F/m=20/5=4 m/s²."
+        ],
+        [
+          "Limiting friction",
+          "If μₛ=0.4 and N=50 N, fₘₐₓ=μₛN=0.4×50=20 N."
+        ]
+      ],
+      "trickyParts": [
+        "Friction opposes relative motion or its tendency, not always the direction of the object's overall motion.",
+        "Normal reaction is perpendicular to the contact surface, not necessarily vertical.",
+        "Action-reaction pairs are equal and opposite but act on different objects."
+      ],
+      "questions": [
+        [
+          "A 5 kg body has a resultant force of 15 N. Its acceleration is",
+          "3 m/s²",
+          [
+            "0.3 m/s²",
+            "3 m/s²",
+            "10 m/s²",
+            "75 m/s²"
+          ],
+          1,
+          "a=F/m=15/5=3 m/s²."
+        ],
+        [
+          "Newton's third-law pair acts on",
+          "different objects",
+          [
+            "the same object",
+            "different objects",
+            "the same point only",
+            "no physical object"
+          ],
+          1,
+          "Action and reaction act on two interacting bodies."
+        ],
+        [
+          "If μₛ=0.5 and N=40 N, limiting friction is",
+          "20 N",
+          [
+            "10 N",
+            "20 N",
+            "40 N",
+            "80 N"
+          ],
+          1,
+          "fₘₐₓ=μₛN=0.5×40=20 N."
+        ]
+      ]
+    },
+    {
+      "day": 17,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Matrices and determinants",
+      "overview": "Matrices organise numbers into rows and columns. Practise order, equality, addition, multiplication, transpose, determinants and inverse conditions.",
+      "definitions": [
+        [
+          "Matrix",
+          "A rectangular array of numbers or entries arranged in rows and columns."
+        ],
+        [
+          "Order",
+          "The number of rows × number of columns."
+        ],
+        [
+          "Determinant",
+          "A scalar associated with a square matrix."
+        ],
+        [
+          "Transpose",
+          "The matrix obtained by interchanging rows and columns."
+        ],
+        [
+          "Inverse",
+          "A matrix A⁻¹ satisfying AA⁻¹=A⁻¹A=I when it exists."
+        ]
+      ],
+      "points": [
+        "Matrices can be added only when they have the same order.",
+        "For AB to exist, columns of A must equal rows of B; the product order is rows of A × columns of B.",
+        "For a 2×2 matrix [[a,b],[c,d]], det=ad−bc.",
+        "A 2×2 inverse exists only if ad−bc≠0; A⁻¹=(1/det A)[[d,−b],[−c,a]].",
+        "Matrix multiplication is generally not commutative: AB need not equal BA."
+      ],
+      "workedExamples": [
+        [
+          "Determinant",
+          "A=[[2,3],[1,4]]. det A=(2×4)−(3×1)=8−3=5."
+        ],
+        [
+          "Inverse",
+          "For A=[[2,1],[1,1]], det=2−1=1. A⁻¹=[[1,−1],[−1,2]]."
+        ]
+      ],
+      "trickyParts": [
+        "Do not multiply corresponding entries for ordinary matrix multiplication; use row-by-column products.",
+        "A matrix with determinant zero has no inverse.",
+        "Transpose does not mean reverse the order of every entry; swap rows with columns."
+      ],
+      "questions": [
+        [
+          "A matrix with 3 rows and 2 columns has order",
+          "3×2",
+          [
+            "2×3",
+            "3×2",
+            "3+2",
+            "6×1"
+          ],
+          1,
+          "Order is rows by columns."
+        ],
+        [
+          "The determinant of [[2,3],[1,4]] is",
+          "5",
+          [
+            "5",
+            "8",
+            "11",
+            "−5"
+          ],
+          0,
+          "det=2×4−3×1=5."
+        ],
+        [
+          "If det(A)=0, matrix A is",
+          "singular",
+          [
+            "always identity",
+            "singular",
+            "diagonal only",
+            "invertible"
+          ],
+          1,
+          "A zero determinant means no inverse exists."
+        ]
+      ]
+    },
+    {
+      "day": 17,
+      "session": 1,
+      "course": "GST 101",
+      "title": "Listening, brainstorming and essay writing",
+      "overview": "Effective communication involves attentive listening, idea generation, planning and organised writing. Learn the stages of listening and the structure of a coherent academic essay.",
+      "definitions": [
+        [
+          "Active listening",
+          "Purposeful listening involving attention, interpretation and appropriate response."
+        ],
+        [
+          "Brainstorming",
+          "Generating ideas freely before selecting and organising them."
+        ],
+        [
+          "Thesis statement",
+          "A sentence expressing the central claim or controlling idea of an essay."
+        ],
+        [
+          "Topic sentence",
+          "A sentence stating the main idea of a paragraph."
+        ],
+        [
+          "Coherence",
+          "Logical connection and clear progression of ideas in a text."
+        ]
+      ],
+      "points": [
+        "Listening involves receiving, interpreting, evaluating and responding; hearing alone is physiological.",
+        "Brainstorm first, group related ideas, outline, draft, revise and proofread.",
+        "A standard essay has an introduction, organised body paragraphs and a conclusion.",
+        "Each body paragraph should develop one controlling idea with support and explanation.",
+        "Use transitions to show relationships such as contrast, sequence, cause and addition."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Brainstorming is idea generation, not the final outline.",
+        "A thesis statement controls the whole essay; a topic sentence controls one paragraph.",
+        "Proofreading checks language accuracy; revision may involve changing argument, organisation and content."
+      ],
+      "questions": [
+        [
+          "The main purpose of brainstorming is to",
+          "generate ideas",
+          [
+            "generate ideas",
+            "write the final draft immediately",
+            "correct punctuation only",
+            "memorise a passage"
+          ],
+          0,
+          "Brainstorming produces ideas before selection and organisation."
+        ],
+        [
+          "The central claim of an essay is expressed in the",
+          "thesis statement",
+          [
+            "reference list",
+            "thesis statement",
+            "topic sentence of every paragraph",
+            "title only"
+          ],
+          1,
+          "The thesis statement gives the essay's central position."
+        ],
+        [
+          "Listening differs from mere hearing because listening includes",
+          "attention and interpretation",
+          [
+            "attention and interpretation",
+            "sound waves only",
+            "automatic reflex only",
+            "speaking continuously"
+          ],
+          0,
+          "Listening is an active meaning-making process."
+        ]
+      ]
+    },
+    {
+      "day": 18,
+      "session": 0,
+      "course": "CHM 101",
+      "title": "Chemical equilibrium and thermodynamics",
+      "overview": "Chemical equilibrium is dynamic: forward and reverse reactions continue at equal rates. Thermodynamics examines energy changes and helps explain whether a process is energetically favourable.",
+      "definitions": [
+        [
+          "Dynamic equilibrium",
+          "A state in a closed system where forward and reverse reaction rates are equal and concentrations remain constant."
+        ],
+        [
+          "Equilibrium constant K",
+          "A value expressing the ratio of product to reactant activities or concentrations at equilibrium for a specified reaction."
+        ],
+        [
+          "Enthalpy change ΔH",
+          "Heat transferred at constant pressure for a process."
+        ],
+        [
+          "Entropy ΔS",
+          "A thermodynamic state function related to energy dispersal and the number of accessible microscopic arrangements."
+        ],
+        [
+          "Gibbs free energy ΔG",
+          "A quantity used to assess spontaneity at constant temperature and pressure."
+        ]
+      ],
+      "points": [
+        "For aA+bB⇌cC+dD, Kc=[C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ; pure solids and liquids are omitted.",
+        "A catalyst speeds the approach to equilibrium but does not change K or equilibrium composition at a fixed temperature.",
+        "Increasing a reactant concentration generally shifts equilibrium to consume some added reactant.",
+        "ΔG=ΔH−TΔS; at constant T and P, ΔG<0 indicates a spontaneous forward process.",
+        "Temperature changes can change K; pressure or concentration changes do not change K at fixed temperature."
+      ],
+      "workedExamples": [
+        [
+          "Calculate Kc",
+          "For A⇌B, if [A]=0.20 mol dm⁻³ and [B]=0.60 mol dm⁻³ at equilibrium, Kc=[B]/[A]=0.60/0.20=3."
+        ],
+        [
+          "Gibbs energy",
+          "If ΔH=−40 kJ mol⁻¹, T=300 K and ΔS=−0.050 kJ mol⁻¹K⁻¹, ΔG=−40−300(−0.050)=−25 kJ mol⁻¹."
+        ]
+      ],
+      "trickyParts": [
+        "Equilibrium does not mean equal concentrations; it means equal forward and reverse rates.",
+        "A catalyst changes rate, not the equilibrium position.",
+        "Use Kelvin in TΔS calculations and make energy units consistent."
+      ],
+      "questions": [
+        [
+          "At dynamic equilibrium, forward and reverse reaction rates are",
+          "equal",
+          [
+            "zero",
+            "equal",
+            "unrelated",
+            "always increasing"
+          ],
+          1,
+          "Both reactions continue at equal rates."
+        ],
+        [
+          "A catalyst at fixed temperature",
+          "speeds attainment of equilibrium",
+          [
+            "changes Kc",
+            "speeds attainment of equilibrium",
+            "changes the equilibrium composition",
+            "stops the reverse reaction"
+          ],
+          1,
+          "A catalyst speeds both directions and does not change K."
+        ],
+        [
+          "If ΔG is negative at constant temperature and pressure, the forward process is",
+          "spontaneous",
+          [
+            "spontaneous",
+            "impossible",
+            "at equilibrium only",
+            "necessarily endothermic"
+          ],
+          0,
+          "Negative ΔG indicates thermodynamic favourability in the forward direction."
+        ]
+      ]
+    },
+    {
+      "day": 18,
+      "session": 1,
+      "course": "BIO 101",
+      "title": "Evolution and evidence for evolutionary change",
+      "overview": "Evolution is change in heritable characteristics of populations across generations. Study natural selection, variation, adaptation, speciation and evidence from multiple scientific fields.",
+      "definitions": [
+        [
+          "Evolution",
+          "Change in heritable characteristics of populations over successive generations."
+        ],
+        [
+          "Natural selection",
+          "Differential survival and reproduction associated with heritable variation."
+        ],
+        [
+          "Adaptation",
+          "An inherited feature that improves reproductive success in a particular environment."
+        ],
+        [
+          "Speciation",
+          "Formation of distinct species, commonly through reproductive isolation and divergence."
+        ],
+        [
+          "Fossil",
+          "Preserved evidence of past organisms or their activity."
+        ]
+      ],
+      "points": [
+        "Populations evolve; individual organisms do not genetically evolve during their lifetime.",
+        "Heritable variation arises through mutation and recombination; selection changes allele frequencies over generations.",
+        "Natural selection acts on phenotypes but can change underlying allele frequencies.",
+        "Evidence includes fossils, comparative anatomy, embryology, biogeography and molecular similarities.",
+        "An adaptation is environment-dependent; it is not necessarily the most complex or strongest trait."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Organisms do not develop a needed inherited trait simply because they need it; selection acts on existing heritable variation.",
+        "Natural selection is not goal-directed and does not guarantee progress toward perfection.",
+        "Acquired changes that are not heritable do not ordinarily drive genetic evolution."
+      ],
+      "questions": [
+        [
+          "Natural selection acts directly on",
+          "heritable variation expressed in phenotypes",
+          [
+            "heritable variation expressed in phenotypes",
+            "future needs",
+            "individual wishes",
+            "non-heritable practice only"
+          ],
+          0,
+          "Differential reproductive success acts on expressed heritable variation."
+        ],
+        [
+          "Which is evidence of evolution?",
+          "fossil succession",
+          [
+            "fossil succession",
+            "daily weather alone",
+            "a single organism growing",
+            "an individual's learned skill"
+          ],
+          0,
+          "Fossils provide evidence of past life and change over time."
+        ],
+        [
+          "Evolution is most accurately described as change in",
+          "heritable population characteristics over generations",
+          [
+            "an individual's height",
+            "heritable population characteristics over generations",
+            "the weather",
+            "a person's behaviour in one day"
+          ],
+          1,
+          "Evolution occurs in populations across generations."
+        ]
+      ]
+    },
+    {
+      "day": 19,
+      "session": 0,
+      "course": "PHY 101",
+      "title": "Conservation laws: momentum and energy",
+      "overview": "Conservation laws connect interactions before and after an event. Use momentum and energy equations, define the system and check whether external forces or non-conservative work matter.",
+      "definitions": [
+        [
+          "Momentum",
+          "The product of mass and velocity, p=mv; it is a vector."
+        ],
+        [
+          "Impulse",
+          "Change in momentum, equal to force integrated over time."
+        ],
+        [
+          "Conservation of momentum",
+          "Total momentum of an isolated system remains constant."
+        ],
+        [
+          "Kinetic energy",
+          "Energy of motion, KE=½mv²."
+        ],
+        [
+          "Mechanical energy",
+          "The sum of kinetic and potential energies."
+        ]
+      ],
+      "points": [
+        "Impulse J=FΔt for constant force and equals Δp.",
+        "Momentum is conserved when net external impulse on the system is zero or negligible.",
+        "In an elastic collision, total momentum and total kinetic energy are conserved.",
+        "In an inelastic collision, momentum is conserved for an isolated system, but kinetic energy is not.",
+        "Work-energy theorem: net work equals change in kinetic energy."
+      ],
+      "workedExamples": [
+        [
+          "Momentum",
+          "A 2 kg trolley moving at 3 m/s has p=mv=2×3=6 kg m/s."
+        ],
+        [
+          "Kinetic energy",
+          "A 4 kg object moving at 5 m/s has KE=½×4×25=50 J."
+        ],
+        [
+          "Impulse",
+          "A 10 N force acts for 0.2 s. J=FΔt=10×0.2=2 N s=2 kg m/s."
+        ]
+      ],
+      "trickyParts": [
+        "Momentum is a vector; kinetic energy is a scalar.",
+        "Do not claim kinetic energy is conserved in every collision; it is conserved in elastic collisions.",
+        "Choose the system boundary carefully before applying conservation of momentum."
+      ],
+      "questions": [
+        [
+          "Momentum is calculated using",
+          "mv",
+          [
+            "mv",
+            "½mv²",
+            "ma",
+            "mgh"
+          ],
+          0,
+          "Momentum equals mass multiplied by velocity."
+        ],
+        [
+          "A 2 kg object moves at 3 m/s. Its momentum is",
+          "6 kg m/s",
+          [
+            "1.5 kg m/s",
+            "5 kg m/s",
+            "6 kg m/s",
+            "18 kg m/s"
+          ],
+          2,
+          "p=2×3=6 kg m/s."
+        ],
+        [
+          "In an isolated inelastic collision, which is conserved?",
+          "total momentum",
+          [
+            "kinetic energy always",
+            "total momentum",
+            "speed of each object",
+            "temperature"
+          ],
+          1,
+          "Total momentum is conserved; kinetic energy is not generally conserved."
+        ]
+      ]
+    },
+    {
+      "day": 19,
+      "session": 1,
+      "course": "CSC 101",
+      "title": "Networking and data communication",
+      "overview": "Computer networks connect devices so they can exchange information and share resources. Understand network types, transmission media, topologies, protocols and basic security.",
+      "definitions": [
+        [
+          "Computer network",
+          "A group of interconnected devices that communicate and share resources."
+        ],
+        [
+          "LAN",
+          "A local area network covering a limited area such as a room, building or campus."
+        ],
+        [
+          "WAN",
+          "A wide area network spanning large geographical areas."
+        ],
+        [
+          "Protocol",
+          "A set of rules governing communication between devices."
+        ],
+        [
+          "Bandwidth",
+          "The capacity of a communication channel, commonly expressed in bits per second."
+        ],
+        [
+          "Topology",
+          "The physical or logical arrangement of network connections."
+        ]
+      ],
+      "points": [
+        "A LAN usually covers a smaller area than a WAN; the internet is a global network of networks.",
+        "Common topologies include star, bus, ring and mesh; each has different reliability and cabling characteristics.",
+        "TCP/IP is the core protocol suite used for internet communication.",
+        "Wired media include twisted pair, coaxial and fibre optic; wireless uses radio or other electromagnetic signals.",
+        "Use strong authentication, updates, encryption and careful access control to improve security."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Bandwidth is capacity, not always the actual speed experienced by a user.",
+        "Wi-Fi is a wireless LAN technology; it is not synonymous with the internet.",
+        "A hub broadcasts to ports; a switch forwards frames based on MAC-address learning."
+      ],
+      "questions": [
+        [
+          "A network within a university building is commonly a",
+          "LAN",
+          [
+            "LAN",
+            "WAN",
+            "PAN only",
+            "satellite"
+          ],
+          0,
+          "A LAN covers a limited local area."
+        ],
+        [
+          "Rules that govern communication between devices are",
+          "protocols",
+          [
+            "protocols",
+            "folders",
+            "spreadsheets",
+            "firewalls only"
+          ],
+          0,
+          "Protocols define communication rules."
+        ],
+        [
+          "Which medium commonly carries data as light pulses?",
+          "fibre optic cable",
+          [
+            "twisted pair",
+            "coaxial copper",
+            "fibre optic cable",
+            "infrared keyboard only"
+          ],
+          2,
+          "Fibre optic transmits information using light."
+        ]
+      ]
+    },
+    {
+      "day": 20,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Complex numbers and circle measure",
+      "overview": "Complex numbers extend the real number system using i²=−1. Circle measure connects radians, arc length, sector area and angular measure.",
+      "definitions": [
+        [
+          "Complex number",
+          "A number of the form z=a+bi, where a and b are real and i²=−1."
+        ],
+        [
+          "Real part",
+          "The coefficient a in z=a+bi."
+        ],
+        [
+          "Imaginary part",
+          "The coefficient b of i in z=a+bi."
+        ],
+        [
+          "Modulus",
+          "The distance of z=a+bi from the origin, |z|=√(a²+b²)."
+        ],
+        [
+          "Radian",
+          "The angle subtended at a circle's centre by an arc equal in length to the radius."
+        ]
+      ],
+      "points": [
+        "i²=−1, i³=−i and i⁴=1; powers repeat every four.",
+        "Add/subtract complex numbers by combining real and imaginary parts separately.",
+        "For multiplication, expand and replace i² with −1.",
+        "Radians: θ=s/r; arc length s=rθ; sector area A=½r²θ when θ is in radians.",
+        "Convert degrees to radians using θ(rad)=θ(deg)π/180."
+      ],
+      "workedExamples": [
+        [
+          "Multiply (2+3i)(1−i)",
+          "=2−2i+3i−3i²=2+i+3=5+i."
+        ],
+        [
+          "Arc length",
+          "For r=7 cm and θ=2 rad, s=rθ=7×2=14 cm."
+        ],
+        [
+          "Convert 150° to radians",
+          "150×π/180=5π/6 rad."
+        ]
+      ],
+      "trickyParts": [
+        "The imaginary part of 3+4i is 4, not 4i.",
+        "Use radians in s=rθ and A=½r²θ; degree values must be converted first.",
+        "The modulus is never negative."
+      ],
+      "questions": [
+        [
+          "The value of i² is",
+          "−1",
+          [
+            "1",
+            "−1",
+            "i",
+            "−i"
+          ],
+          1,
+          "By definition, i²=−1."
+        ],
+        [
+          "The modulus of 3+4i is",
+          "5",
+          [
+            "1",
+            "5",
+            "7",
+            "25"
+          ],
+          1,
+          "|z|=√(3²+4²)=5."
+        ],
+        [
+          "Convert 180° to radians",
+          "π",
+          [
+            "π/2",
+            "π",
+            "2π",
+            "π/4"
+          ],
+          1,
+          "180×π/180=π radians."
+        ]
+      ]
+    },
+    {
+      "day": 20,
+      "session": 1,
+      "course": "GST 103",
+      "title": "Book anatomy, bibliographic citation and referencing",
+      "overview": "Books contain physical and intellectual parts that help readers identify, navigate and cite them. Learn the purpose of title pages, contents, indexes and reference lists.",
+      "definitions": [
+        [
+          "Title page",
+          "A page giving key publication details such as title, author and publisher."
+        ],
+        [
+          "Copyright page",
+          "A page containing copyright and publication information, often including edition, year and ISBN."
+        ],
+        [
+          "Table of contents",
+          "A list of chapters or sections with their starting pages."
+        ],
+        [
+          "Index",
+          "An alphabetical guide to topics or names with page references."
+        ],
+        [
+          "Citation",
+          "An acknowledgement within a work that identifies the source of borrowed ideas or information."
+        ],
+        [
+          "Reference list",
+          "A list of sources cited in the body of a work."
+        ]
+      ],
+      "points": [
+        "The title page identifies the work; the copyright page gives publication and rights information.",
+        "A contents page shows structure; an index helps locate specific topics.",
+        "A citation points readers to the source; the reference list gives fuller publication details.",
+        "APA and Vancouver are distinct referencing styles; follow the style required by the department or lecturer.",
+        "Record author, year, title, publisher or journal details when collecting sources."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "A bibliography may include works consulted but not cited; a reference list normally lists cited sources.",
+        "An ISBN identifies a book edition/format; it is not the book's call number.",
+        "Do not invent missing publication details; use the prescribed style for unavailable data."
+      ],
+      "questions": [
+        [
+          "Which book part helps locate a topic alphabetically?",
+          "index",
+          [
+            "index",
+            "title page",
+            "dedication",
+            "preface"
+          ],
+          0,
+          "The index gives alphabetical topic entries with page references."
+        ],
+        [
+          "The ISBN is used to identify",
+          "a book publication/edition",
+          [
+            "a book publication/edition",
+            "a library user",
+            "a shelf row",
+            "a journal article's author only"
+          ],
+          0,
+          "ISBN is an identifier for book publications."
+        ],
+        [
+          "A reference list normally contains",
+          "only sources cited in the text",
+          [
+            "only sources cited in the text",
+            "every book in the library",
+            "only dictionaries",
+            "only unpublished notes"
+          ],
+          0,
+          "References provide details of sources cited in the work."
+        ]
+      ]
+    },
+    {
+      "day": 21,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Ecology and biological life cycle",
+      "overview": "Ecology studies relationships among organisms and their environment. Understand levels of ecological organisation, population interactions, energy flow and life-cycle patterns.",
+      "definitions": [
+        [
+          "Ecology",
+          "The study of interactions among organisms and between organisms and their environment."
+        ],
+        [
+          "Population",
+          "Members of the same species living in a defined area at a given time."
+        ],
+        [
+          "Community",
+          "Populations of different species living and interacting in an area."
+        ],
+        [
+          "Ecosystem",
+          "A community of organisms interacting with the non-living environment."
+        ],
+        [
+          "Habitat",
+          "The place where an organism lives."
+        ],
+        [
+          "Niche",
+          "The role and resource-use pattern of a species in its ecosystem."
+        ]
+      ],
+      "points": [
+        "Levels of organisation include organism, population, community, ecosystem and biosphere.",
+        "Abiotic factors include light, water, temperature, soil and pH; biotic factors include living organisms and interactions.",
+        "Energy flows through trophic levels; nutrients cycle through biogeochemical processes.",
+        "Population size changes through births, deaths, immigration and emigration.",
+        "Life cycles describe developmental stages; some organisms undergo metamorphosis."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Habitat is where an organism lives; niche is how it lives and functions.",
+        "A community includes living populations; an ecosystem includes both biotic and abiotic components.",
+        "Energy is not recycled in the same way nutrients are; it flows and dissipates."
+      ],
+      "questions": [
+        [
+          "A population consists of",
+          "members of one species in an area",
+          [
+            "all species in an area",
+            "members of one species in an area",
+            "all abiotic factors",
+            "one food chain only"
+          ],
+          1,
+          "A population is one species in a defined area."
+        ],
+        [
+          "The ecosystem includes",
+          "biotic and abiotic components",
+          [
+            "only animals",
+            "only plants",
+            "biotic and abiotic components",
+            "only climate"
+          ],
+          2,
+          "An ecosystem includes organisms and their physical environment."
+        ],
+        [
+          "The place where an organism lives is its",
+          "habitat",
+          [
+            "niche",
+            "habitat",
+            "trophic level",
+            "biome only"
+          ],
+          1,
+          "Habitat refers to the organism's living place."
+        ]
+      ]
+    },
+    {
+      "day": 21,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Chemical kinetics and introductory nuclear chemistry",
+      "overview": "Chemical kinetics studies reaction rates and factors that affect them. Nuclear chemistry concerns changes in atomic nuclei, including radioactive decay and nuclear reactions.",
+      "definitions": [
+        [
+          "Reaction rate",
+          "Change in concentration of a reactant or product per unit time."
+        ],
+        [
+          "Activation energy",
+          "Minimum energy barrier that reacting particles must overcome for reaction to occur."
+        ],
+        [
+          "Catalyst",
+          "A substance that increases reaction rate by providing an alternative pathway with lower activation energy and is regenerated overall."
+        ],
+        [
+          "Half-life",
+          "Time required for half the radioactive nuclei in a sample to decay."
+        ],
+        [
+          "Radioactivity",
+          "Spontaneous nuclear transformation accompanied by emission of radiation."
+        ]
+      ],
+      "points": [
+        "Rate may increase with concentration, temperature, surface area or a suitable catalyst.",
+        "A catalyst lowers activation energy but does not change the overall enthalpy change or equilibrium constant.",
+        "For first-order decay, N=N₀(1/2)^(t/t½).",
+        "After n half-lives, fraction remaining=(1/2)ⁿ.",
+        "Alpha particles are helium nuclei; beta radiation involves energetic electrons or positrons; gamma radiation is electromagnetic radiation."
+      ],
+      "workedExamples": [
+        [
+          "Half-life",
+          "A sample begins with 800 nuclei. After 3 half-lives, remaining=800×(1/2)³=100 nuclei."
+        ],
+        [
+          "Average rate",
+          "Concentration falls from 0.80 to 0.50 mol dm⁻³ in 10 s. Average disappearance rate=(0.80−0.50)/10=0.030 mol dm⁻³ s⁻¹."
+        ]
+      ],
+      "trickyParts": [
+        "Half-life is independent of starting amount for a given radionuclide in the simple decay model.",
+        "A catalyst changes reaction rate, not the equilibrium position.",
+        "Do not confuse nuclear changes in the nucleus with ordinary chemical changes involving electrons."
+      ],
+      "questions": [
+        [
+          "A catalyst generally increases reaction rate by",
+          "lowering activation energy",
+          [
+            "raising activation energy",
+            "lowering activation energy",
+            "changing atomic number",
+            "being consumed completely"
+          ],
+          1,
+          "A catalyst provides a lower activation-energy pathway."
+        ],
+        [
+          "After two half-lives, the fraction of a radioactive sample remaining is",
+          "1/4",
+          [
+            "1/2",
+            "1/4",
+            "1/8",
+            "3/4"
+          ],
+          1,
+          "(1/2)²=1/4."
+        ],
+        [
+          "Gamma radiation is",
+          "electromagnetic radiation",
+          [
+            "a helium nucleus",
+            "an electron",
+            "electromagnetic radiation",
+            "a proton"
+          ],
+          2,
+          "Gamma rays are high-energy electromagnetic radiation."
+        ]
+      ]
     }
   ]
 }
