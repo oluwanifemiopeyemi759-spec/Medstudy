@@ -4649,6 +4649,1223 @@
           "Multiple maintained backups support recovery."
         ]
       ]
+    },
+    {
+      "day": 29,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Past-question practice and corrections",
+      "overview": "Use this session to practise mixed MTH 101 questions under exam conditions, then classify every error. The goal is to select the correct method and show complete working.",
+      "definitions": [
+        [
+          "Method selection",
+          "Identifying the mathematical concept and procedure required by a question."
+        ],
+        [
+          "Working",
+          "A clear sequence of mathematical steps leading to a result."
+        ],
+        [
+          "Verification",
+          "Checking a result by substitution, estimation or an alternative method."
+        ],
+        [
+          "Common error log",
+          "A record of mistakes, their causes and the corrected method."
+        ]
+      ],
+      "points": [
+        "Read the command word: simplify, solve, factorise, prove, evaluate or find the sum.",
+        "Write the relevant formula before substitution in calculation questions.",
+        "For sets, check whether the question asks for union, intersection, complement or cardinality.",
+        "For induction, include the base case, hypothesis, step and final conclusion.",
+        "For sequences, decide whether the pattern is arithmetic or geometric before applying a formula."
+      ],
+      "workedExamples": [
+        [
+          "Set union check",
+          "If n(A)=18, n(B)=14 and n(A∩B)=6, n(A∪B)=18+14−6=26."
+        ],
+        [
+          "Quadratic check",
+          "Solve x²−5x+6=0: (x−2)(x−3)=0, so x=2 or 3. Substitute each root to verify."
+        ],
+        [
+          "Arithmetic sum",
+          "For a=4, d=3, n=8: S₈=8/2[2(4)+7(3)]=4(8+21)=116."
+        ]
+      ],
+      "trickyParts": [
+        "Do not stop after obtaining an answer; check signs, units where relevant and whether all roots/solutions are included.",
+        "A proof question requires reasoning, not several confirming examples.",
+        "If the question asks for Sₙ, do not give only aₙ."
+      ],
+      "questions": [
+        [
+          "If n(A)=18, n(B)=14 and n(A∩B)=6, n(A∪B) is",
+          "26",
+          [
+            "20",
+            "26",
+            "32",
+            "38"
+          ],
+          1,
+          "18+14−6=26."
+        ],
+        [
+          "Solve x²−5x+6=0",
+          "x=2,3",
+          [
+            "x=1,6",
+            "x=2,3",
+            "x=−2,−3",
+            "x=0,5"
+          ],
+          1,
+          "Factorise as (x−2)(x−3)=0."
+        ],
+        [
+          "For an arithmetic sequence, the nth term uses",
+          "common difference",
+          [
+            "common ratio",
+            "common difference",
+            "determinant",
+            "discriminant"
+          ],
+          1,
+          "aₙ=a+(n−1)d uses the common difference."
+        ]
+      ]
+    },
+    {
+      "day": 29,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Past-question practice: chemistry calculations and concepts",
+      "overview": "Practise selecting the correct chemistry relationship, balancing equations and tracking units. Show each conversion from given data to moles and then to the required quantity.",
+      "definitions": [
+        [
+          "Mole ratio",
+          "The ratio of amounts of reactants and products given by coefficients in a balanced equation."
+        ],
+        [
+          "Limiting reactant",
+          "The reactant that is consumed first and determines theoretical yield."
+        ],
+        [
+          "Concentration",
+          "Amount of solute per volume of solution, commonly mol dm⁻³."
+        ],
+        [
+          "pH",
+          "−log₁₀[H⁺] in the introductory aqueous-solution model."
+        ]
+      ],
+      "points": [
+        "Balance equations before calculating mole ratios.",
+        "For mass-to-mass stoichiometry: mass → moles → coefficient ratio → moles → mass.",
+        "For solution concentration, c=n/V; use V in dm³ when c is mol dm⁻³.",
+        "For gas-law calculations, temperature must be in kelvin.",
+        "State the limiting reactant and show the amount of excess reactant left when asked."
+      ],
+      "workedExamples": [
+        [
+          "Stoichiometry practice",
+          "CaCO₃→CaO+CO₂. 10 g CaCO₃ (M=100 g/mol) gives n=10/100=0.10 mol. Ratio 1:1, so CO₂=0.10 mol; at M=44 g/mol, mass=4.4 g."
+        ],
+        [
+          "Concentration",
+          "0.20 mol solute in 0.50 dm³: c=n/V=0.20/0.50=0.40 mol dm⁻³."
+        ],
+        [
+          "Combined gas law",
+          "If P₁=2 atm, V₁=3 L, T₁=300 K, V₂=6 L, T₂=400 K: P₂=P₁V₁T₂/(T₁V₂)=2×3×400/(300×6)=1.33 atm."
+        ]
+      ],
+      "trickyParts": [
+        "Convert cm³ to dm³ by dividing by 1000.",
+        "Do not use an unbalanced equation's coefficients as mole ratios.",
+        "In the combined gas law, keep pressure and volume units consistent between initial and final states."
+      ],
+      "questions": [
+        [
+          "A 10 g sample of CaCO₃ (M=100 g/mol) contains",
+          "0.10 mol",
+          [
+            "0.01 mol",
+            "0.10 mol",
+            "1.0 mol",
+            "10 mol"
+          ],
+          1,
+          "n=m/M=10/100=0.10 mol."
+        ],
+        [
+          "A solution contains 0.2 mol in 0.5 dm³. Its concentration is",
+          "0.4 mol dm⁻³",
+          [
+            "0.1 mol dm⁻³",
+            "0.4 mol dm⁻³",
+            "2.5 mol dm⁻³",
+            "10 mol dm⁻³"
+          ],
+          1,
+          "c=n/V=0.2/0.5=0.4 mol dm⁻³."
+        ],
+        [
+          "The temperature in gas-law calculations should be",
+          "Kelvin",
+          [
+            "Celsius",
+            "Kelvin",
+            "Fahrenheit",
+            "any scale without conversion"
+          ],
+          1,
+          "Gas laws require absolute temperature in kelvin."
+        ]
+      ]
+    },
+    {
+      "day": 30,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Past-question practice: biology concepts and diagrams",
+      "overview": "Practise biology questions by linking structure to function, comparing processes and interpreting diagrams. Label diagrams neatly and use correct biological terminology.",
+      "definitions": [
+        [
+          "Label",
+          "A concise name identifying a structure in a biological diagram."
+        ],
+        [
+          "Magnification",
+          "Image size divided by actual size, using the same units."
+        ],
+        [
+          "Adaptation",
+          "An inherited feature that improves survival or reproductive success in a particular environment."
+        ],
+        [
+          "Homeostasis",
+          "Regulation of internal conditions within suitable limits."
+        ]
+      ],
+      "points": [
+        "Read every option carefully; many distractors differ by one biological term.",
+        "For diagrams, identify the whole structure first, then label parts using straight, non-crossing lines.",
+        "Compare mitosis and meiosis by number of divisions, chromosome number and genetic similarity.",
+        "Distinguish pollination, fertilisation, germination and seed dispersal.",
+        "When asked to describe, state what happens; when asked to explain, give the reason or mechanism."
+      ],
+      "workedExamples": [
+        [
+          "Magnification",
+          "An image is 40 mm long while the actual specimen is 0.20 mm. Magnification=40/0.20=200×. Both measurements are already in mm."
+        ],
+        [
+          "Unit conversion",
+          "Image length=5 cm and actual length=250 μm. Convert 5 cm=50,000 μm. Magnification=50,000/250=200×."
+        ]
+      ],
+      "trickyParts": [
+        "Do not confuse magnification with actual size.",
+        "Plant cells do not all contain chloroplasts; root cells are a common exception.",
+        "A diagram may be schematic and not drawn to scale unless stated."
+      ],
+      "questions": [
+        [
+          "Magnification is calculated as",
+          "image size ÷ actual size",
+          [
+            "actual size ÷ image size",
+            "image size ÷ actual size",
+            "image size × actual size",
+            "actual size + image size"
+          ],
+          1,
+          "Magnification is image size divided by actual size."
+        ],
+        [
+          "Which process reduces chromosome number by half?",
+          "meiosis",
+          [
+            "mitosis",
+            "meiosis",
+            "binary fission",
+            "budding"
+          ],
+          1,
+          "Meiosis reduces chromosome number in the products."
+        ],
+        [
+          "A structure's function in biology refers to",
+          "what it does",
+          [
+            "where it is found only",
+            "what it does",
+            "its colour only",
+            "its size only"
+          ],
+          1,
+          "Function means the role or job of the structure."
+        ]
+      ]
+    },
+    {
+      "day": 30,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Past-question practice: physics concepts and calculations",
+      "overview": "Work mixed PHY 101 problems by identifying known quantities, selecting a formula, resolving vectors and checking dimensions. Use clear diagrams and a consistent sign convention.",
+      "definitions": [
+        [
+          "Known quantities",
+          "Values supplied by a question, including units and directions."
+        ],
+        [
+          "Unknown quantity",
+          "The variable the question requires you to calculate."
+        ],
+        [
+          "Sign convention",
+          "A chosen rule assigning positive and negative directions."
+        ],
+        [
+          "Dimensional check",
+          "Testing whether both sides of an equation have the same dimensions."
+        ]
+      ],
+      "points": [
+        "Write Given, Required, Formula, Substitution and Answer for each calculation.",
+        "Use SI units unless the question specifies otherwise.",
+        "For a velocity-time graph, signed area gives displacement; total absolute area gives distance in piecewise motion.",
+        "For vectors, resolve components before finding the resultant.",
+        "Check whether the question asks for distance, displacement, speed, velocity or acceleration."
+      ],
+      "workedExamples": [
+        [
+          "Acceleration",
+          "u=5 m/s, v=17 m/s, t=4 s. a=(v−u)/t=(17−5)/4=3 m/s²."
+        ],
+        [
+          "Displacement",
+          "u=2 m/s, a=3 m/s², t=4 s. s=ut+½at²=2×4+½×3×16=8+24=32 m."
+        ],
+        [
+          "Force",
+          "m=1.5 kg and a=4 m/s². F=ma=6 N."
+        ]
+      ],
+      "trickyParts": [
+        "Distance is scalar and never negative; displacement can be positive, negative or zero depending on the axis.",
+        "A body can have zero velocity at an instant but non-zero acceleration.",
+        "Do not mix km/h and m/s; divide km/h by 3.6 to obtain m/s."
+      ],
+      "questions": [
+        [
+          "A speed of 72 km/h equals",
+          "20 m/s",
+          [
+            "10 m/s",
+            "15 m/s",
+            "20 m/s",
+            "25 m/s"
+          ],
+          2,
+          "72÷3.6=20 m/s."
+        ],
+        [
+          "If u=5 m/s, v=17 m/s and t=4 s, acceleration is",
+          "3 m/s²",
+          [
+            "2 m/s²",
+            "3 m/s²",
+            "4 m/s²",
+            "5.5 m/s²"
+          ],
+          1,
+          "a=(17−5)/4=3 m/s²."
+        ],
+        [
+          "The area under a velocity-time graph gives",
+          "displacement",
+          [
+            "acceleration",
+            "displacement",
+            "force",
+            "power"
+          ],
+          1,
+          "Signed area is displacement."
+        ]
+      ]
+    },
+    {
+      "day": 31,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Difficult calculations: sequences, polynomials, matrices and complex numbers",
+      "overview": "This intensive session targets multi-step MTH 101 calculations. Show the method, preserve exact values where possible and verify the final result.",
+      "definitions": [
+        [
+          "Factorisation",
+          "Rewriting a polynomial as a product of simpler expressions."
+        ],
+        [
+          "Determinant",
+          "A scalar calculated from a square matrix that helps determine invertibility."
+        ],
+        [
+          "Modulus",
+          "The non-negative magnitude of a complex number."
+        ],
+        [
+          "Arithmetic series",
+          "The sum of terms in an arithmetic sequence."
+        ]
+      ],
+      "points": [
+        "For sequences, write a, d or r and n before substituting.",
+        "For polynomial roots, factorise or use the quadratic formula and check roots in the original equation.",
+        "For a 2×2 inverse, calculate the determinant first; if it is zero, stop because no inverse exists.",
+        "For complex multiplication, replace i² with −1 after expansion.",
+        "Keep fractions exact until the final step unless the question requests decimals."
+      ],
+      "workedExamples": [
+        [
+          "Quadratic formula",
+          "Solve 2x²−3x−2=0: x=[3±√(9+16)]/4=[3±5]/4. Roots are 2 and −1/2."
+        ],
+        [
+          "Matrix inverse",
+          "A=[[3,2],[1,1]], det=3−2=1. A⁻¹=[[1,−2],[−1,3]]."
+        ],
+        [
+          "Complex modulus",
+          "z=−5+12i; |z|=√(25+144)=13."
+        ]
+      ],
+      "trickyParts": [
+        "In the quadratic formula, the denominator is 2a, not 2.",
+        "For matrices, determinant uses ad−bc; reversing the subtraction changes the sign.",
+        "The modulus uses squares of both real and imaginary parts, so it is non-negative."
+      ],
+      "questions": [
+        [
+          "Solve 2x²−3x−2=0",
+          "x=2 or −1/2",
+          [
+            "x=2 or −1/2",
+            "x=1 or −2",
+            "x=−2 or 1/2",
+            "x=3 or −2"
+          ],
+          0,
+          "The quadratic formula gives (3±5)/4, so 2 and −1/2."
+        ],
+        [
+          "The determinant of [[3,2],[1,1]] is",
+          "1",
+          [
+            "−1",
+            "0",
+            "1",
+            "5"
+          ],
+          2,
+          "3×1−2×1=1."
+        ],
+        [
+          "The modulus of −5+12i is",
+          "13",
+          [
+            "7",
+            "12",
+            "13",
+            "17"
+          ],
+          2,
+          "√(25+144)=13."
+        ]
+      ]
+    },
+    {
+      "day": 31,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Difficult calculations: stoichiometry, gases, concentration and pH",
+      "overview": "This session combines the most common CHM 101 calculation pathways. Always write balanced equations, convert units and identify the required quantity before substituting.",
+      "definitions": [
+        [
+          "Empirical formula",
+          "The simplest whole-number ratio of atoms in a compound."
+        ],
+        [
+          "Molecular formula",
+          "The actual number of each type of atom in a molecule."
+        ],
+        [
+          "Molarity",
+          "Moles of solute per litre (dm³) of solution."
+        ],
+        [
+          "Partial pressure",
+          "The pressure contributed by one gas in a mixture."
+        ],
+        [
+          "Titration",
+          "A method using a measured solution to determine the concentration of another solution."
+        ]
+      ],
+      "points": [
+        "Empirical formula method: convert each element's mass or percentage to moles, divide by the smallest, then scale to whole numbers.",
+        "Molecular formula multiplier = molar mass ÷ empirical-formula mass.",
+        "For titration, use the balanced equation mole ratio; do not assume every acid-base reaction is 1:1.",
+        "pH=−log[H⁺]; [H⁺]=10⁻ᵖᴴ.",
+        "For ideal gases, PV=nRT; use absolute temperature and consistent R units."
+      ],
+      "workedExamples": [
+        [
+          "Empirical formula",
+          "A compound has 40% C, 6.7% H and 53.3% O. Moles per 100 g: C=40/12=3.33; H=6.7/1=6.7; O=53.3/16=3.33. Divide by 3.33: 1:2:1. Formula CH₂O."
+        ],
+        [
+          "Ideal gas",
+          "n=1 mol, T=300 K, V=24.6 L, R=0.0821 L atm mol⁻¹ K⁻¹. P=nRT/V=(1×0.0821×300)/24.6≈1.00 atm."
+        ],
+        [
+          "pH",
+          "If [H⁺]=2.0×10⁻⁴, pH=−log(2.0×10⁻⁴)≈3.70."
+        ]
+      ],
+      "trickyParts": [
+        "If ratios are 1.5:1:1, multiply all by 2 to obtain 3:2:2.",
+        "Do not use Celsius in PV=nRT.",
+        "For pH, a tenfold increase in [H⁺] lowers pH by one unit."
+      ],
+      "questions": [
+        [
+          "The empirical formula is the",
+          "simplest whole-number atom ratio",
+          [
+            "actual molecular arrangement",
+            "simplest whole-number atom ratio",
+            "molar mass",
+            "ionic charge"
+          ],
+          1,
+          "It gives the simplest whole-number ratio."
+        ],
+        [
+          "In PV=nRT, temperature must be",
+          "in K",
+          [
+            "in °C",
+            "in K",
+            "in °F",
+            "a temperature difference only"
+          ],
+          1,
+          "The gas equation uses absolute temperature."
+        ],
+        [
+          "If [H⁺]=1×10⁻⁴ mol dm⁻³, pH is",
+          "4",
+          [
+            "2",
+            "4",
+            "7",
+            "10"
+          ],
+          1,
+          "pH=−log(10⁻⁴)=4."
+        ]
+      ]
+    },
+    {
+      "day": 32,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Difficult biology topics: diagrams, processes and comparisons",
+      "overview": "Review the biological concepts that are commonly tested through labelled diagrams, sequence questions and comparisons. Practise explaining each structure by its function.",
+      "definitions": [
+        [
+          "Comparative question",
+          "A question requiring similarities and differences between two structures or processes."
+        ],
+        [
+          "Life cycle",
+          "The sequence of developmental stages through which an organism passes."
+        ],
+        [
+          "Cell specialisation",
+          "Development of a cell structure suited to a particular function."
+        ],
+        [
+          "Homeostasis",
+          "Maintenance of relatively stable internal conditions."
+        ]
+      ],
+      "points": [
+        "For a labelled cell diagram, identify membrane, cytoplasm, nucleus and key organelles; add plant-specific structures where appropriate.",
+        "For reproduction, put events in the correct order: gamete formation, pollination where relevant, fertilisation, embryo/seed development and germination.",
+        "For ecology diagrams, follow arrows from food source to consumer.",
+        "Use comparison tables for mitosis/meiosis, plant/animal cells and sexual/asexual reproduction.",
+        "Explain how a structure's features support its function."
+      ],
+      "workedExamples": [
+        [
+          "Microscope magnification",
+          "If eyepiece=10× and objective=40×, total magnification=10×40=400×."
+        ],
+        [
+          "Actual size",
+          "Image measures 30 mm at 150×. Actual size=30/150=0.20 mm."
+        ]
+      ],
+      "trickyParts": [
+        "Total microscope magnification is eyepiece magnification multiplied by objective magnification.",
+        "In a diagram, arrows and labels should identify the exact structure, not a nearby region.",
+        "A life cycle is a sequence of stages; it is not the same as a food chain."
+      ],
+      "questions": [
+        [
+          "Eyepiece 10× and objective 40× give total magnification",
+          "400×",
+          [
+            "50×",
+            "100×",
+            "400×",
+            "4000×"
+          ],
+          2,
+          "10×40=400×."
+        ],
+        [
+          "Which process produces genetically varied haploid cells?",
+          "meiosis",
+          [
+            "mitosis",
+            "meiosis",
+            "binary fission",
+            "budding"
+          ],
+          1,
+          "Meiosis reduces chromosome number and contributes to variation."
+        ],
+        [
+          "A good biological explanation should connect",
+          "structure and function",
+          [
+            "structure and function",
+            "colour and handwriting",
+            "diagram size and marks only",
+            "labels and page number"
+          ],
+          0,
+          "Biological structure is understood in relation to its function."
+        ]
+      ]
+    },
+    {
+      "day": 32,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Difficult calculations: vectors, forces, energy and gravitation",
+      "overview": "Practise multi-step physics problems by drawing a diagram, resolving vectors and checking units. Keep direction signs consistent and state the physical meaning of the answer.",
+      "definitions": [
+        [
+          "Component method",
+          "Resolving vectors into perpendicular components before combining them."
+        ],
+        [
+          "Torque/moment",
+          "Turning effect of a force about a point or axis, τ=F d⊥."
+        ],
+        [
+          "Work-energy method",
+          "Using net work to calculate a change in kinetic energy."
+        ],
+        [
+          "Gravitational potential energy",
+          "Energy associated with position in a gravitational field."
+        ]
+      ],
+      "points": [
+        "For a force at angle θ to horizontal, horizontal component=Fcosθ and vertical component=Fsinθ.",
+        "Moment magnitude=force×perpendicular distance from pivot to line of action.",
+        "For inclined planes, weight components are mg sinθ along the plane and mg cosθ perpendicular to it.",
+        "Use conservation of mechanical energy only when non-conservative work is absent or accounted for.",
+        "Use F=Gm₁m₂/r² for universal gravitation and mg near Earth's surface."
+      ],
+      "workedExamples": [
+        [
+          "Moment",
+          "A 12 N force acts perpendicular to a spanner 0.25 m from the pivot. τ=Fd=12×0.25=3 N m."
+        ],
+        [
+          "Inclined plane",
+          "A 2 kg object on a 30° slope has downslope weight component mg sin30°=2×9.8×0.5=9.8 N."
+        ],
+        [
+          "Work-energy",
+          "A net work of 40 J increases kinetic energy from 10 J to 50 J."
+        ]
+      ],
+      "trickyParts": [
+        "Use perpendicular distance for moment, not the distance along the force direction.",
+        "The angle in vector components must be measured from the axis used for cosine.",
+        "Potential energy depends on the chosen reference level; changes in potential energy are physically meaningful."
+      ],
+      "questions": [
+        [
+          "A 12 N perpendicular force acts 0.25 m from a pivot. Moment is",
+          "3 N m",
+          [
+            "0.3 N m",
+            "3 N m",
+            "12.25 N m",
+            "48 N m"
+          ],
+          1,
+          "τ=Fd=12×0.25=3 N m."
+        ],
+        [
+          "For a 2 kg mass on a 30° incline, with g=9.8 m/s², downslope weight component is",
+          "9.8 N",
+          [
+            "4.9 N",
+            "9.8 N",
+            "17.0 N",
+            "19.6 N"
+          ],
+          1,
+          "mg sin30°=2×9.8×0.5=9.8 N."
+        ],
+        [
+          "The SI unit of work is",
+          "joule",
+          [
+            "newton",
+            "watt",
+            "joule",
+            "kg m/s"
+          ],
+          2,
+          "Work is measured in joules."
+        ]
+      ]
+    },
+    {
+      "day": 33,
+      "session": 0,
+      "course": "GST 101 & GST 103",
+      "title": "Communication and library studies: past-question review",
+      "overview": "This combined review checks language use, comprehension, information literacy, referencing and library services. Focus on precise terminology and careful reading of question wording.",
+      "definitions": [
+        [
+          "Concord",
+          "Grammatical agreement between related sentence elements."
+        ],
+        [
+          "Inference",
+          "A conclusion based on textual evidence."
+        ],
+        [
+          "Citation",
+          "An acknowledgement of information or ideas taken from a source."
+        ],
+        [
+          "Boolean search",
+          "A search using operators such as AND, OR and NOT."
+        ],
+        [
+          "Serial",
+          "A continuing publication issued in successive parts."
+        ]
+      ],
+      "points": [
+        "For grammar questions, locate the true subject and auxiliary before choosing an answer.",
+        "For comprehension, answer from the passage rather than outside assumptions.",
+        "Differentiate catalogue, index, abstract, bibliography and reference list.",
+        "Use AND to narrow and OR to broaden a search.",
+        "Check the referencing style requested by your course."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "A question tag agrees with the auxiliary and polarity of the statement.",
+        "A reference list is not a catalogue of every library book.",
+        "A scholarly source still needs evaluation for relevance, quality and date."
+      ],
+      "questions": [
+        [
+          "The main purpose of a library catalogue is to",
+          "show library holdings and locations",
+          [
+            "show library holdings and locations",
+            "replace every textbook",
+            "write assignments",
+            "store only student grades"
+          ],
+          0,
+          "The catalogue identifies resources and helps locate them."
+        ],
+        [
+          "A positive statement usually takes a",
+          "negative tag",
+          [
+            "positive tag",
+            "negative tag",
+            "tag without an auxiliary",
+            "tag in past tense always"
+          ],
+          1,
+          "Positive statements commonly take negative tags."
+        ],
+        [
+          "Which operator broadens a search using synonyms?",
+          "OR",
+          [
+            "AND",
+            "OR",
+            "NOT",
+            "EXCEPT"
+          ],
+          1,
+          "OR retrieves results containing either term."
+        ]
+      ]
+    },
+    {
+      "day": 33,
+      "session": 1,
+      "course": "CSC 101",
+      "title": "Computer science: past-question review",
+      "overview": "Review computer components, operating systems, applications, networking, productivity software and internet technologies. Identify the correct function of each component or software category.",
+      "definitions": [
+        [
+          "Hardware",
+          "Physical components of a computer system."
+        ],
+        [
+          "Software",
+          "Programs and instructions that direct computer operations."
+        ],
+        [
+          "Utility software",
+          "Software designed to maintain, protect or optimise a computer system."
+        ],
+        [
+          "Network protocol",
+          "Rules that govern data exchange between network devices."
+        ],
+        [
+          "Application software",
+          "Programs designed to help users perform specific tasks."
+        ]
+      ],
+      "points": [
+        "CPU processes instructions; RAM provides volatile working storage; secondary storage retains data.",
+        "An operating system manages resources; application software performs user tasks.",
+        "A switch connects devices within a LAN; a router forwards packets between networks.",
+        "A spreadsheet is suited to calculations; a word processor to documents; presentation software to slides.",
+        "Use backups, updates and access controls to protect systems and data."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "RAM is volatile; ROM is generally non-volatile. Do not confuse memory with storage.",
+        "The internet is infrastructure/networking; the web is a service that uses the internet.",
+        "A browser is application software, not an operating system."
+      ],
+      "questions": [
+        [
+          "Which component performs most instruction processing?",
+          "CPU",
+          [
+            "CPU",
+            "monitor",
+            "keyboard",
+            "printer"
+          ],
+          0,
+          "The CPU executes instructions."
+        ],
+        [
+          "Which memory is normally volatile?",
+          "RAM",
+          [
+            "RAM",
+            "SSD",
+            "DVD",
+            "ROM"
+          ],
+          0,
+          "RAM contents are generally lost when power is removed."
+        ],
+        [
+          "A router is mainly used to",
+          "forward data between networks",
+          [
+            "forward data between networks",
+            "display images",
+            "print documents",
+            "store keyboard layouts"
+          ],
+          0,
+          "Routers connect and route traffic between networks."
+        ]
+      ]
+    },
+    {
+      "day": 34,
+      "session": 0,
+      "course": "ENT 101",
+      "title": "Entrepreneurship: past-question review and lecture-note consolidation",
+      "overview": "Review the exact terms and examples used in your lecture notes. Connect opportunity recognition, social enterprise, market research, business planning and basic financial reasoning.",
+      "definitions": [
+        [
+          "Opportunity recognition",
+          "Identifying a need or problem that may be addressed through a viable product or service."
+        ],
+        [
+          "Target market",
+          "The specific group of customers a venture aims to serve."
+        ],
+        [
+          "Start-up capital",
+          "Funds required to establish and begin operating a venture."
+        ],
+        [
+          "Break-even point",
+          "The level of sales at which total revenue equals total costs."
+        ],
+        [
+          "Social impact",
+          "The positive or negative effect of an activity on people or communities."
+        ]
+      ],
+      "points": [
+        "Know the lecturer's definitions and examples; use these notes as a concept guide, not a replacement for class-specific wording.",
+        "A business plan links customer needs, product, operations, resources and finances.",
+        "Fixed costs do not vary directly with output over the relevant range; variable costs change with output.",
+        "Break-even units=fixed costs/(selling price per unit−variable cost per unit).",
+        "Ethical business decisions consider customers, workers, community and environment."
+      ],
+      "workedExamples": [
+        [
+          "Break-even units",
+          "Fixed costs ₦20,000; selling price ₦500; variable cost ₦300. Contribution=₦200. Break-even=20,000/200=100 units."
+        ],
+        [
+          "Simple profit",
+          "Revenue ₦75,000 and total expenses ₦52,000: profit=₦23,000."
+        ]
+      ],
+      "trickyParts": [
+        "Contribution per unit is selling price minus variable cost per unit.",
+        "Break-even is not the same as maximum profit; it is the no-profit/no-loss point.",
+        "Do not assume social enterprises never earn revenue or profit."
+      ],
+      "questions": [
+        [
+          "If fixed costs are ₦20,000 and contribution per unit is ₦200, break-even output is",
+          "100 units",
+          [
+            "10 units",
+            "50 units",
+            "100 units",
+            "200 units"
+          ],
+          2,
+          "20,000/200=100 units."
+        ],
+        [
+          "The target market is",
+          "the specific customer group served",
+          [
+            "the specific customer group served",
+            "the business's suppliers only",
+            "the firm's bank account",
+            "all possible people everywhere"
+          ],
+          0,
+          "A target market is the intended customer segment."
+        ],
+        [
+          "At the break-even point",
+          "total revenue equals total costs",
+          [
+            "revenue is zero",
+            "total revenue equals total costs",
+            "profit is maximum",
+            "variable cost is zero"
+          ],
+          1,
+          "There is no profit or loss at break-even."
+        ]
+      ]
+    },
+    {
+      "day": 34,
+      "session": 1,
+      "course": "MTH 101",
+      "title": "Timed mathematics mock and error analysis",
+      "overview": "Complete a timed mixed-topic mock without looking at notes. Afterwards, mark each item, classify mistakes and redo missed questions using a clean method.",
+      "definitions": [
+        [
+          "Time management",
+          "Allocating available exam time across questions according to marks and difficulty."
+        ],
+        [
+          "Error analysis",
+          "Identifying why an answer was wrong and what correction prevents recurrence."
+        ],
+        [
+          "Estimation",
+          "Using approximate values to judge whether a result is reasonable."
+        ],
+        [
+          "Back-substitution",
+          "Substituting a proposed solution into the original equation to verify it."
+        ]
+      ],
+      "points": [
+        "Scan the paper first and start with questions you can solve confidently.",
+        "Show enough working to earn method marks even if arithmetic becomes difficult.",
+        "If stuck, record the known values and formula, then move on and return later.",
+        "Check signs, brackets, powers, matrix order and interval endpoints.",
+        "After marking, redo incorrect questions without copying the solution."
+      ],
+      "workedExamples": [
+        [
+          "Timed pacing example",
+          "For a 60-minute, 40-mark mock, average time is 1.5 minutes per mark; reserve the final 5 minutes for checking."
+        ],
+        [
+          "Verification",
+          "For x=2 in x²−3x+2=0: 4−6+2=0, so x=2 is a root."
+        ]
+      ],
+      "trickyParts": [
+        "Do not spend most of the exam time on one difficult item.",
+        "A correct final number without method may lose method marks where workings are required.",
+        "Do not change a correct answer without a clear reason during checking."
+      ],
+      "questions": [
+        [
+          "The best first action in a timed mock is to",
+          "scan the questions and plan time",
+          [
+            "scan the questions and plan time",
+            "spend all time on the first item",
+            "ignore marks",
+            "leave every calculation until the end"
+          ],
+          0,
+          "A brief scan supports time allocation."
+        ],
+        [
+          "Back-substitution is used to",
+          "verify a proposed solution",
+          [
+            "verify a proposed solution",
+            "expand a binomial",
+            "find a matrix order",
+            "convert degrees to radians"
+          ],
+          0,
+          "Substitute the answer into the original equation."
+        ],
+        [
+          "After marking a mock, the most useful response is to",
+          "record and redo errors",
+          [
+            "record and redo errors",
+            "memorise only the score",
+            "avoid difficult topics",
+            "delete incorrect workings"
+          ],
+          0,
+          "Error analysis converts mistakes into targeted learning."
+        ]
+      ]
+    },
+    {
+      "day": 35,
+      "session": 0,
+      "course": "CHM 101 & BIO 101",
+      "title": "Final active recall: chemistry and biology",
+      "overview": "Use active recall rather than passive rereading. Reconstruct core definitions, equations, processes and comparisons from memory, then check weak points against the study notes and your PDFs.",
+      "definitions": [
+        [
+          "Active recall",
+          "Retrieving information from memory without first looking at the answer."
+        ],
+        [
+          "Interleaving",
+          "Practising different but related topics in a mixed sequence."
+        ],
+        [
+          "Spaced review",
+          "Revisiting information over separated sessions to strengthen retention."
+        ],
+        [
+          "Concept map",
+          "A visual arrangement showing relationships among ideas."
+        ]
+      ],
+      "points": [
+        "Chemistry recall: mole calculations, stoichiometry, gas laws, pH, bonding, equilibrium, redox and kinetics.",
+        "Biology recall: cell structures, classification, reproduction, heredity, evolution and ecology.",
+        "Explain a process aloud or in writing using the correct sequence and terminology.",
+        "For every formula, recall what each symbol means and its unit.",
+        "Check weak points against lecturer materials; do not treat generated practice as an official past paper."
+      ],
+      "workedExamples": [
+        [
+          "Mole calculation recall",
+          "For 5.0 g NaCl with M=58.5 g/mol: n=m/M=5.0/58.5≈0.0855 mol."
+        ],
+        [
+          "Genetics recall",
+          "For Aa×Aa under complete dominance, genotype ratio 1 AA:2 Aa:1 aa and phenotype ratio 3 dominant:1 recessive."
+        ]
+      ],
+      "trickyParts": [
+        "Do not confuse relative molecular mass (unitless) with molar mass (g mol⁻¹).",
+        "Strong acid/base describes ionisation; concentrated/dilute describes amount per volume.",
+        "A dominant allele is not necessarily the most common allele in a population."
+      ],
+      "questions": [
+        [
+          "The number of moles in a sample is calculated by",
+          "n=m/M",
+          [
+            "n=m/M",
+            "n=m×M",
+            "n=M/m",
+            "n=V/m"
+          ],
+          0,
+          "Amount in moles equals mass divided by molar mass."
+        ],
+        [
+          "For Aa×Aa with complete dominance, the expected phenotypic ratio is",
+          "3:1",
+          [
+            "1:1",
+            "1:2:1",
+            "3:1",
+            "9:3:3:1"
+          ],
+          2,
+          "Three genotypes show the dominant phenotype and one the recessive."
+        ],
+        [
+          "A catalyst changes the rate of reaction by",
+          "lowering activation energy",
+          [
+            "lowering activation energy",
+            "changing the product atoms",
+            "changing the equilibrium constant",
+            "increasing the mass of reactants"
+          ],
+          0,
+          "A catalyst provides a lower-energy pathway."
+        ]
+      ]
+    },
+    {
+      "day": 35,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Final active recall: physics formulas and dimensional checks",
+      "overview": "Consolidate the physics equations and concepts most likely to require calculations. Rebuild formulas from definitions, state SI units and test dimensions before the final review.",
+      "definitions": [
+        [
+          "Formula recall",
+          "Reconstructing an equation and identifying the conditions under which it applies."
+        ],
+        [
+          "SI unit",
+          "A standard unit in the International System of Units."
+        ],
+        [
+          "Dimensional homogeneity",
+          "The requirement that all additive terms and both sides of a valid physical equation have matching dimensions."
+        ],
+        [
+          "Significant figures",
+          "Digits that communicate the precision of a measured or calculated quantity."
+        ]
+      ],
+      "points": [
+        "Kinematics: v=u+at; s=ut+½at²; v²=u²+2as for constant acceleration.",
+        "Dynamics: ΣF=ma; momentum p=mv; work W=Fs cosθ; KE=½mv²; PE=mgh.",
+        "Vectors: resolve into components, add components, then find resultant magnitude and direction.",
+        "Gravitation: F=Gm₁m₂/r²; power P=W/t.",
+        "Relativity: γ=1/√(1−v²/c²); Δt=γΔt₀; L=L₀/γ.",
+        "Check dimensions: speed [LT⁻¹], acceleration [LT⁻²], force [MLT⁻²], energy [ML²T⁻²]."
+      ],
+      "workedExamples": [
+        [
+          "Dimensional check for force",
+          "F=ma. [F]=[M][LT⁻²]=[MLT⁻²], matching the dimension of force."
+        ],
+        [
+          "Kinematics",
+          "u=0, a=2 m/s², t=5 s. v=u+at=0+2×5=10 m/s; s=ut+½at²=0+½×2×25=25 m."
+        ],
+        [
+          "Power",
+          "A 600 J task completed in 20 s gives P=W/t=600/20=30 W."
+        ]
+      ],
+      "trickyParts": [
+        "Use equations of constant acceleration only when acceleration is constant.",
+        "A dimensionally correct equation may still be physically wrong; dimensional analysis cannot determine dimensionless constants.",
+        "For relativistic equations, use v/c as a ratio and ensure v is less than c."
+      ],
+      "questions": [
+        [
+          "The dimension of acceleration is",
+          "[LT⁻²]",
+          [
+            "[LT⁻¹]",
+            "[LT⁻²]",
+            "[MLT⁻²]",
+            "[ML²T⁻²]"
+          ],
+          1,
+          "Acceleration is length divided by time squared."
+        ],
+        [
+          "A 600 J task is completed in 20 s. Power is",
+          "30 W",
+          [
+            "20 W",
+            "30 W",
+            "60 W",
+            "120 W"
+          ],
+          1,
+          "P=W/t=600/20=30 W."
+        ],
+        [
+          "Dimensional analysis alone cannot generally determine",
+          "dimensionless numerical constants",
+          [
+            "whether units match",
+            "the dimensions of force",
+            "dimensionless numerical constants",
+            "the dimensions of speed"
+          ],
+          2,
+          "Dimensionless constants such as 2 or π cannot be found from dimensions alone."
+        ]
+      ]
     }
   ]
 }
