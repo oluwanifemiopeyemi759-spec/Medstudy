@@ -1,0 +1,593 @@
+{
+  "version": 1,
+  "note": "Original revision lessons authored for MedStudy using the uploaded FUOYE first-semester course outline and supporting study materials. Confirm lecturer-specific emphasis with class notes.",
+  "lessons": [
+    {
+      "day": 1,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Basic concepts in set theory",
+      "overview": "Set theory provides a language for describing collections of objects. It is used to organise numbers, classify items and solve counting problems.",
+      "definitions": [
+        [
+          "Set",
+          "A well-defined collection of distinct objects called elements."
+        ],
+        [
+          "Element",
+          "An individual object that belongs to a set. The symbol ∈ means 'is an element of'."
+        ],
+        [
+          "Subset",
+          "A set A is a subset of B when every element of A is also an element of B; written A ⊆ B."
+        ],
+        [
+          "Universal set",
+          "The set containing every object under consideration in a particular problem."
+        ],
+        [
+          "Empty set",
+          "A set containing no elements, written ∅ or {}."
+        ]
+      ],
+      "points": [
+        "Sets are commonly named with capital letters, while elements are written with lower-case letters.",
+        "Union A ∪ B contains elements in A or B or both.",
+        "Intersection A ∩ B contains only elements common to both sets.",
+        "The complement A′ contains elements in the universal set that are not in A."
+      ],
+      "questions": [
+        [
+          "If A = {1,2,3}, which statement is true?",
+          "2 ∈ A",
+          [
+            "2 ∈ A",
+            "4 ∈ A",
+            "{2} ∈ A",
+            "A ∈ 2"
+          ],
+          0,
+          "The number 2 is one of the listed elements of A."
+        ],
+        [
+          "A set containing no element is called the…",
+          "Empty set",
+          [
+            "Universal set",
+            "Equal set",
+            "Empty set",
+            "Finite set"
+          ],
+          2,
+          "The empty set has zero elements and is written ∅."
+        ],
+        [
+          "The intersection of A and B contains…",
+          "Elements common to both sets",
+          [
+            "All elements in A only",
+            "All elements in B only",
+            "Elements common to both sets",
+            "Elements in neither set"
+          ],
+          2,
+          "Intersection keeps only shared elements."
+        ]
+      ]
+    },
+    {
+      "day": 1,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Physical quantities and error treatments",
+      "overview": "Chemistry uses measurements to describe matter and changes. A reliable measurement includes a number and a unit, and experimental results should be reported with appropriate precision.",
+      "definitions": [
+        [
+          "Physical quantity",
+          "A measurable property expressed by a numerical value and a unit, such as mass or temperature."
+        ],
+        [
+          "Unit",
+          "An agreed standard used to measure a physical quantity."
+        ],
+        [
+          "Accuracy",
+          "How close a measured value is to the accepted or true value."
+        ],
+        [
+          "Precision",
+          "How close repeated measurements are to one another."
+        ],
+        [
+          "Percentage error",
+          "The absolute difference between measured and accepted values divided by the accepted value, multiplied by 100%."
+        ]
+      ],
+      "points": [
+        "Always write units with measured values.",
+        "Random errors cause unpredictable variation; systematic errors shift results consistently.",
+        "Significant figures communicate the precision of a measurement.",
+        "Percentage error = |measured − accepted| ÷ accepted × 100%."
+      ],
+      "questions": [
+        [
+          "Which statement best describes accuracy?",
+          "Closeness to the accepted value",
+          [
+            "Closeness to the accepted value",
+            "Closeness of repeated readings to one another",
+            "Number of decimal places",
+            "Size of the instrument"
+          ],
+          0,
+          "Accuracy compares a result with the accepted value."
+        ],
+        [
+          "A unit is…",
+          "An agreed measurement standard",
+          [
+            "A guess",
+            "An agreed measurement standard",
+            "An experimental error",
+            "A chemical symbol"
+          ],
+          1,
+          "A unit is a standard such as metre, kilogram or kelvin."
+        ],
+        [
+          "If repeated readings are very close to one another, they show high…",
+          "Precision",
+          [
+            "Accuracy",
+            "Precision",
+            "Percentage error",
+            "Uncertainty only"
+          ],
+          1,
+          "Precision concerns agreement among repeated measurements."
+        ]
+      ]
+    },
+    {
+      "day": 2,
+      "session": 0,
+      "course": "BIO 101",
+      "title": "Introduction to Biology",
+      "overview": "Biology is the scientific study of life. It examines living organisms, their structures, functions, relationships and interactions with the environment.",
+      "definitions": [
+        [
+          "Biology",
+          "The scientific study of living organisms and life processes."
+        ],
+        [
+          "Organism",
+          "An individual living thing, such as a bacterium, plant, animal or fungus."
+        ],
+        [
+          "Metabolism",
+          "The sum of the chemical reactions occurring within a living organism."
+        ],
+        [
+          "Homeostasis",
+          "The regulation of internal conditions within limits that support normal functioning."
+        ],
+        [
+          "Stimulus",
+          "A detectable change in the internal or external environment that can produce a response."
+        ]
+      ],
+      "points": [
+        "Common characteristics of life include cellular organisation, metabolism, growth, response, reproduction and adaptation.",
+        "Cells are the basic structural and functional units of living organisms.",
+        "Organisms interact with one another and with non-living parts of their environment."
+      ],
+      "questions": [
+        [
+          "Biology is primarily the study of…",
+          "Living organisms and life processes",
+          [
+            "Rocks and minerals",
+            "Living organisms and life processes",
+            "Only human diseases",
+            "Weather patterns"
+          ],
+          1,
+          "Biology studies life and living systems."
+        ],
+        [
+          "The regulation of a relatively stable internal environment is…",
+          "Homeostasis",
+          [
+            "Evolution",
+            "Respiration",
+            "Homeostasis",
+            "Classification"
+          ],
+          2,
+          "Homeostasis helps maintain suitable internal conditions."
+        ],
+        [
+          "The basic structural and functional unit of life is the…",
+          "Cell",
+          [
+            "Organ",
+            "Tissue",
+            "Cell",
+            "Organ system"
+          ],
+          2,
+          "All living organisms are made of one or more cells."
+        ]
+      ]
+    },
+    {
+      "day": 2,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Dimensions, units and conversions",
+      "overview": "Physical quantities are expressed using units, while dimensions show their physical nature in terms of fundamental quantities such as mass, length and time.",
+      "definitions": [
+        [
+          "Dimension",
+          "The physical nature of a quantity expressed in terms of base quantities such as mass (M), length (L) and time (T)."
+        ],
+        [
+          "Fundamental quantity",
+          "A basic independent physical quantity that is not defined in terms of other quantities."
+        ],
+        [
+          "Derived quantity",
+          "A quantity obtained by combining fundamental quantities mathematically."
+        ],
+        [
+          "Dimensional formula",
+          "An expression showing the powers of fundamental dimensions in a physical quantity."
+        ],
+        [
+          "Dimensional analysis",
+          "The use of dimensions to check equations and relationships between physical quantities."
+        ]
+      ],
+      "points": [
+        "Speed has dimension [LT⁻¹].",
+        "Acceleration has dimension [LT⁻²].",
+        "Force has dimension [MLT⁻²].",
+        "Work or energy has dimension [ML²T⁻²].",
+        "A correct physical equation must be dimensionally consistent on both sides."
+      ],
+      "questions": [
+        [
+          "The dimension of speed is…",
+          "[LT⁻¹]",
+          [
+            "[LT⁻¹]",
+            "[LT⁻²]",
+            "[MLT⁻²]",
+            "[ML²T⁻²]"
+          ],
+          0,
+          "Speed is distance divided by time."
+        ],
+        [
+          "Which is a derived quantity?",
+          "Force",
+          [
+            "Length",
+            "Mass",
+            "Time",
+            "Force"
+          ],
+          3,
+          "Force is derived from mass multiplied by acceleration."
+        ],
+        [
+          "Dimensional analysis can be used to…",
+          "Check dimensional consistency",
+          [
+            "Find every numerical constant",
+            "Replace all experiments",
+            "Check dimensional consistency",
+            "Determine colour"
+          ],
+          2,
+          "It checks whether both sides of an equation have compatible dimensions."
+        ]
+      ]
+    },
+    {
+      "day": 3,
+      "session": 0,
+      "course": "MTH 101",
+      "title": "Real numbers and the real line",
+      "overview": "Real numbers include rational and irrational numbers. They can be represented as points on a continuous number line and ordered by size.",
+      "definitions": [
+        [
+          "Real number",
+          "Any number that can be represented by a point on the real number line."
+        ],
+        [
+          "Rational number",
+          "A number expressible as p/q, where p and q are integers and q ≠ 0."
+        ],
+        [
+          "Irrational number",
+          "A real number that cannot be expressed as a ratio of two integers."
+        ],
+        [
+          "Absolute value",
+          "The non-negative distance of a number from zero on the number line."
+        ],
+        [
+          "Interval",
+          "A set of real numbers between specified endpoints, with inclusion depending on bracket notation."
+        ]
+      ],
+      "points": [
+        "Integers, fractions and terminating or recurring decimals are rational.",
+        "Numbers such as √2 and π are irrational.",
+        "The absolute value of −5 is 5.",
+        "A closed interval [a,b] includes both endpoints; an open interval (a,b) excludes them."
+      ],
+      "questions": [
+        [
+          "Which of these is irrational?",
+          "√2",
+          [
+            "0.5",
+            "−3",
+            "√2",
+            "0.25"
+          ],
+          2,
+          "√2 cannot be written as a ratio of two integers."
+        ],
+        [
+          "The absolute value of −7 is…",
+          "7",
+          [
+            "−7",
+            "0",
+            "7",
+            "14"
+          ],
+          2,
+          "Absolute value is distance from zero, so it is non-negative."
+        ],
+        [
+          "The interval [2,5] contains…",
+          "Both 2 and 5",
+          [
+            "Neither endpoint",
+            "2 but not 5",
+            "5 but not 2",
+            "Both 2 and 5"
+          ],
+          3,
+          "Square brackets indicate that the endpoints are included."
+        ]
+      ]
+    },
+    {
+      "day": 3,
+      "session": 1,
+      "course": "GST 101",
+      "title": "Morphemes and speech sounds",
+      "overview": "Language is built from meaningful units and sound units. Understanding these helps explain word formation, pronunciation and how English conveys meaning.",
+      "definitions": [
+        [
+          "Morpheme",
+          "The smallest unit of language that carries meaning or a grammatical function."
+        ],
+        [
+          "Free morpheme",
+          "A morpheme that can stand alone as a word, such as book or kind."
+        ],
+        [
+          "Bound morpheme",
+          "A morpheme that must attach to another form, such as un-, -ed or -s."
+        ],
+        [
+          "Phoneme",
+          "The smallest sound unit that can distinguish meaning in a language."
+        ],
+        [
+          "Allophone",
+          "A context-dependent pronunciation variant of a phoneme that does not change word meaning."
+        ]
+      ],
+      "points": [
+        "In unhappy, un- is a bound morpheme and happy is a free morpheme.",
+        "The plural ending -s is a grammatical morpheme.",
+        "English speech sounds are commonly studied as vowels and consonants.",
+        "A letter is a written symbol; a phoneme is a speech-sound unit."
+      ],
+      "questions": [
+        [
+          "The smallest meaningful unit in language is a…",
+          "Morpheme",
+          [
+            "Sentence",
+            "Syllable",
+            "Morpheme",
+            "Paragraph"
+          ],
+          2,
+          "A morpheme carries lexical or grammatical meaning."
+        ],
+        [
+          "Which is a bound morpheme?",
+          "un-",
+          [
+            "book",
+            "kind",
+            "un-",
+            "water"
+          ],
+          2,
+          "The prefix un- cannot normally stand alone as a word."
+        ],
+        [
+          "A phoneme is…",
+          "A sound unit that can distinguish meaning",
+          [
+            "A punctuation mark",
+            "A sound unit that can distinguish meaning",
+            "A written paragraph",
+            "A type of sentence"
+          ],
+          1,
+          "Changing a phoneme can change the meaning of a word."
+        ]
+      ]
+    },
+    {
+      "day": 4,
+      "session": 0,
+      "course": "CHM 101",
+      "title": "Structure of the atom",
+      "overview": "An atom consists of a small, dense nucleus surrounded by electrons. The numbers of protons, neutrons and electrons help identify atoms and their ions.",
+      "definitions": [
+        [
+          "Atom",
+          "The smallest unit of an element that retains the chemical identity of that element."
+        ],
+        [
+          "Proton",
+          "A positively charged subatomic particle found in the nucleus."
+        ],
+        [
+          "Neutron",
+          "A subatomic particle with no electrical charge, found in the nucleus."
+        ],
+        [
+          "Electron",
+          "A negatively charged subatomic particle found in regions around the nucleus."
+        ],
+        [
+          "Atomic number",
+          "The number of protons in the nucleus of an atom."
+        ],
+        [
+          "Mass number",
+          "The total number of protons and neutrons in the nucleus."
+        ]
+      ],
+      "points": [
+        "For a neutral atom, the number of electrons equals the number of protons.",
+        "Neutrons = mass number − atomic number.",
+        "Isotopes are atoms of the same element with equal proton numbers but different neutron numbers.",
+        "A positive ion forms when electrons are lost; a negative ion forms when electrons are gained."
+      ],
+      "questions": [
+        [
+          "The atomic number of an element equals its number of…",
+          "Protons",
+          [
+            "Neutrons",
+            "Protons",
+            "Nucleons",
+            "Energy levels"
+          ],
+          1,
+          "Atomic number is defined by the number of protons."
+        ],
+        [
+          "An atom has atomic number 11 and mass number 23. How many neutrons does it have?",
+          "12",
+          [
+            "11",
+            "23",
+            "12",
+            "34"
+          ],
+          2,
+          "Neutrons = 23 − 11 = 12."
+        ],
+        [
+          "Isotopes of an element have the same number of…",
+          "Protons",
+          [
+            "Neutrons",
+            "Protons",
+            "Electron shells only",
+            "Nucleons"
+          ],
+          1,
+          "Isotopes share atomic number but differ in neutron number."
+        ]
+      ]
+    },
+    {
+      "day": 4,
+      "session": 1,
+      "course": "BIO 101",
+      "title": "Diversity, characteristics and classification",
+      "overview": "Living organisms show enormous diversity. Biological classification groups organisms according to shared characteristics and evolutionary relationships.",
+      "definitions": [
+        [
+          "Biodiversity",
+          "The variety of living organisms within a region or across the planet."
+        ],
+        [
+          "Classification",
+          "The systematic grouping of organisms based on shared characteristics and relationships."
+        ],
+        [
+          "Taxonomy",
+          "The branch of biology concerned with identifying, naming and classifying organisms."
+        ],
+        [
+          "Binomial nomenclature",
+          "A two-part scientific naming system using genus and species."
+        ],
+        [
+          "Species",
+          "A basic taxonomic unit; in the biological species concept, members can interbreed naturally and produce fertile offspring."
+        ]
+      ],
+      "points": [
+        "The main taxonomic ranks are kingdom, phylum, class, order, family, genus and species.",
+        "In binomial names, the genus begins with a capital letter and the specific epithet with a lower-case letter; both are italicised when typed.",
+        "Classification supports identification, communication and the study of relationships."
+      ],
+      "questions": [
+        [
+          "The branch concerned with naming and classifying organisms is…",
+          "Taxonomy",
+          [
+            "Ecology",
+            "Genetics",
+            "Taxonomy",
+            "Physiology"
+          ],
+          2,
+          "Taxonomy deals with identification, naming and classification."
+        ],
+        [
+          "A scientific name normally contains…",
+          "Genus and specific epithet",
+          [
+            "Family and order",
+            "Genus and specific epithet",
+            "Kingdom and phylum",
+            "Class and family"
+          ],
+          1,
+          "Binomial nomenclature uses two parts."
+        ],
+        [
+          "Which taxonomic rank is the most specific among these?",
+          "Species",
+          [
+            "Kingdom",
+            "Class",
+            "Family",
+            "Species"
+          ],
+          3,
+          "Species is more specific than family, class or kingdom."
+        ]
+      ]
+    }
+  ]
+}
