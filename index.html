@@ -418,12 +418,12 @@ function makeChatPrompt(action,question,doc){
  return base+nl+nl+"Create "+(+$("aiCount").value||10)+" university-level multiple-choice practice questions. Each must have exactly four options and one correct answer. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"...","topic":"..."}]}'+". correctIndex must be 0, 1, 2 or 3."+nl+nl+"TOPIC/REQUEST: "+(question||"Create questions covering the selected PDF.")+source;
 }
 function buildFlashcardsFromPdfText(text,docName,count){
- const sentences=(text||"").replace(/\\[Page \\d+\\]/g," ").replace(/\\s+/g," ").split(/(?<=[.!?])\\s+/).map(x=>x.trim()).filter(x=>x.length>35&&x.length<420);
+ const sentences=(text||"").replace(/\[Page \d+\]/g," ").replace(/\s+/g," ").split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>35&&x.length<420);
  const patterns=[
-  {re:/^(.{2,90}?)\\s+(?:is defined as|is described as|refers to|means)\\s+(.{8,})$/i,make:(m)=>({front:"What does "+m[1].trim()+" mean?",back:m[2].replace(/[.;]$/,"")+". "})},
-  {re:/^(.{2,90}?)\\s+(?:is|are)\\s+(?:the|a|an)\\s+(.{8,})$/i,make:(m)=>({front:"What is "+m[1].trim()+"?",back:m[2].replace(/[.;]$/,"")+". "})},
-  {re:/^(.{2,90}?)\\s+(?:consists of|comprises)\\s+(.{8,})$/i,make:(m)=>({front:"What does "+m[1].trim()+" consist of?",back:m[2].replace(/[.;]$/,"")+". "})},
-  {re:/^(.{2,90}?)\\s+(?:is called|is known as)\\s+(.{3,})$/i,make:(m)=>({front:"What is "+m[1].trim()+" called?",back:m[2].replace(/[.;]$/,"")+". "})}
+  {re:/^(.{2,90}?)\s+(?:is defined as|is described as|refers to|means)\s+(.{8,})$/i,make:(m)=>({front:"What does "+m[1].trim()+" mean?",back:m[2].replace(/[.;]$/,"")+". "})},
+  {re:/^(.{2,90}?)\s+(?:is|are)\s+(?:the|a|an)\s+(.{8,})$/i,make:(m)=>({front:"What is "+m[1].trim()+"?",back:m[2].replace(/[.;]$/,"")+". "})},
+  {re:/^(.{2,90}?)\s+(?:consists of|comprises)\s+(.{8,})$/i,make:(m)=>({front:"What does "+m[1].trim()+" consist of?",back:m[2].replace(/[.;]$/,"")+". "})},
+  {re:/^(.{2,90}?)\s+(?:is called|is known as)\s+(.{3,})$/i,make:(m)=>({front:"What is "+m[1].trim()+" called?",back:m[2].replace(/[.;]$/,"")+". "})}
  ];
  const cards=[],seen=new Set();
  for(const sentence of sentences){
@@ -450,7 +450,7 @@ async function autoCreateFlashcardsFromPdf(){
   cards.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front,back:c.back,topic:"Auto-generated from "+doc.name,source:doc.name,due:0,interval:0}));
   save();renderFlashList();renderCourses();
   $("aiResults").classList.remove("hidden");
-  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED\\nSource: "+doc.name+"\\nAdded: "+cards.length+" cards\\n\\n"+cards.map((c,i)=>(i+1)+". "+c.front+"\\n   "+c.back).join("\\n\\n")+"\\n\\nThese cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
+  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED\nSource: "+doc.name+"\nAdded: "+cards.length+" cards\n\n"+cards.map((c,i)=>(i+1)+". "+c.front+"\n   "+c.back).join("\n\n")+"\n\nThese cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
   status.textContent=cards.length+" flashcards added to your revision deck and saved on this device.";
  }catch(e){status.textContent="Automatic flashcard creation failed: "+e.message;}
 }
