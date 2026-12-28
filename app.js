@@ -102,12 +102,19 @@ function showClock(){$("clock").textContent=String(Math.floor(timerLeft/60)).pad
 function playTone(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();
-  const ctx=audioCtx,t=ctx.currentTime,notes=[659.25,783.99,987.77,1174.66,987.77,1318.51];
-  notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+i*.19;o.type="triangle";o.frequency.setValueAtTime(hz,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.105,at+.025);g.gain.exponentialRampToValueAtTime(.0001,at+.48);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.5);});
-  const length=Math.floor(ctx.sampleRate*.62),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
-  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
-  [0,.11,.22,.33,.44].forEach((offset,i)=>{const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain(),at=t+offset;src.buffer=buffer;filter.type="bandpass";filter.frequency.value=1450+i*90;filter.Q.value=.8;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.035,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+.105);src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start(at);src.stop(at+.12);});
-  [0,.42].forEach(offset=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+offset;o.type="sine";o.frequency.setValueAtTime(125,at);o.frequency.exponentialRampToValueAtTime(58,at+.16);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.13,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.2);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.22);});
+  const ctx=audioCtx,t=ctx.currentTime;
+  // Original storybook-style fanfare: bright chimes, warm harmony and a lively drum flourish.
+  const melody=[{n:784,d:0},{n:988,d:.22},{n:1175,d:.44},{n:1568,d:.72},{n:1319,d:1.02},{n:1175,d:1.25},{n:988,d:1.48},{n:1175,d:1.78},{n:1568,d:2.02}];
+  melody.forEach(({n,d})=>{
+   const at=t+d;
+   [1,2].forEach((harm,k)=>{const o=ctx.createOscillator(),g=ctx.createGain(),filter=ctx.createBiquadFilter();o.type=k?"sine":"triangle";o.frequency.setValueAtTime(n*harm,at);filter.type="lowpass";filter.frequency.value=k?4200:2600;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(k?.026:.075,at+.018);g.gain.exponentialRampToValueAtTime(.0001,at+(k?.65:.42));o.connect(filter);filter.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+(k?.68:.45));});
+  });
+  // Gentle orchestral chord bed under the fanfare.
+  [[392,493.88,587.33],[329.63,392,493.88],[349.23,440,523.25]].forEach((chord,i)=>chord.forEach((hz,k)=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+i*.72;o.type="sawtooth";o.frequency.value=hz;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.012,at+.12);g.gain.exponentialRampToValueAtTime(.0001,at+.78);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.8);}));
+  // Original snare/tom rhythm, synthesized without sampled or copyrighted music.
+  const drum=(at,low,high,level)=>{const len=Math.floor(ctx.sampleRate*.24),buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++){const x=i/len;data[i]=(Math.random()*2-1)*Math.pow(1-x,3);}const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;f.type="bandpass";f.frequency.value=(low+high)/2;f.Q.value=.7;g.gain.setValueAtTime(level,at);g.gain.exponentialRampToValueAtTime(.0001,at+.19);src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(at);src.stop(at+.2);};
+  [0,.36,.72,1.08,1.44,1.8,2.16].forEach((d,i)=>drum(t+d, i%2?900:1200,i%2?1800:2400,i%2?.045:.065));
+  [0,.72,1.44,2.16].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=t+d;o.type="sine";o.frequency.setValueAtTime(135,at);o.frequency.exponentialRampToValueAtTime(48,at+.2);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.16,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.24);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.25);});
  }catch(e){}
 }
 function stopAlarm(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;if(navigator.vibrate)navigator.vibrate(0);$("stopAlarm").classList.add("hidden");}
