@@ -408,37 +408,58 @@ $("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q)
 $("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied. Paste them into ChatGPT for explanation.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
-async function callStudyAI(action){
+function makeChatPrompt(action,question,doc){
+ const nl=String.fromCharCode(10);
+ const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
+ const source=doc?nl+nl+"SOURCE PDF: "+doc.name+nl+nl+"SOURCE TEXT (use as primary reference):"+nl+doc.text.slice(0,14000):"";
+ const base="You are a patient first-year university Nursing Science study tutor. Explain concepts in simple steps, define unfamiliar terms, use accurate examples relevant to Nursing and basic medical sciences, and clearly flag anything not supported by the supplied notes. Do not invent facts. Course: "+course+".";
+ if(action==="tutor")return base+nl+nl+"Help me understand this question. Start with the foundation, explain step by step, then give a short recap and one practice question."+nl+nl+"QUESTION: "+(question||"Explain the selected study material.")+source;
+ if(action==="flashcards")return base+nl+nl+"Create "+(+$("aiCount").value||10)+" useful revision flashcards from the supplied topic/source. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"cards":[{"front":"question or term","back":"clear answer and explanation","topic":"topic"}]}'+". Make the cards accurate and non-duplicative."+nl+nl+"TOPIC/REQUEST: "+(question||"Create cards covering the selected PDF.")+source;
+ return base+nl+nl+"Create "+(+$("aiCount").value||10)+" university-level multiple-choice practice questions. Each must have exactly four options and one correct answer. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"...","topic":"..."}]}'+". correctIndex must be 0, 1, 2 or 3."+nl+nl+"TOPIC/REQUEST: "+(question||"Create questions covering the selected PDF.")+source;
+}
+async function prepareForChatGPT(action){
+ const chatTab=window.open("https://chatgpt.com/","_blank");
  const question=$("docQuestion").value.trim();let doc=null;
  try{doc=await selectedAiDocument();}catch(e){}
- if(!question&&!doc){$("helperStatus").textContent="Enter a question or select a PDF with extracted text first.";return null;}
- const buttonIds={tutor:"askTutor",flashcards:"makeFlashcards",cbt:"makeCBT"};
- const button=$(buttonIds[action]);const old=button.textContent;button.disabled=true;button.textContent="Working…";$("helperStatus").textContent="MedStudy is preparing your study material. Keep this page open…";$("aiResults").classList.remove("hidden");$("aiResults").textContent="Connecting to the study assistant…";
- try{
-  const response=await fetch("/api/study",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,question,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science",count:+$("aiCount").value||10,document:doc?{name:doc.name,text:doc.text.slice(0,18000)}:{}})});
-  const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
-  if(!response.ok)throw new Error(payload.error||`Request failed (${response.status}).`);
-  if(action==="tutor"){$("aiResults").textContent=payload.text||"No explanation was returned.";$("helperStatus").textContent="Explanation ready. Check it against your lecturer's notes.";}
-  if(action==="flashcards"){
-   const cards=payload.data?.cards||[];if(!cards.length)throw new Error("No flashcards were returned. Try a clearer topic or another PDF.");
-   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
-   cards.forEach(c=>{if(c.front&&c.back)state.flashcards.push({id:Date.now()+Math.random(),course,front:String(c.front).slice(0,500),back:String(c.back).slice(0,1800),topic:String(c.topic||"AI generated"),source:doc?.name||"Topic prompt",due:0,interval:0});});
-   save();renderFlashList();renderCourses();$("aiResults").textContent=`Added ${cards.length} AI-generated flashcards to your saved deck. Open the Flashcards tab to review them.`;$("helperStatus").textContent=`${cards.length} flashcards generated and saved on this device.`;
-  }
-  if(action==="cbt"){
-   const qs=payload.data?.questions||[];if(!qs.length)throw new Error("No CBT questions were returned. Try another topic or PDF.");
-   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
-   qs.forEach(q=>{if(q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4){state.questions.push({id:Date.now()+Math.random(),course,question:String(q.question),options:q.options.map(String),correctIndex:q.correctIndex,explanation:String(q.explanation||"Review the source material."),answer:`Correct answer: ${q.options[q.correctIndex]}\nExplanation: ${q.explanation||"Review the source material."}`,topic:q.topic||"AI generated"});}});
-   save();renderBank();renderCourses();$("aiResults").textContent=`Added ${qs.length} AI-generated CBT questions to your question bank. Open Question bank or Test yourself to practise.`;$("helperStatus").textContent=`${qs.length} CBT questions generated and saved on this device.`;
-  }
-  return payload;
- }catch(error){$("aiResults").textContent=error.message+"\n\nCheck your internet connection and try again. If the problem continues, the server's AI configuration or usage limit may need checking.";$("helperStatus").textContent="The AI request did not complete.";return null;}
- finally{button.disabled=false;button.textContent=old;}
+ if(!question&&!doc){if(chatTab)chatTab.close();$("helperStatus").textContent="Enter a topic/question or select a PDF with extracted text first.";return;}
+ const prompt=makeChatPrompt(action,question,doc);lastPrompt=prompt;
+ $("aiResults").classList.remove("hidden");
+ $("aiResults").textContent=action==="tutor"?"Your study prompt is ready. Paste it into the ChatGPT tab to receive your explanation.":"Your generation prompt is ready. Paste it into ChatGPT, then copy its JSON response back into the import box below.";
+ $("helperStatus").textContent="Opening ChatGPT and copying your prepared prompt…";
+ try{await navigator.clipboard.writeText(prompt);$("helperStatus").textContent="Prompt copied. In the ChatGPT tab, paste it and send. No API credits are used.";}
+ catch(e){$("helperStatus").textContent="ChatGPT opened. Clipboard access was blocked; use Copy prepared prompt and paste it into ChatGPT.";}
+ if(!chatTab)$("helperStatus").textContent+=" If the tab did not open, allow pop-ups for this site.";
 }
-$("askTutor").onclick=()=>callStudyAI("tutor");
-$("makeFlashcards").onclick=()=>callStudyAI("flashcards");
-$("makeCBT").onclick=()=>callStudyAI("cbt");
-
+$("askTutor").onclick=()=>prepareForChatGPT("tutor");
+$("makeFlashcards").onclick=()=>prepareForChatGPT("flashcards");
+$("makeCBT").onclick=()=>prepareForChatGPT("cbt");
+$("copyStudyPrompt").onclick=async()=>{
+ if(!lastPrompt){$("helperStatus").textContent="Prepare a ChatGPT request first.";return;}
+ try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Prepared prompt copied. Paste it into ChatGPT.";}
+ catch(e){$("helperStatus").textContent="Clipboard blocked. Use browser clipboard permission or manually select the prompt if shown.";}
+};
+$("importChatResponse").onclick=()=>{
+ const raw=$("chatResponse").value.trim();if(!raw){$("chatImportStatus").textContent="Paste ChatGPT's JSON response first.";return;}
+ try{
+  const cleaned=raw.replace(/^`{3}(?:json)?/i,"").replace(/`{3}$/,"").trim();
+  const first=cleaned.indexOf("{"),last=cleaned.lastIndexOf("}");
+  const parsed=JSON.parse(first>=0?cleaned.slice(first,last+1):cleaned);
+  const kind=$("chatImportType").value;
+  if(kind==="flashcards"){
+   const cards=Array.isArray(parsed.cards)?parsed.cards:[];
+   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
+   let added=0;cards.forEach(c=>{if(c.front&&c.back){state.flashcards.push({id:Date.now()+Math.random(),course,front:String(c.front).slice(0,500),back:String(c.back).slice(0,1800),topic:String(c.topic||"ChatGPT generated"),source:"ChatGPT Free",due:0,interval:0});added++;}});
+   if(!added)throw new Error("No valid cards found. Use the requested JSON format.");
+   save();renderFlashList();renderCourses();$("chatImportStatus").textContent=added+" flashcards imported and saved on this device.";
+  }else{
+   const qs=Array.isArray(parsed.questions)?parsed.questions:[];
+   const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
+   let added=0;qs.forEach(q=>{if(q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4){state.questions.push({id:Date.now()+Math.random(),course,question:String(q.question),options:q.options.map(String),correctIndex:q.correctIndex,explanation:String(q.explanation||""),answer:"Correct answer: "+q.options[q.correctIndex]+String.fromCharCode(10)+"Explanation: "+(q.explanation||""),topic:q.topic||"ChatGPT generated"});added++;}});
+   if(!added)throw new Error("No valid questions found. Ensure each question has four options and correctIndex 0–3.");
+   save();renderBank();renderCourses();$("chatImportStatus").textContent=added+" CBT questions imported and saved on this device.";
+  }
+ }catch(e){$("chatImportStatus").textContent="Could not import response: "+e.message;}
+};
 function fillReminderFields(){$("morningTime").value=state.reminders.morning||"06:00";$("nightTime").value=state.reminders.night||"21:30";}
 $("notifyBtn").onclick=async()=>{if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return;}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed. Keep the app open for reminder checks.":"Notification permission was not granted.";};
 $("saveReminders").onclick=()=>{state.reminders={morning:$("morningTime").value,night:$("nightTime").value};save();$("reminderStatus").textContent="Reminder times saved on this device.";};
