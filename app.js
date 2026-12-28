@@ -128,11 +128,22 @@ let cbtBank=[],cbtQueue=[],cbtAnswers={},cbtIndex=0,cbtTimerId=null,cbtEndsAt=0,
 function formatCbtTime(seconds){const s=Math.max(0,Math.floor(seconds));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
 async function loadCbtBank(){
  try{
-  const response=await fetch("./question-bank.json");if(!response.ok)throw new Error("Question bank file unavailable");
-  const data=await response.json(),raw=Array.isArray(data.questions)?data.questions:[];
-  cbtBank=raw.filter(q=>q&&q.course&&q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&q.explanation);
-  $("cbtPoolCount").textContent=cbtBank.length.toLocaleString()+" validated questions loaded • selection limit 6,000";
-  $("cbtStart").disabled=cbtBank.length===0;
+  const paths=["./question-bank.json","./question-bank-expansion-a.json","./question-bank-expansion-b.json"];
+  const responses=await Promise.all(paths.map(path=>fetch(path,{cache:"no-store"})));
+  const failed=responses.findIndex(response=>!response.ok);
+  if(failed>=0)throw new Error("A question-bank file could not load: "+paths[failed]);
+  const payloads=await Promise.all(responses.map(response=>response.json()));
+  const combined=payloads.flatMap(data=>Array.isArray(data.questions)?data.questions:[]);
+  const seen=new Set();
+  cbtBank=combined.filter(q=>{
+   if(!q||!q.id||seen.has(q.id)||!q.course||!q.question||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||q.answer!==q.options[q.correctIndex]||!q.explanation)return false;
+   seen.add(q.id);return true;
+  });
+  const expected=5000;
+  if(cbtBank.length!==expected)throw new Error("Expected "+expected+" validated questions, but "+cbtBank.length+" loaded.");
+  const counts={};cbtBank.forEach(q=>counts[q.course]=(counts[q.course]||0)+1);
+  $("cbtPoolCount").textContent=cbtBank.length.toLocaleString()+" validated questions loaded across "+Object.keys(counts).length+" courses";
+  $("cbtStart").disabled=false;
   $("cbtCourse").addEventListener("change",updateCbtPoolCount);$("cbtQuestionCount").addEventListener("input",updateCbtPoolCount);updateCbtPoolCount();
  }catch(e){cbtBank=[];$("cbtPoolCount").textContent="Question bank could not load: "+e.message;$("cbtStart").disabled=true;}
 }
@@ -437,7 +448,7 @@ function nextQuiz(){quizIndex++;if(quizIndex>=quizQueue.length){$("quizPrompt").
 $("markCorrect").onclick=()=>{quizCorrect++;nextQuiz();};$("markWrong").onclick=()=>nextQuiz();$("nextQuiz").onclick=()=>nextQuiz();
 
 function backupData(){return {app:"MedStudy Command Centre",version:6,exportedAt:new Date().toISOString(),state};}
-function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-v6-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
+function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
 $("exportBtn").onclick=exportBackup;$("backupNow").onclick=exportBackup;
 $("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Restore this backup? Current study data will be replaced."))return;const restored={...blankState(),...incoming};restored.flashcards=Array.isArray(incoming.flashcards)?incoming.flashcards:[];restored.questions=Array.isArray(incoming.questions)?incoming.questions:[];restored.notesByCourse=incoming.notesByCourse&&typeof incoming.notesByCourse==="object"?incoming.notesByCourse:{};if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;restored.days=incoming.days||{};state=restored;save();location.reload();}catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
 $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs.map(f=>({name:f.name,size:f.size,course:f.course||"",textExtracted:!!f.text,pages:f.pages||null}));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-pdf-library-list.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
