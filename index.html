@@ -60,7 +60,8 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
 <style id="scientific-calculator-style">
 .calc-shell{max-width:650px;margin:15px auto;padding:15px;border:1px solid #1e65a8;border-radius:20px;background:linear-gradient(145deg,#07172c,#030b18);box-shadow:0 18px 45px #0007,inset 0 1px #ffffff12}.calc-top,.calc-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#70bfff;font-size:11px;letter-spacing:1px}.calc-screen{margin:12px 0;padding:15px;border:1px solid #1d4d79;border-radius:12px;background:#020914;text-align:right;min-height:90px}.calc-expression{color:#7e9fbd;min-height:23px;overflow-wrap:anywhere;font-size:14px}.calc-screen output{display:block;color:#e9f7ff;font-size:clamp(28px,5vw,40px);font-weight:750;overflow-wrap:anywhere}.calc-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.calc-keys button{min-width:0;padding:12px 4px;font-weight:700;background:linear-gradient(145deg,#102b4a,#091a30);border-color:#204d79}.calc-keys button:nth-child(-n+15){color:#9bd8ff}.calc-keys button:active{transform:scale(.97)}.calc-bottom{margin-top:12px;letter-spacing:0}.calc-guide{max-width:900px;margin:18px auto 0}.calc-guide .module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calc-guide details{margin-top:12px}@media(max-width:600px){.calc-shell{padding:10px}.calc-keys{gap:5px}.calc-keys button{padding:12px 2px;font-size:13px}.calc-guide .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>\n<style id="medstudy-motion-polish">
+</style>
+<style id="medstudy-motion-polish">
 /* Motion and front-end polish */
 @keyframes medGlow{0%,100%{box-shadow:0 0 22px #087dff30,inset 0 0 18px #087dff18}50%{box-shadow:0 0 42px #087dff70,inset 0 0 28px #087dff30}}
 @keyframes medFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2deg)}}
@@ -76,7 +77,8 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .calc-shell{animation:medRise .5s ease both}.calc-screen{box-shadow:inset 0 0 22px #087dff16}.calc-keys button{transition:transform .12s ease,background .15s ease,border-color .15s ease}.calc-keys button:hover{background:linear-gradient(145deg,#164675,#0b2747);border-color:#45bfff}
 @media(max-width:680px){.app-rail nav a.active:after{right:5px;top:4px}.app-rail nav a:hover{transform:translateY(-2px)}.welcome-banner{animation-duration:.5s}.card:hover,.stat:hover,.course-card:hover,.module:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal-on-scroll{opacity:1;transform:none}}
-</style>\n</head>
+</style>
+</head>
 <body>
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy <b>V6</b></div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
@@ -158,7 +160,8 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
     <details><summary>Worked examples to practise</summary><p><b>Percentage:</b> 15% of 240 = 240 × 15 ÷ 100 = 36.</p><p><b>Scientific notation:</b> 3.2 × 10⁵ = 320000. Use the EXP key on a physical calculator.</p><p><b>Physics:</b> If u = 4 m/s, v = 16 m/s and t = 3 s, then a = (v − u) ÷ t = 4 m/s².</p><p><b>Chemistry:</b> For 10 g with molar mass 20 g/mol, n = m/M = 0.5 mol.</p><p class="note">Factorials are supported for non-negative integers up to 170. Trigonometric functions use the selected angle unit. Some advanced functions and matrix/statistical modes on physical Casio models are not included yet.</p></details>
    </div>
   </section>
-\n  <section class="card s12" id="dailyLesson">
+
+  <section class="card s12" id="dailyLesson">
    <div class="row"><h2>Daily lesson studio</h2><span class="tag" id="lessonCount">Loading lessons…</span></div>
    <p class="note">Original topic explanations, key definitions and practice CBT questions. Choose a day and session, study the notes, then add its cards and questions to your saved revision tools.</p>
    <div class="split">
@@ -450,11 +453,30 @@ $("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(a
 async function downloadPdf(id){const f=await dbGet(id);if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement("a");a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
 async function removePdf(id){if(!confirm("Remove this PDF from this browser?"))return;await dbDelete(id);await renderPdfList();$("pdfStatus").textContent="PDF removed from this device.";}
 async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF reader did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};script.onerror=()=>reject(new Error("Could not load the PDF text reader. Connect to the internet and try again."));document.head.appendChild(script);});}
-async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>x.str).join(" ");full+=`\n\n[Page ${p}]\n${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.numPages;await dbPut(f);$("pdfStatus").textContent=`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;await renderPdfList();}catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}}
+async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>x.str).join(" ");full+=`
+
+[Page ${p}]
+${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.numPages;await dbPut(f);$("pdfStatus").textContent=`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;await renderPdfList();}catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}}
 async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
 function words(s){return (s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how"].includes(w));}
 let lastPrompt="";
-$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.\n\nQuestion: ${q}\n\nSource: ${doc.name}\n\nRelevant PDF passages:\n${ranked.map((x,i)=>`Passage ${i+1}:\n${x.chunk.slice(0,2300)}`).join("\n\n")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits\n${x.chunk.slice(0,1700)}`).join("\n\n────────────────────────\n\n");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
+$("findPassages").onclick=async()=>{const q=$("docQuestion").value.trim();if(!q){$("helperStatus").textContent="Enter a question first.";return;}try{const doc=await getSelectedDocument();if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text.";return;}const terms=[...new Set(words(q))];const chunks=doc.text.split(/
+(?=\[Page \d+\])/).map(s=>s.trim()).filter(Boolean);const ranked=chunks.map((chunk,i)=>({chunk,i,score:terms.reduce((n,w)=>n+(chunk.toLowerCase().split(w).length-1),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);if(!ranked.length){$("helperStatus").textContent="No close text match found. Try different words from the topic.";return;}lastPrompt=`Please explain the following question clearly at first-year university level. Use only the supplied passages where possible, identify anything not answered by the passages, and give a simple worked example if relevant.
+
+Question: ${q}
+
+Source: ${doc.name}
+
+Relevant PDF passages:
+${ranked.map((x,i)=>`Passage ${i+1}:
+${x.chunk.slice(0,2300)}`).join("
+
+")}`;$("passageResults").classList.remove("hidden");$("passageResults").textContent=ranked.map((x,i)=>`MATCH ${i+1} • ${x.score} keyword hits
+${x.chunk.slice(0,1700)}`).join("
+
+────────────────────────
+
+");$("helperStatus").textContent=`Found ${ranked.length} relevant passage(s) in ${doc.name}. Review the retrieved source passages to locate the answer in your notes.`;}catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}};
 $("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textContent="Find relevant passages first.";return;}try{await navigator.clipboard.writeText(lastPrompt);$("helperStatus").textContent="Question and matched passages copied for use in your own study notes.";}catch(e){$("helperStatus").textContent="Clipboard access was blocked. Select the results and copy manually."; }};
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
@@ -500,7 +522,16 @@ async function autoCreateFlashcardsFromPdf(){
   cards.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front,back:c.back,topic:"Auto-generated from "+doc.name,source:doc.name,due:0,interval:0}));
   save();renderFlashList();renderCourses();
   $("aiResults").classList.remove("hidden");
-  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED\nSource: "+doc.name+"\nAdded: "+cards.length+" cards\n\n"+cards.map((c,i)=>(i+1)+". "+c.front+"\n   "+c.back).join("\n\n")+"\n\nThese cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
+  $("aiResults").textContent="AUTOMATIC FLASHCARDS CREATED
+Source: "+doc.name+"
+Added: "+cards.length+" cards
+
+"+cards.map((c,i)=>(i+1)+". "+c.front+"
+   "+c.back).join("
+
+")+"
+
+These cards were extracted from definition-style statements in your PDF. Review them for accuracy before studying.";
   status.textContent=cards.length+" flashcards added to your revision deck and saved on this device.";
  }catch(e){status.textContent="Automatic flashcard creation failed: "+e.message;}
 }
@@ -513,7 +544,8 @@ async function answerFromStudyPdf(){
   if(!doc||!doc.text){$("helperStatus").textContent="Choose a PDF with extracted text first. In PDF Library, select Extract text if needed.";return;}
   const terms=[...new Set(words(question))];
   if(!terms.length){$("helperStatus").textContent="Add a few specific topic words so MedStudy can search your notes.";return;}
-  const chunks=doc.text.split(/\n(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
+  const chunks=doc.text.split(/
+(?=\[Page \d+\])/).map(x=>x.trim()).filter(Boolean);
   const ranked=chunks.map((chunk,index)=>{
    const lower=chunk.toLowerCase();
    const matched=terms.filter(term=>lower.includes(term));
@@ -528,7 +560,8 @@ async function answerFromStudyPdf(){
    output.push("",(index+1)+". Page "+page+" • "+item.matched.length+" matching terms",excerpt);
   });
   output.push("","Study tip: Read the strongest passage first, compare it with your question, then explain the idea in your own words. These are retrieved source excerpts, not an AI-generated explanation.");
-  $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("\n");
+  $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("
+");
   $("passageResults").classList.add("hidden");
   $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your answer evidence is shown inside MedStudy.";
  }catch(e){$("helperStatus").textContent="Could not search this PDF: "+e.message;}
@@ -593,7 +626,8 @@ $("flashAgain").onclick=()=>gradeFlash(false);$("flashKnown").onclick=()=>gradeF
 function renderBank(){const list=state.questions;$("bankCount").textContent=list.length+" questions saved";$("bankList").innerHTML=list.length?list.map((q,i)=>`<details><summary>${escapeHTML(q.course)} • ${escapeHTML(q.question)}</summary><p class="small">${escapeHTML(q.answer)}</p><button class="danger" data-delq="${i}">Delete question</button></details>`).join(""):'<p class="note">No questions saved yet.</p>';document.querySelectorAll("[data-delq]").forEach(b=>b.onclick=()=>{state.questions.splice(+b.dataset.delq,1);save();renderBank();renderCourses();});}
 $("addQuestion").onclick=()=>{const question=$("bankQuestion").value.trim(),answer=$("bankAnswer").value.trim();if(!question||!answer){alert("Add both a question and its expected answer.");return;}state.questions.push({id:Date.now()+Math.random(),course:$("bankCourse").value,question,answer});$("bankQuestion").value="";$("bankAnswer").value="";save();renderBank();renderCourses();};
 $("startQuiz").onclick=()=>{const course=$("quizCourse").value;quizQueue=state.questions.filter(q=>q.course===course);if(!quizQueue.length){$("quizStatus").textContent="No questions for this course yet. Add some in the Question bank tab.";return;}if($("quizMode").value==="random")quizQueue.sort(()=>Math.random()-.5);quizIndex=0;quizCorrect=0;$("quizBox").classList.remove("hidden");$("quizStatus").textContent=`${quizQueue.length} questions loaded.`;showQuiz();};
-function showQuiz(){const q=quizQueue[quizIndex];if(!q)return;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;$("quizPrompt").textContent=q.question;$("quizAnswer").textContent=q.answer;$("quizAnswer").classList.add("hidden");$("quizFeedback").classList.add("hidden");$("quizOptions").innerHTML="";const isMCQ=Array.isArray(q.options)&&q.options.length===4;$("quizOptions").classList.toggle("hidden",!isMCQ);$("showQuizAnswer").classList.toggle("hidden",isMCQ);$("markCorrect").classList.toggle("hidden",isMCQ);$("markWrong").classList.toggle("hidden",isMCQ);if(isMCQ){$("quizOptions").innerHTML=q.options.map((o,i)=>`<button class="secondary" data-answer-index="${i}">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join("");document.querySelectorAll("[data-answer-index]").forEach(b=>b.onclick=()=>{if($("quizFeedback").dataset.answered)return;$("quizFeedback").dataset.answered="yes";const chosen=+b.dataset.answerIndex,correct=chosen===q.correctIndex;if(correct)quizCorrect++;document.querySelectorAll("[data-answer-index]").forEach(x=>x.disabled=true);$("quizFeedback").classList.remove("hidden");$("quizFeedback").textContent=(correct?"Correct. ":"Not quite. ")+`Correct answer: ${String.fromCharCode(65+q.correctIndex)}. ${q.options[q.correctIndex]}\n${q.explanation||""}`;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;});}else{$("quizOptions").classList.add("hidden");$("showQuizAnswer").classList.remove("hidden");$("markCorrect").classList.remove("hidden");$("markWrong").classList.remove("hidden");}}
+function showQuiz(){const q=quizQueue[quizIndex];if(!q)return;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;$("quizPrompt").textContent=q.question;$("quizAnswer").textContent=q.answer;$("quizAnswer").classList.add("hidden");$("quizFeedback").classList.add("hidden");$("quizOptions").innerHTML="";const isMCQ=Array.isArray(q.options)&&q.options.length===4;$("quizOptions").classList.toggle("hidden",!isMCQ);$("showQuizAnswer").classList.toggle("hidden",isMCQ);$("markCorrect").classList.toggle("hidden",isMCQ);$("markWrong").classList.toggle("hidden",isMCQ);if(isMCQ){$("quizOptions").innerHTML=q.options.map((o,i)=>`<button class="secondary" data-answer-index="${i}">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join("");document.querySelectorAll("[data-answer-index]").forEach(b=>b.onclick=()=>{if($("quizFeedback").dataset.answered)return;$("quizFeedback").dataset.answered="yes";const chosen=+b.dataset.answerIndex,correct=chosen===q.correctIndex;if(correct)quizCorrect++;document.querySelectorAll("[data-answer-index]").forEach(x=>x.disabled=true);$("quizFeedback").classList.remove("hidden");$("quizFeedback").textContent=(correct?"Correct. ":"Not quite. ")+`Correct answer: ${String.fromCharCode(65+q.correctIndex)}. ${q.options[q.correctIndex]}
+${q.explanation||""}`;$("quizPosition").textContent=`Question ${quizIndex+1} of ${quizQueue.length} • ${quizCorrect} correct`;});}else{$("quizOptions").classList.add("hidden");$("showQuizAnswer").classList.remove("hidden");$("markCorrect").classList.remove("hidden");$("markWrong").classList.remove("hidden");}}
 $("showQuizAnswer").onclick=()=>$("quizAnswer").classList.remove("hidden");
 function nextQuiz(){quizIndex++;if(quizIndex>=quizQueue.length){$("quizPrompt").textContent=`Test finished. You answered ${quizCorrect} of ${quizQueue.length} MCQ items correctly (manual recall items are self-marked).`;$("quizPosition").textContent="Session complete";$("quizAnswer").classList.add("hidden");$("quizOptions").classList.add("hidden");$("quizFeedback").classList.add("hidden");$("showQuizAnswer").classList.add("hidden");$("markCorrect").classList.add("hidden");$("markWrong").classList.add("hidden");return;}showQuiz();}
 $("markCorrect").onclick=()=>{quizCorrect++;nextQuiz();};$("markWrong").onclick=()=>nextQuiz();$("nextQuiz").onclick=()=>nextQuiz();
@@ -632,7 +666,8 @@ $("lessonAddCards").onclick=()=>{
 };
 $("lessonAddCBT").onclick=()=>{
  const l=currentLesson();if(!l)return;
- let added=0;l.questions.forEach(q=>{const question=q[0];if(!state.questions.some(x=>x.question===question&&x.course===l.course)){state.questions.push({id:Date.now()+Math.random(),course:l.course,question,options:q[2],correctIndex:q[3],explanation:q[4],answer:"Correct answer: "+q[2][q[3]]+"\nExplanation: "+q[4],topic:l.title});added++;}});
+ let added=0;l.questions.forEach(q=>{const question=q[0];if(!state.questions.some(x=>x.question===question&&x.course===l.course)){state.questions.push({id:Date.now()+Math.random(),course:l.course,question,options:q[2],correctIndex:q[3],explanation:q[4],answer:"Correct answer: "+q[2][q[3]]+"
+Explanation: "+q[4],topic:l.title});added++;}});
  save();renderBank();renderCourses();$("lessonStatus").textContent=added+" CBT questions added to the question bank from "+l.title+".";
 };
 
@@ -653,10 +688,12 @@ function calcRun(){try{let v=calcEvaluate(calcText);calcAns=v;calcOut.textConten
 document.querySelectorAll("[data-calc]").forEach(b=>b.addEventListener("click",()=>{let v=b.dataset.calc;if(v==="±"){calcText=calcText.startsWith("-")?calcText.slice(1):"-("+calcText+")";}else if(v==="^2"){calcText+="^2";}else calcText+=v;calcDisplay();}));
 $("calcAngle").onclick=()=>{calcDegrees=!calcDegrees;calcDisplay();calcStatus.textContent="Angle unit changed. Match your question.";};$("calcShift").onclick=()=>{calcShift=!calcShift;calcStatus.textContent=calcShift?"SHIFT functions: use inverse trig keys.":"SHIFT off.";calcDisplay();};$("calcClear").onclick=()=>{calcText="";calcOut.textContent="0";calcStatus.textContent="Cleared";calcDisplay();};$("calcDelete").onclick=()=>{calcText=calcText.slice(0,-1);calcDisplay();};$("calcEquals").onclick=calcRun;$("calcCopy").onclick=()=>{navigator.clipboard?.writeText(calcOut.textContent).then(()=>calcStatus.textContent="Result copied").catch(()=>calcStatus.textContent="Copy unavailable");};
 document.addEventListener("keydown",e=>{if(!document.querySelector("#scientificCalc:hover"))return;if(/^[0-9.]$/.test(e.key)||"+-*/^()%!".includes(e.key)){calcText+=e.key;calcDisplay();}else if(e.key==="Enter"||e.key==="="){e.preventDefault();calcRun();}else if(e.key==="Backspace"){calcText=calcText.slice(0,-1);calcDisplay();}else if(e.key==="Escape"){$("calcClear").click();}});calcDisplay();
-\n
+
+
 // Front-end motion: reveal sections gently and keep navigation state in sync.
 (()=>{const sections=[...document.querySelectorAll("main section[id]")];sections.forEach((el,i)=>{if(i>0)el.classList.add("reveal-on-scroll")});if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});document.querySelectorAll(".reveal-on-scroll").forEach(el=>io.observe(el));}else document.querySelectorAll(".reveal-on-scroll").forEach(el=>el.classList.add("is-visible"));const links=[...document.querySelectorAll('.app-rail nav a[href^="#"]')];if("IntersectionObserver" in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));}}),{rootMargin:"-20% 0px -65% 0px"});sections.forEach(el=>navIO.observe(el));}links.forEach(a=>a.addEventListener("click",()=>{links.forEach(x=>x.classList.remove("active"));a.classList.add("active")}));})();
-\nasync function init(){
+
+async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
  fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadStudyLessons();await loadBuiltInCatalogue();await renderPdfList();showClock();
 }
