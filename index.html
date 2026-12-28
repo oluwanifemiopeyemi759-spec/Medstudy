@@ -633,7 +633,7 @@ $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs
 
 let studyLessons=[];
 async function loadStudyLessons(){
- try{const r=await fetch("./study-content.json");if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();}
+ try{const r=await fetch("./study-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();}
  catch(e){$("lessonCount").textContent="Unavailable";$("lessonBody").textContent="The lesson library could not load. Check your connection and refresh the app.";}
 }
 function currentLesson(){
