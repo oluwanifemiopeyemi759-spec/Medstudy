@@ -120,6 +120,18 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    <div class="note" id="timerStatus" style="text-align:center;margin-top:9px">Ready when you are.</div>
   </section>
 
+  <section class="card s12" id="dailyLesson">
+   <div class="row"><h2>Daily lesson studio</h2><span class="tag" id="lessonCount">Loading lessons…</span></div>
+   <p class="note">Original topic explanations, key definitions and practice CBT questions. Choose a day and session, study the notes, then add its cards and questions to your saved revision tools.</p>
+   <div class="split">
+    <div><label class="label" for="lessonDay">Study day</label><select class="field" id="lessonDay"></select></div>
+    <div><label class="label" for="lessonSession">Session</label><select class="field" id="lessonSession"><option value="0">Morning session</option><option value="1">Night session</option></select></div>
+   </div>
+   <div id="lessonBody" class="result" style="max-height:none;margin-top:12px">Loading the lesson library…</div>
+   <div class="actions" style="margin-top:10px"><button class="primary" id="lessonAddCards">Add lesson definitions to flashcards</button><button id="lessonAddCBT">Add lesson CBT to question bank</button></div>
+   <div class="note" id="lessonStatus" style="margin-top:8px">Your imported lesson cards and CBT questions are saved on this device.</div>
+  </section>
+
   <section class="card s12" id="courses">
    <div class="row"><h2>Your study courses</h2><span class="note">Practical courses PHY 107, BIO 107 and CHM 107 are excluded.</span></div>
    <div class="course-grid" id="courseGrid"></div>
@@ -313,7 +325,7 @@ function currentStreak(){let n=0;const today=calcDay();let i=today;if(!state.day
 function renderStats(){
  const d=completedDays(),t=completedTasks();$("daysDone").textContent=d+"/35";$("tasksDone").textContent=t+"/70";$("streak").textContent=currentStreak();$("hours").textContent=((state.seconds||0)/3600).toFixed(1)+"h";$("progressBar").style.width=(d/35*100)+"%";$("progressText").textContent=`${d} of 35 days complete • ${Math.round(d/35*100)}% mission progress • ${t} of 70 sessions checked`;
 }
-function setDay(d){selectedDay=Math.max(0,Math.min(34,d));renderDay();}
+function setDay(d){selectedDay=Math.max(0,Math.min(34,d));renderDay();if(typeof renderDailyLesson==="function")renderDailyLesson();}
 function renderDay(){
  $("daySelect").value=String(selectedDay);
  const item=dayData(selectedDay);
@@ -554,9 +566,42 @@ $("exportBtn").onclick=exportBackup;$("backupNow").onclick=exportBackup;
 $("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Restore this backup? Current study data will be replaced."))return;const restored={...blankState(),...incoming};restored.flashcards=Array.isArray(incoming.flashcards)?incoming.flashcards:[];restored.questions=Array.isArray(incoming.questions)?incoming.questions:[];restored.notesByCourse=incoming.notesByCourse&&typeof incoming.notesByCourse==="object"?incoming.notesByCourse:{};if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;restored.days=incoming.days||{};state=restored;save();location.reload();}catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
 $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs.map(f=>({name:f.name,size:f.size,course:f.course||"",textExtracted:!!f.text,pages:f.pages||null}));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-pdf-library-list.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 
+
+let studyLessons=[];
+async function loadStudyLessons(){
+ try{const r=await fetch("./study-content.json");if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();}
+ catch(e){$("lessonCount").textContent="Unavailable";$("lessonBody").textContent="The lesson library could not load. Check your connection and refresh the app.";}
+}
+function currentLesson(){
+ const day=+$("lessonDay").value||0,session=+$("lessonSession").value||0;
+ return studyLessons.find(x=>x.day===day+1&&x.session===session)||null;
+}
+function renderDailyLesson(){
+ if(!$("lessonDay")||!studyLessons.length)return;
+ $("lessonDay").value=String(selectedDay);
+ const lesson=currentLesson();
+ if(!lesson){$("lessonBody").textContent="A full lesson for this session has not been added yet. The lesson library is being expanded across your 35-day timetable. You can still use your uploaded PDF in the Study Assistant.";return;}
+ const defs=lesson.definitions.map(d=>'<li><b>'+escapeHTML(d[0])+':</b> '+escapeHTML(d[1])+'</li>').join("");
+ const points=lesson.points.map(p=>'<li>'+escapeHTML(p)+'</li>').join("");
+ const questions=lesson.questions.map((q,i)=>'<details><summary>CBT '+(i+1)+': '+escapeHTML(q[0])+'</summary><div class="small" style="margin-top:8px">'+q[2].map((o,j)=>'<div>'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</div>').join("")+'<p><b>Answer: '+String.fromCharCode(65+q[3])+'. '+escapeHTML(q[2][q[3]])+'</b></p><p class="note">'+escapeHTML(q[4])+'</p></div></details>').join("");
+ $("lessonBody").innerHTML='<div class="eyebrow">'+escapeHTML(lesson.course)+' • DAY '+lesson.day+'</div><h3 style="font-size:19px;margin:5px 0 8px">'+escapeHTML(lesson.title)+'</h3><p>'+escapeHTML(lesson.overview)+'</p><h3>Key definitions</h3><ul>'+defs+'</ul><h3>Remember these points</h3><ul>'+points+'</ul><h3>Practice CBT</h3>'+questions+'<p class="note">Try each question before opening its answer. These are original practice questions, not claimed past-exam questions.</p>';
+ $("lessonAddCards").disabled=false;$("lessonAddCBT").disabled=false;
+}
+$("lessonDay").onchange=renderDailyLesson;$("lessonSession").onchange=renderDailyLesson;
+$("lessonAddCards").onclick=()=>{
+ const l=currentLesson();if(!l)return;
+ let added=0;l.definitions.forEach(d=>{const front="Define "+d[0]+".";if(!state.flashcards.some(x=>x.front===front&&x.course===l.course)){state.flashcards.push({id:Date.now()+Math.random(),course:l.course,front,back:d[1],topic:l.title,source:"MedStudy original lesson",due:0,interval:0});added++;}});
+ save();renderFlashList();renderCourses();$("lessonStatus").textContent=added+" definition flashcards added from "+l.title+".";
+};
+$("lessonAddCBT").onclick=()=>{
+ const l=currentLesson();if(!l)return;
+ let added=0;l.questions.forEach(q=>{const question=q[0];if(!state.questions.some(x=>x.question===question&&x.course===l.course)){state.questions.push({id:Date.now()+Math.random(),course:l.course,question,options:q[2],correctIndex:q[3],explanation:q[4],answer:"Correct answer: "+q[2][q[3]]+"\nExplanation: "+q[4],topic:l.title});added++;}});
+ save();renderBank();renderCourses();$("lessonStatus").textContent=added+" CBT questions added to the question bank from "+l.title+".";
+};
+
 async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
- fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadBuiltInCatalogue();await renderPdfList();showClock();
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();await loadStudyLessons();await loadBuiltInCatalogue();await renderPdfList();showClock();
 }
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
