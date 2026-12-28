@@ -325,7 +325,7 @@ function currentStreak(){let n=0;const today=calcDay();let i=today;if(!state.day
 function renderStats(){
  const d=completedDays(),t=completedTasks();$("daysDone").textContent=d+"/35";$("tasksDone").textContent=t+"/70";$("streak").textContent=currentStreak();$("hours").textContent=((state.seconds||0)/3600).toFixed(1)+"h";$("progressBar").style.width=(d/35*100)+"%";$("progressText").textContent=`${d} of 35 days complete • ${Math.round(d/35*100)}% mission progress • ${t} of 70 sessions checked`;
 }
-function setDay(d){selectedDay=Math.max(0,Math.min(34,d));renderDay();if(typeof renderDailyLesson==="function")renderDailyLesson();}
+function setDay(d){selectedDay=Math.max(0,Math.min(34,d));renderDay();if($("lessonDay"))$("lessonDay").value=String(selectedDay);if(typeof renderDailyLesson==="function")renderDailyLesson();}
 function renderDay(){
  $("daySelect").value=String(selectedDay);
  const item=dayData(selectedDay);
@@ -578,7 +578,6 @@ function currentLesson(){
 }
 function renderDailyLesson(){
  if(!$("lessonDay")||!studyLessons.length)return;
- $("lessonDay").value=String(selectedDay);
  const lesson=currentLesson();
  if(!lesson){$("lessonBody").textContent="A full lesson for this session has not been added yet. The lesson library is being expanded across your 35-day timetable. You can still use your uploaded PDF in the Study Assistant.";return;}
  const defs=lesson.definitions.map(d=>'<li><b>'+escapeHTML(d[0])+':</b> '+escapeHTML(d[1])+'</li>').join("");
