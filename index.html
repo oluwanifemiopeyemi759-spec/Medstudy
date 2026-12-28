@@ -107,8 +107,34 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .bio-diagram-svg{width:100%;overflow:auto;border:1px solid #234b6e;border-radius:14px;background:radial-gradient(ellipse at center,#102b45,#061322);padding:10px;box-sizing:border-box}.bio-diagram-svg svg{display:block;width:100%;max-height:440px;height:auto;min-width:300px;margin:auto}.bio-diagram-credit{display:inline-block;margin-top:8px;color:#8fcfff;font-size:12px}
 @media(max-width:650px){.cbt-config{padding:14px}.cbt-topbar{top:4px}.cbt-clock strong{font-size:24px}.cbt-option{min-height:52px;padding:13px}.cbt-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
-</head>
-<body>
+<style id="medstudy-splash-style">
+#medstudySplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#123f63 0%,#091d35 38%,#030914 100%);color:#eff9ff;transition:opacity .75s ease,visibility .75s ease}
+#medstudySplash::before,#medstudySplash::after{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border:1px solid #4dbdff20;border-radius:50%;animation:splashRotate 18s linear infinite}
+#medstudySplash::after{width:min(60vw,520px);border-style:dashed;animation-direction:reverse;animation-duration:28s}
+#medstudySplash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-orbit{position:absolute;width: min(72vw,600px);height:min(72vw,600px);border:1px solid #52bfff30;border-radius:50%;animation:splashRotate 14s linear infinite}
+.orbit-two{width:min(48vw,390px);height:min(48vw,390px);border-color:#b4e8ff25;animation-direction:reverse;animation-duration:20s}
+.splash-emblem{position:relative;width:112px;height:112px;border:1px solid #8edaff99;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#1c5684,#071a31);box-shadow:0 0 24px #29aaff55,0 0 80px #168dff30;animation:splashFloat 2.8s ease-in-out infinite}
+.splash-cross{font-size:56px;color:#b9ecff;text-shadow:0 0 24px #57c8ff}
+.splash-pulse{position:absolute;inset:-12px;border:1px solid #5dc7ff70;border-radius:36px;animation:splashPulse 2s ease-out infinite}
+.splash-wordmark{position:relative;margin-top:28px;font-size:clamp(29px,6vw,46px);font-weight:950;letter-spacing:5px;text-shadow:0 0 24px #45baff65}.splash-wordmark b{color:#63caff}
+.splash-kicker{position:relative;margin-top:8px;color:#83c8ef;font-size:10px;letter-spacing:3px;text-align:center}
+.splash-welcome{position:relative;margin-top:34px;color:#d7eafa;font-size:14px;text-align:center;padding:0 20px}.splash-welcome strong{color:#fff}
+.splash-progress{position:relative;width:min(260px,65vw);height:3px;margin-top:25px;border-radius:9px;background:#25435f;overflow:hidden}.splash-progress i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#48baff,#c3efff);box-shadow:0 0 15px #50bdff;animation:splashLoad 2.2s ease-in-out forwards}
+.splash-loading{position:relative;margin-top:10px;color:#91aec8;font-size:11px;letter-spacing:1px}
+#skipSplash{position:relative;margin-top:24px;border:1px solid #58bfff80;border-radius:30px;background:#0e3151;color:#dff5ff;padding:10px 22px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}#skipSplash:hover{background:#14517e;transform:translateY(-2px)}
+@keyframes splashRotate{to{transform:rotate(360deg)}}@keyframes splashFloat{50%{transform:translateY(-9px) scale(1.035)}}@keyframes splashPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#medstudySplash *{animation:none!important}#medstudySplash{transition:none}}
+</style>\n</head>
+<body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
+ <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
+ <div class="splash-emblem"><span class="splash-cross">✚</span><span class="splash-pulse"></span></div>
+ <div class="splash-wordmark">MEDSTUDY <b>V6</b></div>
+ <div class="splash-kicker">YOUR NURSING JOURNEY • YOUR NEXT CHAPTER</div>
+ <div class="splash-welcome">Welcome, <strong>SN Kayode Opeyemi Oluwanifemi</strong></div>
+ <div class="splash-progress"><i></i></div><div class="splash-loading">Preparing your study space…</div>
+ <button id="skipSplash" type="button">Enter MedStudy →</button>
+</div>
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy <b>V6</b></div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
@@ -930,5 +956,7 @@ async function init(){
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
 </script>
-</body>
+<script id="medstudy-splash-script">
+(()=>{const splash=document.getElementById("medstudySplash"),skip=document.getElementById("skipSplash");if(!splash)return;let closed=false;const close=()=>{if(closed)return;closed=true;splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),850);};skip?.addEventListener("click",close);window.addEventListener("load",()=>setTimeout(close,2600),{once:true});setTimeout(close,6500);})();
+</script>\n</body>
 </html>
