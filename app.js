@@ -158,12 +158,13 @@ $("copyStudyPrompt").onclick=async()=>{if(!lastPrompt){$("helperStatus").textCon
 
 async function selectedAiDocument(){const id=$("docSelect").value;if(!id)return null;const doc=await dbGet(id);return doc&&doc.text?doc:null;}
 function makeChatPrompt(action,question,doc){
+ const nl=String.fromCharCode(10);
  const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
- const source=doc?(`\n\nSOURCE PDF: ${doc.name}\n\nSOURCE TEXT (use as primary reference):\n${doc.text.slice(0,14000)}`):"";
- const base=`You are a patient first-year university Nursing Science study tutor. Explain concepts in simple steps, define unfamiliar terms, use accurate examples relevant to Nursing and basic medical sciences, and clearly flag anything not supported by the supplied notes. Do not invent facts. Course: ${course}.`;
- if(action==="tutor")return `${base}\n\nHelp me understand this question. Start with the foundation, explain step by step, then give a short recap and one practice question.\n\nQUESTION: ${question||"Explain the selected study material."}${source}`;
- if(action==="flashcards")return `${base}\n\nCreate ${+$("aiCount").value||10} useful revision flashcards from the supplied topic/source. Return ONLY valid JSON, no Markdown fences, in this exact shape: {"cards":[{"front":"question or term","back":"clear answer and explanation","topic":"topic"}]}. Make the cards accurate and non-duplicative.\n\nTOPIC/REQUEST: ${question||"Create cards covering the selected PDF."}${source}`;
- return `${base}\n\nCreate ${+$("aiCount").value||10} university-level multiple-choice practice questions. Each must have exactly four options and one correct answer. Return ONLY valid JSON, no Markdown fences, in this exact shape: {"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"...","topic":"..."}]}. correctIndex must be 0, 1, 2 or 3.\n\nTOPIC/REQUEST: ${question||"Create questions covering the selected PDF."}${source}`;
+ const source=doc?nl+nl+"SOURCE PDF: "+doc.name+nl+nl+"SOURCE TEXT (use as primary reference):"+nl+doc.text.slice(0,14000):"";
+ const base="You are a patient first-year university Nursing Science study tutor. Explain concepts in simple steps, define unfamiliar terms, use accurate examples relevant to Nursing and basic medical sciences, and clearly flag anything not supported by the supplied notes. Do not invent facts. Course: "+course+".";
+ if(action==="tutor")return base+nl+nl+"Help me understand this question. Start with the foundation, explain step by step, then give a short recap and one practice question."+nl+nl+"QUESTION: "+(question||"Explain the selected study material.")+source;
+ if(action==="flashcards")return base+nl+nl+"Create "+(+$("aiCount").value||10)+" useful revision flashcards from the supplied topic/source. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"cards":[{"front":"question or term","back":"clear answer and explanation","topic":"topic"}]}'+". Make the cards accurate and non-duplicative."+nl+nl+"TOPIC/REQUEST: "+(question||"Create cards covering the selected PDF.")+source;
+ return base+nl+nl+"Create "+(+$("aiCount").value||10)+" university-level multiple-choice practice questions. Each must have exactly four options and one correct answer. Return ONLY valid JSON, no Markdown fences, in this exact shape: "+'{"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"...","topic":"..."}]}'+". correctIndex must be 0, 1, 2 or 3."+nl+nl+"TOPIC/REQUEST: "+(question||"Create questions covering the selected PDF.")+source;
 }
 async function prepareForChatGPT(action){
  const chatTab=window.open("https://chatgpt.com/","_blank");
@@ -189,7 +190,7 @@ $("copyStudyPrompt").onclick=async()=>{
 $("importChatResponse").onclick=()=>{
  const raw=$("chatResponse").value.trim();if(!raw){$("chatImportStatus").textContent="Paste ChatGPT's JSON response first.";return;}
  try{
-  const cleaned=raw.replace(/^`{3}(?:json)?\s*/i,"").replace(/`{3}$/,"").trim();
+  const cleaned=raw.replace(/^`{3}(?:json)?/i,"").replace(/`{3}$/,"").trim();
   const first=cleaned.indexOf("{"),last=cleaned.lastIndexOf("}");
   const parsed=JSON.parse(first>=0?cleaned.slice(first,last+1):cleaned);
   const kind=$("chatImportType").value;
@@ -202,7 +203,7 @@ $("importChatResponse").onclick=()=>{
   }else{
    const qs=Array.isArray(parsed.questions)?parsed.questions:[];
    const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"Nursing Science";
-   let added=0;qs.forEach(q=>{if(q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4){state.questions.push({id:Date.now()+Math.random(),course,question:String(q.question),options:q.options.map(String),correctIndex:q.correctIndex,explanation:String(q.explanation||""),answer:"Correct answer: "+q.options[q.correctIndex]+"\nExplanation: "+(q.explanation||""),topic:q.topic||"ChatGPT generated"});added++;}});
+   let added=0;qs.forEach(q=>{if(q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4){state.questions.push({id:Date.now()+Math.random(),course,question:String(q.question),options:q.options.map(String),correctIndex:q.correctIndex,explanation:String(q.explanation||""),answer:"Correct answer: "+q.options[q.correctIndex]+String.fromCharCode(10)+"Explanation: "+(q.explanation||""),topic:q.topic||"ChatGPT generated"});added++;}});
    if(!added)throw new Error("No valid questions found. Ensure each question has four options and correctIndex 0–3.");
    save();renderBank();renderCourses();$("chatImportStatus").textContent=added+" CBT questions imported and saved on this device.";
   }
