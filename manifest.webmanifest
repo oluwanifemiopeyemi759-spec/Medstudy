@@ -1,7 +1,7 @@
 {
-  "name": "MedStudy \u2014 Premium Nursing Study Centre",
+  "name": "MedStudy",
   "short_name": "MedStudy",
-  "description": "A local-first Nursing study workspace with a 35-day mission, PDF library, revision tools and AI tutor.",
+  "description": "A focused Nursing Science study and revision workspace.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
