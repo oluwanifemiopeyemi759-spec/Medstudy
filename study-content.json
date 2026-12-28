@@ -3429,6 +3429,1226 @@
           "Gamma rays are high-energy electromagnetic radiation."
         ]
       ]
+    },
+    {
+      "day": 22,
+      "session": 0,
+      "course": "PHY 101",
+      "title": "Space, time and Galilean invariance",
+      "overview": "Classical mechanics describes measurements of space and time in inertial frames. Galilean transformations relate coordinates measured by observers moving at constant relative velocity.",
+      "definitions": [
+        [
+          "Reference frame",
+          "A coordinate system and clock arrangement used to describe an object's position and motion."
+        ],
+        [
+          "Inertial frame",
+          "A reference frame in which Newton's first law holds."
+        ],
+        [
+          "Galilean transformation",
+          "Classical relations connecting position and time coordinates between inertial frames moving at constant relative velocity."
+        ],
+        [
+          "Galilean invariance",
+          "The form of classical mechanical laws remains unchanged under Galilean transformations."
+        ],
+        [
+          "Relative velocity",
+          "Velocity of one object as measured from another reference frame."
+        ]
+      ],
+      "points": [
+        "For frames with relative speed v along x: x′=x−vt; y′=y; z′=z; t′=t.",
+        "Classical mechanics treats time as universal and the same in all inertial frames.",
+        "Velocities transform by addition/subtraction of frame velocity; accelerations are the same in Galilean frames moving at constant relative velocity.",
+        "The Galilean model is a good approximation at speeds much smaller than the speed of light."
+      ],
+      "workedExamples": [
+        [
+          "Position transformation",
+          "If x=100 m and the observer's frame moves at 10 m/s for 2 s, x′=100−(10×2)=80 m."
+        ],
+        [
+          "Relative velocity",
+          "A walks forward at 2 m/s inside a train moving at 20 m/s. Ground-frame velocity=20+2=22 m/s (same direction)."
+        ]
+      ],
+      "trickyParts": [
+        "Galilean transformation uses t′=t; time dilation belongs to special relativity, not Galilean mechanics.",
+        "Relative velocity depends on the observer; do not treat every measured velocity as absolute.",
+        "Use a consistent sign for the direction of frame motion."
+      ],
+      "questions": [
+        [
+          "In Galilean mechanics, time between inertial frames is treated as",
+          "the same",
+          [
+            "different for every observer",
+            "the same",
+            "always zero",
+            "dependent on mass"
+          ],
+          1,
+          "Classical Galilean transformation assumes universal time."
+        ],
+        [
+          "If a train moves at 20 m/s and a person walks forward at 2 m/s relative to it, ground speed is",
+          "22 m/s",
+          [
+            "18 m/s",
+            "20 m/s",
+            "22 m/s",
+            "40 m/s"
+          ],
+          2,
+          "For same direction, add velocities: 20+2=22 m/s."
+        ],
+        [
+          "Galilean transformations apply directly to",
+          "classical inertial frames",
+          [
+            "classical inertial frames",
+            "only accelerating frames",
+            "only rotating frames",
+            "only objects at rest"
+          ],
+          0,
+          "They relate inertial frames with constant relative velocity."
+        ]
+      ]
+    },
+    {
+      "day": 22,
+      "session": 1,
+      "course": "CHM 101",
+      "title": "Colligative properties of solutions",
+      "overview": "Colligative properties depend mainly on the number of dissolved particles relative to solvent, not their chemical identity. Study vapour-pressure lowering, boiling-point elevation, freezing-point depression and osmotic pressure.",
+      "definitions": [
+        [
+          "Colligative property",
+          "A solution property depending on the number of dissolved solute particles."
+        ],
+        [
+          "Molality (m)",
+          "Moles of solute per kilogram of solvent."
+        ],
+        [
+          "Boiling-point elevation",
+          "Increase in boiling point caused by a non-volatile solute."
+        ],
+        [
+          "Freezing-point depression",
+          "Decrease in freezing point caused by dissolved solute."
+        ],
+        [
+          "Osmotic pressure",
+          "Pressure required to stop net solvent flow through a semipermeable membrane."
+        ]
+      ],
+      "points": [
+        "For dilute solutions: ΔTb=iKb m and ΔTf=iKf m.",
+        "The van't Hoff factor i accounts approximately for the number of particles produced per formula unit in solution.",
+        "Osmotic pressure: π=iMRT, with consistent units and absolute temperature.",
+        "A non-volatile solute lowers the solvent's vapour pressure.",
+        "Molality uses kilograms of solvent, not litres of solution."
+      ],
+      "workedExamples": [
+        [
+          "Freezing-point depression",
+          "For a non-electrolyte with Kf=1.86 °C kg mol⁻¹ and m=0.50 mol kg⁻¹: ΔTf=1×1.86×0.50=0.93°C."
+        ],
+        [
+          "Boiling-point elevation",
+          "If Kb=0.512 °C kg mol⁻¹ and m=0.25 mol kg⁻¹ for a non-electrolyte, ΔTb=0.128°C."
+        ]
+      ],
+      "trickyParts": [
+        "Do not use molarity where the formula specifically requires molality.",
+        "For ionic solutes, particle number may be greater than one; include i when the problem requires it.",
+        "A temperature difference in °C has the same numerical size as a temperature difference in K."
+      ],
+      "questions": [
+        [
+          "Colligative properties depend mainly on",
+          "number of dissolved particles",
+          [
+            "solute colour",
+            "number of dissolved particles",
+            "solute smell",
+            "container shape"
+          ],
+          1,
+          "They depend on particle concentration, not identity."
+        ],
+        [
+          "Molality is moles of solute per",
+          "kilogram of solvent",
+          [
+            "litre of solution",
+            "kilogram of solvent",
+            "kilogram of solution",
+            "litre of solvent"
+          ],
+          1,
+          "Molality uses kg of solvent."
+        ],
+        [
+          "For a non-electrolyte, Kf=2.0 °C kg mol⁻¹ and m=0.5 mol kg⁻¹. ΔTf is",
+          "1.0°C",
+          [
+            "0.25°C",
+            "0.5°C",
+            "1.0°C",
+            "4.0°C"
+          ],
+          2,
+          "ΔTf=Kf m=2.0×0.5=1.0°C."
+        ]
+      ]
+    },
+    {
+      "day": 23,
+      "session": 0,
+      "course": "CHM 101",
+      "title": "Oxidation-reduction reactions",
+      "overview": "Redox reactions involve electron transfer and changes in oxidation numbers. Learn oxidation-state rules, identify oxidising and reducing agents, and balance simple redox equations.",
+      "definitions": [
+        [
+          "Oxidation",
+          "Loss of electrons or increase in oxidation number."
+        ],
+        [
+          "Reduction",
+          "Gain of electrons or decrease in oxidation number."
+        ],
+        [
+          "Oxidising agent",
+          "Species that causes oxidation by accepting electrons; it is itself reduced."
+        ],
+        [
+          "Reducing agent",
+          "Species that causes reduction by donating electrons; it is itself oxidised."
+        ],
+        [
+          "Oxidation number",
+          "A bookkeeping charge assigned to an atom using agreed rules."
+        ]
+      ],
+      "points": [
+        "Free elements have oxidation number zero; monatomic ions have oxidation number equal to their charge.",
+        "Oxygen is usually −2; hydrogen is usually +1 with non-metals and −1 in metal hydrides.",
+        "The sum of oxidation numbers equals the total charge of the species.",
+        "Oxidation and reduction occur together; electrons lost equal electrons gained in a balanced redox process.",
+        "Identify the species whose oxidation number increases and decreases."
+      ],
+      "workedExamples": [
+        [
+          "Oxidation number of S in H₂SO₄",
+          "2(+1)+S+4(−2)=0; 2+S−8=0; S=+6."
+        ],
+        [
+          "Identify agents: Zn+Cu²⁺→Zn²⁺+Cu",
+          "Zn: 0→+2, oxidised, so Zn is reducing agent. Cu²⁺: +2→0, reduced, so Cu²⁺ is oxidising agent."
+        ]
+      ],
+      "trickyParts": [
+        "An oxidising agent is itself reduced; a reducing agent is itself oxidised.",
+        "Oxidation number is a bookkeeping tool and may not equal a real ionic charge in covalent compounds.",
+        "Do not say oxidation always means reaction with oxygen; electron loss is the broader definition."
+      ],
+      "questions": [
+        [
+          "Oxidation is",
+          "loss of electrons",
+          [
+            "gain of electrons",
+            "loss of electrons",
+            "gain of neutrons",
+            "loss of protons"
+          ],
+          1,
+          "Oxidation is electron loss or oxidation-number increase."
+        ],
+        [
+          "In Zn+Cu²⁺→Zn²⁺+Cu, the reducing agent is",
+          "Zn",
+          [
+            "Cu²⁺",
+            "Zn",
+            "Cu",
+            "Zn²⁺"
+          ],
+          1,
+          "Zn loses electrons and reduces Cu²⁺."
+        ],
+        [
+          "The oxidation number of sulfur in H₂SO₄ is",
+          "+6",
+          [
+            "−2",
+            "+2",
+            "+4",
+            "+6"
+          ],
+          3,
+          "2(+1)+S+4(−2)=0, so S=+6."
+        ]
+      ]
+    },
+    {
+      "day": 23,
+      "session": 1,
+      "course": "BIO 101",
+      "title": "Revision: diversity, cytology and reproduction",
+      "overview": "This integrated review connects classification, cell structure and reproduction. Practise distinguishing classification levels, cell types, organelle functions and reproductive processes.",
+      "definitions": [
+        [
+          "Taxonomy",
+          "The science of naming, describing and classifying organisms."
+        ],
+        [
+          "Binomial nomenclature",
+          "A two-part scientific naming system consisting of genus and specific epithet."
+        ],
+        [
+          "Prokaryote",
+          "An organism whose cells lack a membrane-bound nucleus."
+        ],
+        [
+          "Eukaryote",
+          "An organism whose cells contain a membrane-bound nucleus."
+        ],
+        [
+          "Mitosis",
+          "Nuclear division that typically produces two genetically similar daughter nuclei."
+        ],
+        [
+          "Meiosis",
+          "A specialised cell division that reduces chromosome number and contributes to genetic variation."
+        ]
+      ],
+      "points": [
+        "Taxonomic hierarchy commonly proceeds domain, kingdom, phylum, class, order, family, genus, species.",
+        "Scientific names are usually italicised; genus begins with a capital letter and specific epithet with a lowercase letter.",
+        "Plant cells commonly have cellulose walls, chloroplasts in photosynthetic tissues and a large central vacuole.",
+        "Mitosis supports growth and repair; meiosis contributes to gamete formation in many sexually reproducing organisms.",
+        "Fertilisation is gamete fusion; pollination is pollen transfer."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "Do not confuse prokaryotic cells with unicellular organisms: some eukaryotes are also unicellular.",
+        "Mitosis and meiosis differ in chromosome behaviour and outcome; meiosis includes two divisions.",
+        "Pollination occurs in flowering plants; it is not the general term for animal fertilisation."
+      ],
+      "questions": [
+        [
+          "The most specific major taxonomic rank listed is",
+          "species",
+          [
+            "kingdom",
+            "class",
+            "genus",
+            "species"
+          ],
+          3,
+          "Species is more specific than genus, family, order, class or kingdom."
+        ],
+        [
+          "Which organelle is the main site of protein synthesis?",
+          "ribosome",
+          [
+            "ribosome",
+            "mitochondrion",
+            "vacuole",
+            "chloroplast"
+          ],
+          0,
+          "Ribosomes assemble proteins."
+        ],
+        [
+          "The transfer of pollen from anther to stigma is",
+          "pollination",
+          [
+            "fertilisation",
+            "pollination",
+            "germination",
+            "meiosis"
+          ],
+          1,
+          "That transfer is pollination."
+        ]
+      ]
+    },
+    {
+      "day": 24,
+      "session": 0,
+      "course": "PHY 101",
+      "title": "Special relativity: simultaneity, time interval and length",
+      "overview": "Special relativity describes measurements of space and time for observers in relative motion at speeds where classical mechanics is insufficient. Understand the postulates and basic time-dilation and length-contraction relations.",
+      "definitions": [
+        [
+          "Special relativity",
+          "Einstein's theory describing space and time in inertial frames, based on the relativity principle and invariant speed of light."
+        ],
+        [
+          "Proper time",
+          "The time interval measured in the frame where the two events occur at the same place."
+        ],
+        [
+          "Time dilation",
+          "The moving clock interval measured by an observer is longer than the proper time."
+        ],
+        [
+          "Proper length",
+          "Length measured in the rest frame of the object."
+        ],
+        [
+          "Length contraction",
+          "Length measured along the direction of motion is shorter than proper length for a moving object."
+        ]
+      ],
+      "points": [
+        "Lorentz factor γ=1/√(1−v²/c²).",
+        "Time dilation: Δt=γΔt₀, where Δt₀ is proper time.",
+        "Length contraction: L=L₀/γ, where L₀ is proper length.",
+        "Relativity of simultaneity means events simultaneous in one inertial frame need not be simultaneous in another.",
+        "At v much smaller than c, γ is close to 1 and relativistic effects are tiny."
+      ],
+      "workedExamples": [
+        [
+          "Calculate γ at v=0.6c",
+          "γ=1/√(1−0.36)=1/√0.64=1/0.8=1.25."
+        ],
+        [
+          "Time dilation",
+          "If proper time is 4 s and γ=1.25, observed interval Δt=1.25×4=5 s."
+        ],
+        [
+          "Length contraction",
+          "If proper length is 10 m and γ=2, moving length L=10/2=5 m."
+        ]
+      ],
+      "trickyParts": [
+        "Use Δt₀ for proper time; it is not automatically the time measured by the moving observer.",
+        "Length contraction applies along the direction of relative motion, not perpendicular dimensions.",
+        "Do not use Galilean transformations for relativistic speeds."
+      ],
+      "questions": [
+        [
+          "The Lorentz factor at v=0 is",
+          "1",
+          [
+            "0",
+            "1",
+            "infinite",
+            "−1"
+          ],
+          1,
+          "γ=1/√(1−0)=1."
+        ],
+        [
+          "If γ=2 and proper time is 3 s, the dilated interval is",
+          "6 s",
+          [
+            "1.5 s",
+            "3 s",
+            "5 s",
+            "6 s"
+          ],
+          3,
+          "Δt=γΔt₀=2×3=6 s."
+        ],
+        [
+          "Length contraction occurs along",
+          "the direction of relative motion",
+          [
+            "all directions equally",
+            "the direction of relative motion",
+            "only the vertical axis",
+            "no direction"
+          ],
+          1,
+          "The contraction is along the motion direction."
+        ]
+      ]
+    },
+    {
+      "day": 24,
+      "session": 1,
+      "course": "MTH 101",
+      "title": "Revision: sets, real numbers, induction and sequences",
+      "overview": "This review consolidates foundational MTH 101 methods. Focus on notation, valid proof structure, interval and set operations, and choosing the correct sequence formula.",
+      "definitions": [
+        [
+          "Subset",
+          "A set A is a subset of B if every element of A is also in B."
+        ],
+        [
+          "Union",
+          "A∪B contains elements in A or B or both."
+        ],
+        [
+          "Intersection",
+          "A∩B contains elements common to A and B."
+        ],
+        [
+          "Real number",
+          "A number on the real number line, including rational and irrational numbers."
+        ],
+        [
+          "Inductive hypothesis",
+          "The assumption that P(k) holds for an arbitrary integer k in an induction proof."
+        ]
+      ],
+      "points": [
+        "For finite sets, n(A∪B)=n(A)+n(B)−n(A∩B).",
+        "A real number may be rational or irrational; every integer is rational but not every rational is an integer.",
+        "Induction needs a base case and a valid step from P(k) to P(k+1).",
+        "Arithmetic sequences use a common difference; geometric sequences use a common ratio.",
+        "For interval notation, round brackets exclude endpoints and square brackets include endpoints."
+      ],
+      "workedExamples": [
+        [
+          "Set counting",
+          "If n(A)=20, n(B)=15 and n(A∩B)=5, n(A∪B)=20+15−5=30."
+        ],
+        [
+          "Induction outline",
+          "To prove 1+2+...+n=n(n+1)/2: check n=1; assume sum to k is k(k+1)/2; add k+1 and simplify to (k+1)(k+2)/2."
+        ]
+      ],
+      "trickyParts": [
+        "Subtract the intersection once when using the two-set union formula.",
+        "A decimal that terminates or repeats is rational; a non-repeating, non-terminating decimal is irrational.",
+        "In induction, assume P(k), not P(k+1); the goal is to derive P(k+1)."
+      ],
+      "questions": [
+        [
+          "If n(A)=12, n(B)=10 and n(A∩B)=4, n(A∪B) is",
+          "18",
+          [
+            "18",
+            "22",
+            "26",
+            "30"
+          ],
+          0,
+          "12+10−4=18."
+        ],
+        [
+          "Which number is irrational?",
+          "√2",
+          [
+            "0.25",
+            "3/4",
+            "√2",
+            "0.333..."
+          ],
+          2,
+          "√2 cannot be expressed as a ratio of integers."
+        ],
+        [
+          "The inductive step proves",
+          "P(k) implies P(k+1)",
+          [
+            "P(1) only",
+            "P(k) implies P(k+1)",
+            "P(k+1) implies P(1) only",
+            "the statement for real x"
+          ],
+          1,
+          "That implication links the base case to all later natural numbers."
+        ]
+      ]
+    },
+    {
+      "day": 25,
+      "session": 0,
+      "course": "GST 101",
+      "title": "Concord, question tags and vocabulary development",
+      "overview": "Concord is grammatical agreement between sentence elements. Question tags check or confirm information, while vocabulary development improves accurate word choice and usage.",
+      "definitions": [
+        [
+          "Concord",
+          "Agreement between grammatical elements, such as subject and verb."
+        ],
+        [
+          "Subject–verb agreement",
+          "The verb form must agree with the subject in person and number."
+        ],
+        [
+          "Question tag",
+          "A short question added to a statement to seek confirmation or response."
+        ],
+        [
+          "Synonym",
+          "A word with the same or similar meaning to another word."
+        ],
+        [
+          "Antonym",
+          "A word with an opposite meaning."
+        ],
+        [
+          "Context clue",
+          "Information in surrounding text that helps infer a word's meaning."
+        ]
+      ],
+      "points": [
+        "Singular subjects generally take singular verbs in the present simple; plural subjects take plural verbs.",
+        "With 'neither...nor' and 'either...or', agreement commonly follows the nearer subject in standard exam conventions.",
+        "Positive statements usually take negative tags; negative statements usually take positive tags.",
+        "Use the auxiliary in the statement in the tag; if there is no auxiliary in simple present/past, use do/does/did.",
+        "Collect vocabulary with meaning, pronunciation, part of speech and an example sentence."
+      ],
+      "workedExamples": [
+        [
+          "Question tag",
+          "She has finished, hasn't she? The statement is positive and uses has, so the tag is negative with has."
+        ],
+        [
+          "Concord",
+          "The list of items is on the desk. The head subject is 'list' (singular), not 'items'."
+        ]
+      ],
+      "trickyParts": [
+        "In 'The quality of the books is...', the subject head is quality, not books.",
+        "'I am' commonly takes the tag 'aren't I?' in standard usage.",
+        "Do not select a tag based only on the nearest noun; identify the actual subject and auxiliary."
+      ],
+      "questions": [
+        [
+          "The list of names ___ on the table.",
+          "is",
+          [
+            "are",
+            "is",
+            "were",
+            "have"
+          ],
+          1,
+          "The head subject 'list' is singular."
+        ],
+        [
+          "You are coming, ___?",
+          "aren't you",
+          [
+            "are you",
+            "aren't you",
+            "don't you",
+            "isn't it"
+          ],
+          1,
+          "A positive statement takes a negative tag with the same auxiliary."
+        ],
+        [
+          "A word opposite in meaning to 'scarce' is",
+          "abundant",
+          [
+            "rare",
+            "limited",
+            "abundant",
+            "few"
+          ],
+          2,
+          "Abundant means plentiful."
+        ]
+      ]
+    },
+    {
+      "day": 25,
+      "session": 1,
+      "course": "CSC 101",
+      "title": "Operating systems: command-line and graphical interfaces",
+      "overview": "An operating system manages computer hardware and software resources and provides services for applications. Compare command-line and graphical user interfaces and learn basic file-management concepts.",
+      "definitions": [
+        [
+          "Operating system",
+          "System software that manages hardware resources and provides services for application programs."
+        ],
+        [
+          "CLI",
+          "Command-line interface where users interact by entering text commands."
+        ],
+        [
+          "GUI",
+          "Graphical user interface using visual elements such as windows, icons, menus and pointers."
+        ],
+        [
+          "File system",
+          "The method an operating system uses to organise and store files and directories."
+        ],
+        [
+          "Process",
+          "A program in execution."
+        ]
+      ],
+      "points": [
+        "Core OS functions include process, memory, file, device and security management.",
+        "CLI can be efficient for repeated tasks and automation; commands must be entered accurately.",
+        "GUI is visual and often easier for beginners, but may use more system resources.",
+        "A directory/folder organises files; a file extension often indicates format but does not guarantee safety.",
+        "Keep backups and use appropriate permissions to protect data."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "A GUI is not the operating system itself; it is an interface provided by the OS.",
+        "Deleting a shortcut does not necessarily delete the original file.",
+        "Multitasking means managing multiple processes, not necessarily executing all instructions at the exact same instant."
+      ],
+      "questions": [
+        [
+          "Which is an example of an operating system?",
+          "Windows",
+          [
+            "Windows",
+            "Microsoft Word",
+            "Google Chrome",
+            "PowerPoint"
+          ],
+          0,
+          "Windows is system software."
+        ],
+        [
+          "A CLI primarily accepts",
+          "typed commands",
+          [
+            "typed commands",
+            "touch gestures only",
+            "printed pages",
+            "voice only"
+          ],
+          0,
+          "A command-line interface uses text commands."
+        ],
+        [
+          "The operating system is responsible for",
+          "managing memory and devices",
+          [
+            "managing memory and devices",
+            "writing every document",
+            "manufacturing the CPU",
+            "creating electricity"
+          ],
+          0,
+          "Resource management is a core OS function."
+        ]
+      ]
+    },
+    {
+      "day": 26,
+      "session": 0,
+      "course": "GST 103",
+      "title": "Library software, databases and sources of information",
+      "overview": "Libraries use digital tools to catalogue collections, manage circulation and provide access to electronic resources. Learn database searching and evaluate information sources critically.",
+      "definitions": [
+        [
+          "Database",
+          "An organised collection of data that can be stored, searched and retrieved."
+        ],
+        [
+          "Library management system",
+          "Software supporting library functions such as cataloguing, circulation and user records."
+        ],
+        [
+          "Repository",
+          "A digital collection that stores and provides access to scholarly or institutional materials."
+        ],
+        [
+          "Primary source",
+          "Original or first-hand material created close to the event or research being studied."
+        ],
+        [
+          "Secondary source",
+          "A source that analyses, interprets or discusses primary sources."
+        ],
+        [
+          "Boolean operator",
+          "A search operator such as AND, OR or NOT used to combine or exclude search concepts."
+        ]
+      ],
+      "points": [
+        "Use AND to narrow by requiring both terms; OR broadens by accepting either; NOT excludes a term.",
+        "Search exact phrases with quotation marks where supported; use synonyms and filters to refine results.",
+        "Evaluate authority, accuracy, currency, relevance and purpose before relying on a source.",
+        "Databases index structured records; a repository may provide full-text documents.",
+        "Respect copyright, licensing and database access conditions."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "A search engine and a scholarly database are not identical; databases may apply subject indexing and controlled access.",
+        "A primary source is not automatically accurate or unbiased; evaluate it in context.",
+        "Use OR between synonyms and AND between different concepts."
+      ],
+      "questions": [
+        [
+          "Which Boolean operator usually narrows a search by requiring both terms?",
+          "AND",
+          [
+            "OR",
+            "AND",
+            "NOT",
+            "NEAR only"
+          ],
+          1,
+          "AND requires both concepts to be present."
+        ],
+        [
+          "An original research article reporting new findings is usually a",
+          "primary source",
+          [
+            "primary source",
+            "secondary source",
+            "dictionary",
+            "directory"
+          ],
+          0,
+          "It reports original research."
+        ],
+        [
+          "A digital institutional collection of theses and research outputs is a",
+          "repository",
+          [
+            "repository",
+            "thesaurus",
+            "call number",
+            "circulation desk"
+          ],
+          0,
+          "Repositories store and provide access to institutional works."
+        ]
+      ]
+    },
+    {
+      "day": 26,
+      "session": 1,
+      "course": "ENT 101",
+      "title": "Entrepreneurship: review of lecture concepts and class examples",
+      "overview": "This guided review consolidates opportunity recognition, customers, value creation, business planning and responsible risk management. Match the lecturer's examples and definitions to these core principles.",
+      "definitions": [
+        [
+          "Entrepreneur",
+          "A person who identifies an opportunity and organises resources to create value."
+        ],
+        [
+          "Social entrepreneurship",
+          "Entrepreneurial activity that prioritises addressing a social or environmental problem while maintaining a viable operation."
+        ],
+        [
+          "Market research",
+          "Systematic collection and analysis of information about customers, competitors and market conditions."
+        ],
+        [
+          "Value proposition",
+          "A clear explanation of the benefit a product or service offers to a target customer."
+        ],
+        [
+          "Business plan",
+          "A document describing the venture, market, operations, resources, risks and financial expectations."
+        ]
+      ],
+      "points": [
+        "Start with a real customer problem rather than assuming every idea is a viable opportunity.",
+        "A business plan commonly includes executive summary, product/service, market analysis, operations, management and financial plan.",
+        "Revenue is money earned from sales; profit is revenue minus costs.",
+        "Social enterprises measure social impact as well as financial sustainability.",
+        "Use class examples to identify the customer, problem, proposed solution, resources and risks."
+      ],
+      "workedExamples": [
+        [
+          "Simple profit calculation",
+          "If sales revenue is ₦50,000 and total costs are ₦32,000, profit=₦50,000−₦32,000=₦18,000."
+        ]
+      ],
+      "trickyParts": [
+        "Revenue is not profit; costs must be deducted.",
+        "A social enterprise is not simply a charity; it uses entrepreneurial methods to address a social need.",
+        "An idea becomes an opportunity only when there is a feasible way to create value."
+      ],
+      "questions": [
+        [
+          "Profit is calculated as",
+          "revenue minus costs",
+          [
+            "costs minus revenue",
+            "revenue minus costs",
+            "revenue plus costs",
+            "assets minus sales only"
+          ],
+          1,
+          "Profit equals revenue less total costs."
+        ],
+        [
+          "Social entrepreneurship focuses primarily on",
+          "solving social or environmental problems through viable ventures",
+          [
+            "solving social or environmental problems through viable ventures",
+            "avoiding all planning",
+            "maximising waste",
+            "selling only luxury goods"
+          ],
+          0,
+          "It applies entrepreneurship to a social mission."
+        ],
+        [
+          "Market research helps an entrepreneur understand",
+          "customers and competitors",
+          [
+            "customers and competitors",
+            "only the business owner's wishes",
+            "the weather alone",
+            "the colour of money"
+          ],
+          0,
+          "Market research investigates customers, demand and competition."
+        ]
+      ]
+    },
+    {
+      "day": 27,
+      "session": 0,
+      "course": "CSC 101",
+      "title": "MS Word, spreadsheets, PowerPoint and graphic design",
+      "overview": "Productivity software supports document creation, data analysis, presentations and visual communication. Learn the purpose of each application and common features.",
+      "definitions": [
+        [
+          "Word processor",
+          "Software for creating, editing and formatting text documents."
+        ],
+        [
+          "Spreadsheet",
+          "Software that organises data in cells and supports formulas, functions and charts."
+        ],
+        [
+          "Presentation software",
+          "Software for creating slide-based visual presentations."
+        ],
+        [
+          "Cell reference",
+          "An address identifying a spreadsheet cell, such as A1."
+        ],
+        [
+          "Formula",
+          "An expression entered into a spreadsheet to calculate a result."
+        ],
+        [
+          "Graphic design",
+          "Visual communication using text, images, layout and colour."
+        ]
+      ],
+      "points": [
+        "Word processing features include styles, page layout, spell-check, tables and references.",
+        "Spreadsheet formulas commonly begin with =; functions include SUM, AVERAGE, MIN and MAX.",
+        "A relative cell reference changes when copied; an absolute reference such as $A$1 remains fixed.",
+        "Presentation slides should support the speaker with concise content and readable visuals.",
+        "Use consistent alignment, contrast and hierarchy in graphic design."
+      ],
+      "workedExamples": [
+        [
+          "Spreadsheet formula",
+          "If B2:B5 contain 4, 6, 8 and 10, =SUM(B2:B5) returns 28; =AVERAGE(B2:B5) returns 7."
+        ]
+      ],
+      "trickyParts": [
+        "A spreadsheet cell is identified by column letter then row number, e.g. B3.",
+        "The formula bar displays a cell's content; it is not the same as the cell address box.",
+        "More text and animation do not automatically make a presentation more effective."
+      ],
+      "questions": [
+        [
+          "Which application is best suited to calculations in rows and columns?",
+          "Spreadsheet",
+          [
+            "Word processor",
+            "Spreadsheet",
+            "Presentation software",
+            "Paint only"
+          ],
+          1,
+          "Spreadsheets support formulas and tabular data."
+        ],
+        [
+          "An absolute spreadsheet reference is",
+          "$A$1",
+          [
+            "A1",
+            "$A$1",
+            "A$",
+            "1A"
+          ],
+          1,
+          "Dollar signs lock the column and row."
+        ],
+        [
+          "A presentation slide should generally",
+          "support key points with clear visuals",
+          [
+            "contain every word of the speech",
+            "support key points with clear visuals",
+            "use many unrelated fonts",
+            "avoid headings"
+          ],
+          1,
+          "Slides should support rather than replace the presenter."
+        ]
+      ]
+    },
+    {
+      "day": 27,
+      "session": 1,
+      "course": "PHY 101",
+      "title": "Universal gravitation, work and energy",
+      "overview": "Newton's law of universal gravitation describes attraction between masses. Work and energy connect forces with displacement and motion; practise formula selection and unit consistency.",
+      "definitions": [
+        [
+          "Gravitational force",
+          "Attractive force between masses, proportional to the product of masses and inversely proportional to the square of their separation."
+        ],
+        [
+          "Gravitational field strength",
+          "Force per unit mass at a point, g=F/m."
+        ],
+        [
+          "Work",
+          "Energy transferred when a force causes displacement; W=Fs cosθ for constant force."
+        ],
+        [
+          "Power",
+          "Rate of doing work or transferring energy, P=W/t."
+        ],
+        [
+          "Potential energy",
+          "Energy associated with position or configuration; near Earth's surface, gravitational PE=mgh."
+        ]
+      ],
+      "points": [
+        "Universal gravitation: F=Gm₁m₂/r²; r is centre-to-centre separation.",
+        "Near Earth's surface, weight W=mg and gravitational potential energy change ΔPE=mgΔh.",
+        "Work is zero if force is perpendicular to displacement; work is negative if force opposes displacement.",
+        "Kinetic energy KE=½mv²; work-energy theorem: net work=change in KE.",
+        "Power P=W/t and also P=Fv for constant force parallel to velocity."
+      ],
+      "workedExamples": [
+        [
+          "Gravitational force",
+          "For m₁=2 kg, m₂=3 kg, r=2 m and G=6.67×10⁻¹¹, F=G(6)/(4)=1.00×10⁻¹⁰ N approximately."
+        ],
+        [
+          "Work",
+          "A 10 N force moves an object 3 m in the force direction: W=Fs cos0°=10×3×1=30 J."
+        ],
+        [
+          "Potential energy",
+          "A 2 kg object is raised 5 m; using g=9.8 m/s², ΔPE=mgh=2×9.8×5=98 J."
+        ]
+      ],
+      "trickyParts": [
+        "Use centre-to-centre distance in the gravitation formula, not surface gap.",
+        "The angle in W=Fs cosθ is between force and displacement.",
+        "Do not confuse mass (kg) with weight (N); weight depends on gravitational field strength."
+      ],
+      "questions": [
+        [
+          "If force is perpendicular to displacement, work done by that force is",
+          "zero",
+          [
+            "maximum positive",
+            "zero",
+            "always negative",
+            "equal to power"
+          ],
+          1,
+          "cos90°=0, so W=0."
+        ],
+        [
+          "A 2 kg object is raised 3 m. Taking g=10 m/s², gain in PE is",
+          "60 J",
+          [
+            "6 J",
+            "15 J",
+            "60 J",
+            "600 J"
+          ],
+          2,
+          "mgh=2×10×3=60 J."
+        ],
+        [
+          "The SI unit of power is",
+          "watt",
+          [
+            "joule",
+            "newton",
+            "watt",
+            "pascal"
+          ],
+          2,
+          "Power is measured in watts."
+        ]
+      ]
+    },
+    {
+      "day": 28,
+      "session": 0,
+      "course": "GST 101",
+      "title": "Reading, comprehension, note-taking and word formation",
+      "overview": "Academic reading requires identifying main ideas, supporting details, tone and inference. Note-taking and word formation help organise and understand information efficiently.",
+      "definitions": [
+        [
+          "Main idea",
+          "The central point or message of a passage."
+        ],
+        [
+          "Inference",
+          "A conclusion drawn from clues in a text rather than stated directly."
+        ],
+        [
+          "Skimming",
+          "Rapid reading to grasp the overall meaning or structure."
+        ],
+        [
+          "Scanning",
+          "Rapid reading to locate specific information."
+        ],
+        [
+          "Note-taking",
+          "Recording selected information while listening or reading."
+        ],
+        [
+          "Affixation",
+          "Formation of a word by adding a prefix or suffix to a base."
+        ]
+      ],
+      "points": [
+        "Read the title and headings to predict content, then identify topic sentences and supporting details.",
+        "Skimming is for general meaning; scanning is for a particular fact or item.",
+        "Separate the writer's claim from evidence and examples.",
+        "Use abbreviations and keywords in notes, but preserve enough context for later understanding.",
+        "Word formation includes affixation, compounding, conversion, clipping, blending and borrowing."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "An inference must be supported by textual clues; it is not an unsupported guess.",
+        "A summary restates main ideas concisely; it should not add personal opinion.",
+        "A prefix is added before a base; a suffix is added after it."
+      ],
+      "questions": [
+        [
+          "Reading quickly to locate a date or name is",
+          "scanning",
+          [
+            "skimming",
+            "scanning",
+            "proofreading",
+            "paraphrasing"
+          ],
+          1,
+          "Scanning searches for specific information."
+        ],
+        [
+          "The central message of a passage is its",
+          "main idea",
+          [
+            "main idea",
+            "footnote",
+            "appendix",
+            "punctuation"
+          ],
+          0,
+          "The main idea expresses the passage's central point."
+        ],
+        [
+          "Adding 'un-' to 'happy' is an example of",
+          "prefixation",
+          [
+            "compounding",
+            "prefixation",
+            "clipping",
+            "blending"
+          ],
+          1,
+          "Un- is a prefix."
+        ]
+      ]
+    },
+    {
+      "day": 28,
+      "session": 1,
+      "course": "GST 103",
+      "title": "Online searching, conservation and ICT",
+      "overview": "Effective online research combines planned searching with evaluation and ethical use. Conservation protects library resources, while ICT supports the creation, storage and communication of information.",
+      "definitions": [
+        [
+          "Search strategy",
+          "A planned combination of keywords, operators and filters used to find relevant information."
+        ],
+        [
+          "Metadata",
+          "Descriptive information about a resource, such as author, title, date and subject."
+        ],
+        [
+          "Conservation",
+          "Measures used to protect resources from damage and slow deterioration."
+        ],
+        [
+          "Preservation",
+          "Broader activities that maintain access to information resources over time."
+        ],
+        [
+          "ICT",
+          "Information and Communication Technology used to create, process, store and communicate information."
+        ]
+      ],
+      "points": [
+        "Start with key concepts, add synonyms, use phrase searching and refine with filters.",
+        "Evaluate source authority, accuracy, currency, relevance and purpose before citing.",
+        "Dust, moisture, heat, light, pests and poor handling can damage physical resources.",
+        "Digital preservation requires backups, suitable formats, access controls and migration planning.",
+        "Use strong passwords and protect personal and institutional information."
+      ],
+      "workedExamples": [],
+      "trickyParts": [
+        "A high search-result position does not prove a source is reliable.",
+        "Conservation focuses on care and treatment of resources; preservation includes broader long-term access planning.",
+        "A backup is useful only if it is current and can be restored."
+      ],
+      "questions": [
+        [
+          "Which is the best first step in a focused online search?",
+          "use clear keywords describing the topic",
+          [
+            "use clear keywords describing the topic",
+            "open every result",
+            "search only one vague word",
+            "ignore dates"
+          ],
+          0,
+          "A clear concept-based query improves relevance."
+        ],
+        [
+          "Which is a physical deterioration agent for books?",
+          "dust and moisture",
+          [
+            "dust and moisture",
+            "metadata",
+            "Boolean operators",
+            "file extensions"
+          ],
+          0,
+          "Environmental conditions can damage physical materials."
+        ],
+        [
+          "A reliable digital preservation practice is",
+          "regular backups and tested recovery",
+          [
+            "keeping one copy only",
+            "regular backups and tested recovery",
+            "sharing passwords",
+            "deleting metadata"
+          ],
+          1,
+          "Multiple maintained backups support recovery."
+        ]
+      ]
     }
   ]
 }
