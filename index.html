@@ -564,10 +564,19 @@ body.cbt-open{overflow:hidden}
   <section class="card s12" id="backup">
    <h2>Data safety & backup</h2>
    <div class="account-sync-card">
-    <div class="row"><div><h3>Account & cloud sync</h3><p class="note">A secure sign-in system can sync your timetable, notes, flashcards and CBT results across devices.</p></div><span class="tag">Backend setup needed</span></div>
-    <p class="small">MedStudy currently saves your study data in this browser on this device. I have not added a pretend sign-in form or stored passwords in the browser. Real accounts need an authentication provider and a protected cloud database.</p>
-    <button type="button" id="accountSetupToggle">See what is needed for sign-in</button>
-    <div id="accountSetupDetails" class="notice hidden" style="margin-top:10px">Recommended next step: connect Supabase Auth and a database with per-user row-level security. This requires creating a Supabase project and adding its project URL and public anon key. After that, sign-up, sign-in, sign-out and cloud sync can be implemented safely.</div>
+    <div class="row"><div><h3>Student account & cloud sync</h3><p class="note">Create an account to back up your study progress and access it on another device.</p></div><span class="tag" id="cloudStatus">Not connected</span></div>
+    <p class="small">Your existing study records stay on this device until you choose to sync. MedStudy never uploads your PDF files. Use your Supabase project URL and publishable key below; never enter a secret or service-role key.</p>
+    <div class="split" style="margin-top:12px">
+     <label><span class="label">Supabase project URL</span><input class="field" id="sbUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="url"></label>
+     <label><span class="label">Supabase publishable key</span><input class="field" id="sbKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></label>
+    </div>
+    <div class="split" style="margin-top:10px">
+     <label><span class="label">Email address</span><input class="field" id="sbEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+     <label><span class="label">Password</span><input class="field" id="sbPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
+    </div>
+    <div class="actions" style="margin-top:12px"><button class="primary" type="button" id="sbSignUp">Create account</button><button type="button" id="sbSignIn">Sign in</button><button class="ghost" type="button" id="sbSignOut">Sign out</button><button class="secondary" type="button" id="sbSync">Sync my study data</button></div>
+    <p class="note" id="sbMessage" aria-live="polite" style="margin-top:9px">Enter your project URL and publishable key once on this device. Your password is sent only to Supabase Auth and is not saved by MedStudy.</p>
+    <div class="notice" style="margin-top:10px">Cloud sync merges study records rather than replacing your local work. Keep exporting backups too. PDFs remain on the device where you uploaded them.</div>
    </div>
    
    <div class="notice">Progress, notes, flashcards and questions are saved in this browser on this device. Export a backup regularly. Uploaded PDF files are stored separately and are not included in the JSON backup; download important PDFs individually from the library.</div>
@@ -598,6 +607,7 @@ body.cbt-open{overflow:hidden}
 .formula-calculator{position:sticky;top:18px;border:1px solid #20517c;border-radius:15px;padding:15px;background:linear-gradient(145deg,#0b2039,#061326);box-shadow:0 12px 30px #0004}.formula-calculator h3{margin:0 0 12px}.formula-teaching{font-size:12px;color:#b2c7df;line-height:1.55;margin:10px 0}.formula-teaching strong{color:#e9f6ff}.formula-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formula-inputs label{font-size:11px;color:#a9bfd9}.formula-inputs input{margin-top:4px}.formula-output-step{padding:8px 0;border-bottom:1px solid #20405f;font-size:13px}.formula-output-step:last-child{border:0}
 @media(max-width:760px){.formula-layout{grid-template-columns:1fr}.formula-calculator{position:static}.formula-list{grid-template-columns:1fr}}@media(max-width:440px){.formula-inputs{grid-template-columns:1fr}.weak-topic-head{align-items:flex-start;flex-direction:column}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 const COURSES=["MTH 101","GST 101","GST 103","ENT 101","CHM 101","PHY 101","CSC 101","BIO 101"];
@@ -1513,6 +1523,92 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   });
   observer.observe(exam,{attributes:true,attributeFilter:["class"]});
  }
+
+
+// Supabase account + explicit, merge-first cloud sync.
+let medSupabase=null,medUser=null;
+const SB_CONFIG_KEY="medstudySupabaseConfig";
+function sbMessage(message,isError=false){const el=$("sbMessage");if(el){el.textContent=message;el.className=isError?"note error":"note good";}}
+function sbConfig(){return {url:$("sbUrl")?.value.trim()||"",key:$("sbKey")?.value.trim()||""};}
+function initSupabase(){
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem(SB_CONFIG_KEY)||"null")}catch(e){return null}})();
+ if(saved){$("sbUrl").value=saved.url||"";$("sbKey").value=saved.key||"";connectSupabase(false);}
+}
+function connectSupabase(showMessage=true){
+ const cfg=sbConfig();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cfg.url)||!cfg.key){if(showMessage)sbMessage("Enter a valid Supabase project URL and publishable key.",true);return false;}
+ if(!window.supabase?.createClient){sbMessage("Supabase library did not load. Connect to the internet and reload.",true);return false;}
+ try{
+  localStorage.setItem(SB_CONFIG_KEY,JSON.stringify(cfg));
+  medSupabase=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  medSupabase.auth.getSession().then(({data,error})=>{if(error)sbMessage(error.message,true);else{medUser=data.session?.user||null;updateCloudStatus();}});
+  medSupabase.auth.onAuthStateChange((event,session)=>{medUser=session?.user||null;updateCloudStatus();if(event==="SIGNED_IN")recordSignIn();});
+  return true;
+ }catch(e){sbMessage("Could not initialise Supabase: "+e.message,true);return false;}
+}
+function updateCloudStatus(){
+ const badge=$("cloudStatus");if(badge)badge.textContent=medUser?"Signed in • "+(medUser.email||"Student"):"Not signed in";
+ if($("sbSignOut"))$("sbSignOut").disabled=!medUser;
+ if($("sbSync"))$("sbSync").disabled=!medUser;
+}
+async function sbReady(){if(!medSupabase&&!connectSupabase())return false;return true;}
+async function recordSignIn(){
+ if(!medSupabase||!medUser)return;
+ try{await medSupabase.from("sign_in_events").insert({user_id:medUser.id});}catch(e){console.warn("Sign-in event was not recorded",e);}
+}
+async function sbAuth(mode){
+ if(!connectSupabase())return;
+ const email=$("sbEmail").value.trim(),password=$("sbPassword").value;
+ if(!email||!password){sbMessage("Enter your email and password.",true);return;}
+ if(password.length<8){sbMessage("Use a password with at least 8 characters.",true);return;}
+ $("sbSignUp").disabled=$("sbSignIn").disabled=true;
+ try{
+  const result=mode==="signup"?await medSupabase.auth.signUp({email,password}):await medSupabase.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  medUser=result.data.user||null;updateCloudStatus();
+  if(mode==="signup"&&!result.data.session)sbMessage("Account created. Check your email to confirm it, then return here and sign in.");
+  else sbMessage(mode==="signup"?"Account created and signed in. Your local study data is still safe. Tap Sync my study data when ready.":"Signed in. Your local study data has not been changed. Tap Sync my study data to merge it with your cloud backup.");
+ }catch(e){sbMessage(e.message||"Authentication failed.",true);}
+ finally{$("sbSignUp").disabled=$("sbSignIn").disabled=false;}
+}
+function mergeCloudState(remote){
+ const incoming=remote&&typeof remote==="object"?remote:{};
+ const merged={...blankState(),...incoming,...state};
+ merged.startDate=Math.min(Number(incoming.startDate)||Date.now(),Number(state.startDate)||Date.now());
+ merged.seconds=Math.max(Number(incoming.seconds)||0,Number(state.seconds)||0);
+ merged.days={...(incoming.days||{}),...(state.days||{})};
+ for(const day of Object.keys({...incoming.days,...state.days})){
+  const a=incoming.days?.[day]||{},b=state.days?.[day]||{},checks=[0,1].map(i=>!!a.checks?.[i]||!!b.checks?.[i]);
+  merged.days[day]={...a,...b,checks,complete:!!a.complete||!!b.complete||checks.every(Boolean)};
+ }
+ merged.notesByCourse={...(incoming.notesByCourse||{}),...(state.notesByCourse||{})};
+ merged.flashcards=mergeUnique(incoming.flashcards,state.flashcards);
+ merged.questions=mergeUnique(incoming.questions,state.questions);
+ merged.courseOutlineProgress={...(incoming.courseOutlineProgress||{}),...(state.courseOutlineProgress||{})};
+ merged.reminders={...(incoming.reminders||{}),...(state.reminders||{})};
+ return merged;
+}
+async function syncCloud(){
+ if(!medSupabase||!medUser){sbMessage("Sign in first before syncing.",true);return;}
+ $("sbSync").disabled=true;sbMessage("Checking your cloud backup…");
+ try{
+  const {data,error}=await medSupabase.from("student_sync").select("state").eq("user_id",medUser.id).maybeSingle();
+  if(error)throw error;
+  const merged=mergeCloudState(data?.state||{});
+  state=merged;save();
+  const {error:writeError}=await medSupabase.from("student_sync").upsert({user_id:medUser.id,state:merged,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  if(writeError)throw writeError;
+  renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();
+  sbMessage("Sync complete. Local and cloud study records were merged; your PDFs remain on this device.");
+ }catch(e){sbMessage("Sync failed: "+(e.message||"Check that the Supabase SQL migration has been run."),true);}
+ finally{$("sbSync").disabled=false;}
+}
+$("sbSignUp").onclick=()=>sbAuth("signup");
+$("sbSignIn").onclick=()=>sbAuth("signin");
+$("sbSignOut").onclick=async()=>{if(!medSupabase)return;const {error}=await medSupabase.auth.signOut();if(error)sbMessage(error.message,true);else{medUser=null;updateCloudStatus();sbMessage("Signed out. Your local study data remains on this device.");}};
+$("sbSync").onclick=syncCloud;
+initSupabase();updateCloudStatus();
+
 })();
 </script>
 
