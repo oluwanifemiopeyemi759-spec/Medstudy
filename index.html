@@ -673,7 +673,7 @@ async function renderNoteFiles(){
  $("noteFileCount").textContent=notes.length+" notes";
  $("noteFileList").innerHTML=notes.length?notes.map(n=>'<div class="file-row"><div style="min-width:0"><b>'+escapeHTML(n.name)+'</b><div class="note">'+fmtSize(n.size)+' • Uploaded note</div></div><div class="file-actions"><button data-viewnote="'+n.id+'">View</button><button data-savenote="'+n.id+'">Save</button><button class="danger" data-deletenote="'+n.id+'">Remove</button></div></div>').join(""):'<p class="note">Your uploaded notes will appear here.</p>';
  document.querySelectorAll("[data-viewnote]").forEach(b=>b.onclick=()=>openPdf(b.dataset.viewnote));
- document.querySelectorAll("[data-savenote]").forEach(b=>b.onclick=()=>downloadPdf(b.dataset.viewnote));
+ document.querySelectorAll("[data-savenote]").forEach(b=>b.onclick=()=>downloadPdf(b.dataset.savenote));
  document.querySelectorAll("[data-deletenote]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this note from this device?"))return;await dbDelete(b.dataset.deletenote);await renderNoteFiles();$("noteStatus").textContent="Note removed.";});
 }
 $("noteInput").onchange=async e=>{
