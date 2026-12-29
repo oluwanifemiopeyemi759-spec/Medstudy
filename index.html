@@ -196,6 +196,26 @@ body.cbt-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.quick-launch a{transition:none}}
 </style>
+
+<style id="study-smart-toolkit">
+.study-smart-panel{border-color:#1765a9;background:radial-gradient(circle at 90% 0%,#0755a733,transparent 38%),linear-gradient(150deg,#0b1b32,#071326)}
+.study-smart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.study-smart-card{min-width:0;padding:15px;border:1px solid #1b426b;border-radius:14px;background:linear-gradient(145deg,#0b203b,#071326)}
+.study-smart-card h3{color:#e8f5ff;margin-bottom:10px}
+.study-smart-output{margin-top:10px;padding:12px;border:1px solid #214b72;border-radius:11px;background:#061426;color:#c7dcf5;font-size:13px;line-height:1.6;min-height:90px;white-space:normal}
+.study-smart-output ul{margin:7px 0;padding-left:19px}
+.study-smart-output li{margin:5px 0}
+.study-smart-steps,.study-smart-list{padding-left:20px;margin:0;color:#a9bfdc;font-size:13px}
+.study-smart-steps li,.study-smart-list li{padding:0 0 9px 2px}
+.study-smart-steps b{display:block;color:#e7f4ff}
+.study-smart-steps span{display:block}
+.smart-cycle{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:12px 0}
+.smart-cycle span{font-size:10px;font-weight:800;letter-spacing:.3px;color:#9edcff;background:#0d2b4d;border:1px solid #1d5689;border-radius:7px;padding:7px}
+.smart-cycle b{color:#48c7ff}
+@media(max-width:850px){.study-smart-grid{grid-template-columns:1fr 1fr}.study-smart-card:last-child{grid-column:span 2}}
+@media(max-width:560px){.study-smart-grid{grid-template-columns:1fr}.study-smart-card:last-child{grid-column:auto}.smart-cycle{gap:4px}.smart-cycle span{font-size:9px;padding:6px}}
+</style>
+
 </head>
 <body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
  <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
@@ -209,7 +229,7 @@ body.cbt-open{overflow:hidden}
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#smartNotes">✎ <span>Smart Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#smartNotes">✎ <span>Smart Notes</span></a><a href="#studySmart">⚡ <span>Study Smart</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
@@ -350,7 +370,43 @@ body.cbt-open{overflow:hidden}
    <div class="note" id="reminderStatus" style="margin-top:8px"></div>
   </section>
 
-  <section class="card s6" id="smartNotes">
+  
+<section class="card s12 study-smart-panel" id="studySmart">
+ <div class="row"><div><span class="eyebrow">MEDSTUDY EXAM INTELLIGENCE</span><h2 style="margin:5px 0">Study smart. Think faster. Score better.</h2></div><span class="tag">Practical CBT strategy</span></div>
+ <p class="note">A question-decoding coach that helps you notice what the examiner is asking. It does not guess the answer for you; it trains a repeatable method.</p>
+ <div class="study-smart-grid">
+  <article class="study-smart-card">
+   <h3>1. Decode the question</h3>
+   <label class="label" for="smartQuestion">Paste a question or exam stem</label>
+   <textarea class="field" id="smartQuestion" rows="4" placeholder="Example: Which of the following is NOT a function of the cell membrane?"></textarea>
+   <div class="actions" style="margin-top:9px"><button class="primary" id="decodeQuestion">Decode question</button><button class="ghost" id="clearSmartQuestion">Clear</button></div>
+   <div id="smartQuestionAnalysis" class="study-smart-output" aria-live="polite">Your analysis will appear here: watch for negative wording, command words and absolute terms.</div>
+  </article>
+  <article class="study-smart-card">
+   <h3>2. The 5-step CBT method</h3>
+   <ol class="study-smart-steps">
+    <li><b>Read the task word.</b><span>Identify whether it asks you to define, compare, calculate, select or explain.</span></li>
+    <li><b>Mark the direction.</b><span>Notice NOT, EXCEPT, INCORRECT, BEST or MOST before looking at options.</span></li>
+    <li><b>Recall first.</b><span>Think of the concept in your own words before the options influence you.</span></li>
+    <li><b>Eliminate with a reason.</b><span>Remove options that contradict the concept; do not eliminate just because one looks unfamiliar.</span></li>
+    <li><b>Check and move.</b><span>Confirm your choice answers the exact question, then protect time for the remaining items.</span></li>
+   </ol>
+  </article>
+  <article class="study-smart-card">
+   <h3>3. Use your study time wisely</h3>
+   <div class="smart-cycle"><span>UNDERSTAND</span><b>→</b><span>COMPRESS</span><b>→</b><span>RECALL</span><b>→</b><span>PRACTISE</span><b>→</b><span>REVIEW</span></div>
+   <ul class="study-smart-list">
+    <li>Read a short Smart Note, then close it and explain the idea from memory.</li>
+    <li>Turn definitions and differences into flashcards; review difficult cards again sooner.</li>
+    <li>After each CBT, review every wrong and unanswered question—not only the score.</li>
+    <li>Write the reason for each mistake in your personal mistake log, then practise that topic again.</li>
+   </ul>
+   <p class="note">Fast does not mean rushing. Accuracy first; speed improves with deliberate practice.</p>
+  </article>
+ </div>
+</section>
+
+<section class="card s6" id="smartNotes">
 <div class="row"><h2>Smart Notes Library</h2><span class="tag" id="smartNotesCount">Loading notes…</span></div>
 <p class="note">Simplified study notes built from your 35-day lessons and available PDF-aligned material. Open a topic for explanations, definitions, key points, worked examples and source references.</p>
 <input class="field" id="smartNotesSearch" type="search" placeholder="Search topics, definitions or key terms…">
@@ -1070,6 +1126,37 @@ function renderSmartNotes(){
 }
 $("smartNotesSearch").oninput=renderSmartNotes;
 $("smartNotesCourse").onchange=renderSmartNotes;
+
+function decodeSmartQuestion(){
+ const raw=$("smartQuestion").value.trim(),out=$("smartQuestionAnalysis");
+ if(!raw){out.textContent="Paste a question first. The decoder will identify wording clues and suggest a solving approach.";return;}
+ const text=raw.toLowerCase();
+ const has=words=>words.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\$("smartNotesCourse").onchange=renderSmartNotes;")+"\\b","i").test(text));
+ const negative=has(["not","except","incorrect","false","least","excluding","never"]);
+ const priority=has(["best","most","primarily","main","major","chief","principal"]);
+ const sequence=has(["first","next","initial","immediate","priority","before"]);
+ const absolutes=has(["always","never","only","all","none","every"]);
+ const commands=[
+  ["define","Give the precise meaning; avoid examples that do not define the term."],
+  ["identify","Name the correct item or concept."],
+  ["compare","Look for similarities and differences using the same criteria."],
+  ["differentiate","Focus on the feature that separates the two concepts."],
+  ["calculate","Write the formula, substitute values with units, then check the result."],
+  ["explain","Give the reason or mechanism, not just the name."],
+  ["describe","State the key features in a clear, ordered way."]
+ ].filter(([w])=>new RegExp("\\b"+w+"\\b","i").test(text));
+ const sections=[];
+ sections.push("<b>Direction:</b> "+(negative.length?"Negative / exception question. Find the option that does NOT fit. Highlight "+negative.join(", ").toUpperCase()+".":"No clear negative command detected. Choose the option that directly answers the stem."));
+ if(priority.length)sections.push("<b>Priority wording:</b> "+priority.join(", ").toUpperCase()+". More than one option may sound true; select the one that best fits the question's scope.");
+ if(sequence.length)sections.push("<b>Order wording:</b> "+sequence.join(", ").toUpperCase()+". Think about the correct sequence or immediate priority before choosing.");
+ if(absolutes.length)sections.push("<b>Absolute terms:</b> "+absolutes.join(", ").toUpperCase()+". Check whether the statement is genuinely universal; do not reject it automatically.");
+ if(commands.length)sections.push("<b>Task:</b> "+commands.map(x=>x[0]).join(", ")+". "+commands.map(x=>x[1]).join(" "));
+ sections.push("<b>Next move:</b> State the concept from memory, test each option against it, eliminate only with a reason, then reread the stem to confirm the direction.");
+ out.innerHTML="<ul>"+sections.map(x=>"<li>"+x+"</li>").join("")+"</ul><span class='note'>This is a wording guide, not an answer key. You still need to verify the subject knowledge.</span>";
+}
+$("decodeQuestion").onclick=decodeSmartQuestion;
+$("clearSmartQuestion").onclick=()=>{$("smartQuestion").value="";$("smartQuestionAnalysis").textContent="Your analysis will appear here: watch for negative wording, command words and absolute terms.";};
+
 function currentLesson(){
  const day=+$("lessonDay").value||0,session=+$("lessonSession").value||0;
  return studyLessons.find(x=>x.day===day+1&&x.session===session)||null;
