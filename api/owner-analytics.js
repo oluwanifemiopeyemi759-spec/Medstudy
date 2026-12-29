@@ -16,8 +16,8 @@ function cors(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
 }
-async function countRows(url, serviceKey, table, filter = '') {
-  const response = await fetch(url + '/rest/v1/' + table + '?select=id' + filter, {
+async function countRows(url, serviceKey, table, filter = '', column = 'id') {
+  const response = await fetch(url + '/rest/v1/' + table + '?select=' + column + filter, {
     headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, Prefer: 'count=exact', Range: '0-0' }
   });
   if (!response.ok) throw new Error('Could not read aggregate ' + table + ' metrics.');
@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
     const [allTimeSignIns, signIns30d, syncedStudents] = await Promise.all([
       countRows(url, serviceKey, 'sign_in_events'),
       countRows(url, serviceKey, 'sign_in_events', '&signed_in_at=gte.' + encodeURIComponent(since)),
-      countRows(url, serviceKey, 'student_sync')
+      countRows(url, serviceKey, 'student_sync', '', 'user_id')
     ]);
     let registeredStudents = 0, activeStudents30d = 0, page = 1;
     while (page <= 20) {
