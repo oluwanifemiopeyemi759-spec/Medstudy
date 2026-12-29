@@ -566,15 +566,19 @@ body.cbt-open{overflow:hidden}
    <div class="account-sync-card">
     <div class="row"><div><h3>Student account & cloud sync</h3><p class="note">Create an account to back up your study progress and access it on another device.</p></div><span class="tag" id="cloudStatus">Not connected</span></div>
     <p class="small">Your existing study records stay on this device until you choose to sync. MedStudy never uploads your PDF files. Use your Supabase project URL and publishable key below; never enter a secret or service-role key.</p>
-    <div class="split" style="margin-top:12px">
-     <label><span class="label">Supabase project URL</span><input class="field" id="sbUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="url"></label>
-     <label><span class="label">Supabase publishable key</span><input class="field" id="sbKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></label>
-    </div>
+    <details style="margin-top:12px"><summary>Advanced connection settings</summary>
+     <p class="note">Most students do not need to enter anything here. MedStudy loads its public connection settings automatically when the owner has configured them.</p>
+     <div class="split">
+      <label><span class="label">Supabase project URL</span><input class="field" id="sbUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="url"></label>
+      <label><span class="label">Supabase publishable key</span><input class="field" id="sbKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></label>
+     </div>
+    </details>
     <div class="split" style="margin-top:10px">
      <label><span class="label">Email address</span><input class="field" id="sbEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
      <label><span class="label">Password</span><input class="field" id="sbPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
     </div>
-    <div class="actions" style="margin-top:12px"><button class="primary" type="button" id="sbSignUp">Create account</button><button type="button" id="sbSignIn">Sign in</button><button class="ghost" type="button" id="sbSignOut">Sign out</button><button class="secondary" type="button" id="sbSync">Sync my study data</button></div>
+    <div class="actions" style="margin-top:12px"><button class="primary" type="button" id="sbSignUp">Create account</button><button type="button" id="sbSignIn">Sign in</button><button class="ghost" type="button" id="sbSignOut">Sign out</button><button class="secondary" type="button" id="sbSync">Sync my study data</button><button class="danger hidden" type="button" id="sbDelete">Delete my account</button></div>
+    <p class="note">You can also use the <a href="./delete-account.html">external account deletion page</a>. Deleting your account removes its cloud records; local-only PDFs and study data remain on each device unless separately cleared.</p>
     <p class="note" id="sbMessage" aria-live="polite" style="margin-top:9px">Enter your project URL and publishable key once on this device. Your password is sent only to Supabase Auth and is not saved by MedStudy.</p>
     <div class="notice" style="margin-top:10px">Cloud sync merges study records rather than replacing your local work. Keep exporting backups too. PDFs remain on the device where you uploaded them.</div>
    </div>
@@ -1530,9 +1534,19 @@ let medSupabase=null,medUser=null;
 const SB_CONFIG_KEY="medstudySupabaseConfig";
 function sbMessage(message,isError=false){const el=$("sbMessage");if(el){el.textContent=message;el.className=isError?"note error":"note good";}}
 function sbConfig(){return {url:$("sbUrl")?.value.trim()||"",key:$("sbKey")?.value.trim()||""};}
-function initSupabase(){
+async function initSupabase(){
  const saved=(()=>{try{return JSON.parse(localStorage.getItem(SB_CONFIG_KEY)||"null")}catch(e){return null}})();
+ try{
+  const response=await fetch("./api/public-config",{cache:"no-store"});
+  const config=await response.json().catch(()=>({}));
+  if(response.ok&&config.url&&config.key){
+   $("sbUrl").value=config.url;$("sbKey").value=config.key;
+   localStorage.setItem(SB_CONFIG_KEY,JSON.stringify(config));
+   connectSupabase(false);return;
+  }
+ }catch(e){}
  if(saved){$("sbUrl").value=saved.url||"";$("sbKey").value=saved.key||"";connectSupabase(false);}
+ else sbMessage("Student account services are not configured yet. You can still use MedStudy's local study tools.");
 }
 function connectSupabase(showMessage=true){
  const cfg=sbConfig();
@@ -1550,6 +1564,7 @@ function updateCloudStatus(){
  const badge=$("cloudStatus");if(badge)badge.textContent=medUser?"Signed in • "+(medUser.email||"Student"):"Not signed in";
  if($("sbSignOut"))$("sbSignOut").disabled=!medUser;
  if($("sbSync"))$("sbSync").disabled=!medUser;
+ if($("sbDelete"))$("sbDelete").classList.toggle("hidden",!medUser);
 }
 async function sbReady(){if(!medSupabase&&!connectSupabase())return false;return true;}
 async function recordSignIn(){
@@ -1607,6 +1622,24 @@ $("sbSignUp").onclick=()=>sbAuth("signup");
 $("sbSignIn").onclick=()=>sbAuth("signin");
 $("sbSignOut").onclick=async()=>{if(!medSupabase)return;const {error}=await medSupabase.auth.signOut();if(error)sbMessage(error.message,true);else{medUser=null;updateCloudStatus();sbMessage("Signed out. Your local study data remains on this device.");}};
 $("sbSync").onclick=syncCloud;
+async function deleteMyAccount(){
+ if(!medSupabase||!medUser){sbMessage("Sign in to the account you want to delete.",true);return;}
+ if(!confirm("Permanently delete this MedStudy account and all cloud-synced records? Local-only study data and PDFs on this device will remain."))return;
+ const typed=prompt('Type DELETE to confirm permanent account deletion:');
+ if(typed!=="DELETE"){sbMessage("Account deletion cancelled.");return;}
+ $("sbDelete").disabled=true;sbMessage("Verifying your account and processing deletion…");
+ try{
+  const {data,error}=await medSupabase.auth.getSession();if(error)throw error;
+  const token=data.session?.access_token;if(!token)throw new Error("Your session has expired. Sign in again.");
+  const response=await fetch("./api/delete-account",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({confirm:true})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Account deletion could not be completed.");
+  await medSupabase.auth.signOut();medUser=null;updateCloudStatus();$("sbPassword").value="";
+  sbMessage("Your account and cloud-synced records have been deleted. Local study data and PDFs on this device remain available.");
+ }catch(e){sbMessage(e.message||"Account deletion failed. Please try again.",true);}
+ finally{$("sbDelete").disabled=false;}
+}
+$("sbDelete").onclick=deleteMyAccount;
 initSupabase();updateCloudStatus();
 
 })();
