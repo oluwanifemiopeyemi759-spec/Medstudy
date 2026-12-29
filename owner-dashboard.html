@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030914"><title>MedStudy Owner Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#073b7855,transparent 40%),#030914;color:#edf5ff;font:15px/1.6 system-ui,sans-serif}.wrap{max-width:960px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #17375d;padding-bottom:16px}.brand{font-weight:900;letter-spacing:.12em;color:#56caff}a{color:#78caff}.panel{margin-top:22px;padding:20px;border:1px solid #17375d;border-radius:16px;background:#081426}.field{width:100%;padding:12px;border-radius:10px;border:1px solid #294c75;background:#050f20;color:white;font:inherit;margin:5px 0 13px}label{display:block;color:#a9c3e2;font-size:13px}button{padding:11px 15px;border:1px solid #2b9dff;border-radius:10px;background:#075acb;color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.metric{background:linear-gradient(145deg,#0b203b,#07152a);border:1px solid #173b65;border-radius:14px;padding:16px}.metric strong{display:block;font-size:30px;color:#f5faff}.metric small{color:#91a9c7}.status{margin-top:12px;white-space:pre-wrap;color:#91a9c7}.hidden{display:none!important}.muted{font-size:12px;color:#91a9c7}@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:25px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div class="brand">MEDSTUDY • OWNER</div><a href="./index.html">Back to app</a></div>
+<h1>Owner dashboard</h1>
+<p class="muted">Private aggregate platform metrics. Student emails, notes, PDFs and individual study records are not displayed here.</p>
+<section class="panel" id="loginPanel">
+<h2>Owner sign-in</h2>
+<label>Email<input class="field" id="email" type="email" autocomplete="username" required></label>
+<label>Password<input class="field" id="password" type="password" autocomplete="current-password" required></label>
+<button id="signIn">Sign in</button>
+<p id="status" class="status" role="status" aria-live="polite">Only the owner account configured by MedStudy can view these metrics.</p>
+</section>
+<section class="panel hidden" id="metricsPanel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Platform overview</h2><button id="signOut">Sign out</button></div>
+<div class="grid">
+<div class="metric"><strong id="registered">—</strong><small>Registered students</small></div>
+<div class="metric"><strong id="active">—</strong><small>Active in last 30 days</small></div>
+<div class="metric"><strong id="synced">—</strong><small>Students with cloud backups</small></div>
+<div class="metric"><strong id="signins30">—</strong><small>Sign-ins in last 30 days</small></div>
+<div class="metric"><strong id="signinsAll">—</strong><small>Recorded sign-ins, all time</small></div>
+</div>
+<p id="updated" class="muted"></p>
+<p id="metricStatus" class="status"></p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let client=null,session=null;
+const $=id=>document.getElementById(id);
+async function loadOwnerMetrics(){
+ const response=await fetch('./api/owner-analytics',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'Owner metrics could not load.');
+ $('registered').textContent=Number(data.registeredStudents||0).toLocaleString();
+ $('active').textContent=Number(data.activeStudents30d||0).toLocaleString();
+ $('synced').textContent=Number(data.syncedStudents||0).toLocaleString();
+ $('signins30').textContent=Number(data.signIns30d||0).toLocaleString();
+ $('signinsAll').textContent=Number(data.allTimeSignIns||0).toLocaleString();
+ $('updated').textContent='Updated '+new Date(data.updatedAt).toLocaleString();
+ $('metricStatus').textContent='Aggregate counts only. Window: last '+data.windowDays+' days.';
+ $('loginPanel').classList.add('hidden');$('metricsPanel').classList.remove('hidden');
+}
+$('signIn').onclick=async()=>{
+ $('signIn').disabled=true;$('status').textContent='Signing in…';
+ try{
+  const configResponse=await fetch('./api/public-config',{cache:'no-store'});
+  const config=await configResponse.json().catch(()=>({}));
+  if(!configResponse.ok||!config.url||!config.key)throw new Error('Student account services are not configured yet.');
+  if(!window.supabase?.createClient)throw new Error('Sign-in service did not load. Check your connection.');
+  client=window.supabase.createClient(config.url,config.key);
+  const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(result.error)throw result.error;
+  session=result.data.session;
+  await loadOwnerMetrics();
+ }catch(error){$('status').textContent=error.message||'Sign-in failed.';if(client)await client.auth.signOut().catch(()=>{});}
+ finally{$('signIn').disabled=false;}
+};
+$('signOut').onclick=async()=>{if(client)await client.auth.signOut();session=null;$('metricsPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value='';$('status').textContent='Signed out.';};
+</script></body></html>
