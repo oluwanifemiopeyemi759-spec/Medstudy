@@ -60,3 +60,14 @@ The first sync merges local and cloud study records; it does not replace local p
 
 Use only the publishable key in browser code. Never place the service_role key or database password in the app or repository.
 \n## Account deletion release requirement\n\nA public deletion page and server endpoint are scaffolded at `delete-account.html` and `api/delete-account.js`. They are intentionally not considered active until the Vercel project has these server-only environment variables configured:\n- `SUPABASE_URL` = the MedStudy Supabase project URL.\n- `SUPABASE_SERVICE_ROLE_KEY` = the project's service-role key. This secret must be entered directly in Vercel Environment Variables and must never be committed to GitHub or placed in browser code.\n\nAfter configuring the variables, redeploy and test deletion using a disposable test account first. Verify that the user's `student_sync` and `sign_in_events` rows are removed by the existing foreign-key cascade. Only then expose the deletion link in the app and publish the deletion URL in Play Console. The deletion page requires the user's email/password and an explicit confirmation; it deletes only the authenticated account.\n
+
+## Central student account configuration and account deletion
+
+Students should not need to configure Supabase themselves. In Vercel → Project Settings → Environment Variables, set these values for Production and redeploy:
+- `SUPABASE_URL` = `https://ntkghoijdqrxupzdkmys.supabase.co`
+- `SUPABASE_PUBLISHABLE_KEY` = the project's public `sb_publishable_...` key. It is designed for browser use and is returned by `/api/public-config`.
+- `SUPABASE_SERVICE_ROLE_KEY` = the private service-role key. This must remain server-side in Vercel and must never be copied into browser code, GitHub, or chat.
+
+The app fetches the public URL/key from `/api/public-config` so ordinary students can register and sign in without configuring Supabase. The authenticated account-deletion endpoint at `/api/delete-account` verifies the student's access token and deletes only that student's Auth account; the migration's foreign keys cascade-delete their `student_sync` and `sign_in_events` rows. The in-app and external deletion routes require authentication and explicit confirmation. Local-only PDFs and study data remain on each device and are not remotely erased.
+
+**Owner action still required:** add the three Vercel environment variables above, then redeploy and test registration, sign-in, sync and account deletion using a separate test account. Do not test deletion on the owner's primary account.
