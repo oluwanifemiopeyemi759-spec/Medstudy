@@ -655,7 +655,7 @@ const SCHEDULE=[
 const KEY="medStudyV5";
 const OLD_KEYS=["studyCommandCentreV1"];
 const $=id=>document.getElementById(id);
-const MEDSTUDY_API_BASE=(location.protocol==='capacitor:'||location.protocol==='file:')?'https://medstudy-weld.vercel.app':'';
+const MEDSTUDY_API_BASE=(window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'||location.protocol==='file:'||(location.hostname==='localhost'&&location.protocol==='https:'))?'https://medstudy-weld.vercel.app':'';
 const blankState=()=>({version:7,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],courseOutlineProgress:{},reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
@@ -724,7 +724,7 @@ $("stopAlarm").onclick=()=>{stopAlarm();$("timerStatus").textContent="Alarm stop
 
 function connection(){ $("connection").textContent=navigator.onLine?"Online • device-local data":"Offline • device-local mode"; }
 addEventListener("online",connection);addEventListener("offline",connection);connection();
-if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>(location.hostname!=="localhost"&&!window.Capacitor?.isNativePlatform?.()?navigator.serviceWorker.register("./service-worker.js").catch(()=>{}):Promise.resolve()));}
 
 let dbPromise;
 function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open("MedStudyPDFStore",1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("pdfs"))db.createObjectStore("pdfs",{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return dbPromise;}
@@ -1414,7 +1414,7 @@ async function init(){
  fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
 }
 init().catch(e=>console.error(e));
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&location.hostname!=="localhost"&&!window.Capacitor?.isNativePlatform?.()){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
 </script>
 <script id="medstudy-splash-script">
 (()=>{const splash=document.getElementById("medstudySplash"),skip=document.getElementById("skipSplash");if(!splash)return;let closed=false;const close=()=>{if(closed)return;closed=true;splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),850);};skip?.addEventListener("click",close);window.addEventListener("load",()=>setTimeout(close,2600),{once:true});setTimeout(close,6500);})();
