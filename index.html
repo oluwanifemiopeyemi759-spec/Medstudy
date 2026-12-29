@@ -724,7 +724,7 @@ $("stopAlarm").onclick=()=>{stopAlarm();$("timerStatus").textContent="Alarm stop
 
 function connection(){ $("connection").textContent=navigator.onLine?"Online • device-local data":"Offline • device-local mode"; }
 addEventListener("online",connection);addEventListener("offline",connection);connection();
-if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>(location.hostname!=="localhost"&&!window.Capacitor?.isNativePlatform?.()?navigator.serviceWorker.register("./service-worker.js").catch(()=>{}):Promise.resolve()));}
+
 
 let dbPromise;
 function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open("MedStudyPDFStore",1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("pdfs"))db.createObjectStore("pdfs",{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return dbPromise;}
