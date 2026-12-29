@@ -35,8 +35,9 @@
 <script>
 let client=null,session=null;
 const $=id=>document.getElementById(id);
+const API_BASE=(window.Capacitor?.isNativePlatform?.()||location.hostname==='localhost')?'https://medstudy-weld.vercel.app':'';
 async function loadOwnerMetrics(){
- const response=await fetch('./api/owner-analytics',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
+ const response=await fetch(API_BASE+'/api/owner-analytics',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||'Owner metrics could not load.');
  $('registered').textContent=Number(data.registeredStudents||0).toLocaleString();
@@ -51,7 +52,7 @@ async function loadOwnerMetrics(){
 $('signIn').onclick=async()=>{
  $('signIn').disabled=true;$('status').textContent='Signing in…';
  try{
-  const configResponse=await fetch('./api/public-config',{cache:'no-store'});
+  const configResponse=await fetch(API_BASE+'/api/public-config',{cache:'no-store'});
   const config=await configResponse.json().catch(()=>({}));
   if(!configResponse.ok||!config.url||!config.key)throw new Error('Student account services are not configured yet.');
   if(!window.supabase?.createClient)throw new Error('Sign-in service did not load. Check your connection.');
