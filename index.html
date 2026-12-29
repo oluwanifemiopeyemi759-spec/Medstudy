@@ -209,7 +209,7 @@ body.cbt-open{overflow:hidden}
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#smartNotes">✎ <span>Smart Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
@@ -350,20 +350,19 @@ body.cbt-open{overflow:hidden}
    <div class="note" id="reminderStatus" style="margin-top:8px"></div>
   </section>
 
-  <section class="card s6" id="notesPanel">
-   <h2>My study notes & mistake log</h2>
-   <label class="label" for="notesCourse">Save notes under</label><select class="field" id="notesCourse"></select>
-   <textarea class="field" id="notes" placeholder="Write what you understood, confusing points, mistakes, formulas and topics to revisit…" style="margin-top:8px"></textarea>
-   <div class="row" style="margin-top:8px"><span class="note" id="notesStatus">Auto-saves on this device.</span><button class="ghost" id="clearNotes">Clear these notes</button></div>
-   <div style="height:1px;background:#17375d;margin:16px 0"></div>
-   <div class="row"><h3 style="margin:0">My uploaded notes</h3><span class="tag" id="noteFileCount">0 notes</span></div>
-   <p class="note">Upload class notes in TXT or Markdown format. They stay on this device and can be viewed, saved or removed.</p>
-   <input class="field" type="file" id="noteInput" accept=".txt,.md,text/plain,text/markdown" multiple>
-   <div class="note" id="noteStatus" style="margin-top:8px">No note files uploaded yet.</div>
-   <div id="noteFileList"></div>
-  </section>
+  <section class="card s6" id="smartNotes">
+<div class="row"><h2>Smart Notes Library</h2><span class="tag" id="smartNotesCount">Loading notes…</span></div>
+<p class="note">Simplified study notes built from your 35-day lessons and available PDF-aligned material. Open a topic for explanations, definitions, key points, worked examples and source references.</p>
+<input class="field" id="smartNotesSearch" type="search" placeholder="Search topics, definitions or key terms…">
+<select class="field" id="smartNotesCourse" style="margin-top:8px"><option value="ALL">All courses</option></select>
+<div id="smartNotesList" style="margin-top:12px"><p class="note">Loading your study notes…</p></div>
+<details style="margin-top:14px"><summary>Personal scratchpad & mistake log</summary>
+<label class="label" for="notesCourse" style="margin-top:10px">Save personal notes under</label><select class="field" id="notesCourse"></select>
+<textarea class="field" id="notes" placeholder="Write your own reminders, confusing points, mistakes and topics to revisit…" style="margin-top:8px"></textarea>
+<div class="row" style="margin-top:8px"><span class="note" id="notesStatus">Auto-saves on this device.</span><button class="ghost" id="clearNotes">Clear these notes</button></div>
+</details></section>
 
-  <section class="card s6" id="library">
+<section class="card s6" id="library">
    <div class="row"><h2>PDF library</h2><span class="tag" id="pdfCount">0 documents</span></div>
    <p class="note">Upload your lecture PDFs. The actual files are stored in this browser's IndexedDB, not just their names. Open or download them later on this device. Storage depends on free space in your browser.</p>
    <input class="field" type="file" id="pdfInput" accept="application/pdf,.pdf" multiple>
@@ -515,7 +514,7 @@ body.cbt-open{overflow:hidden}
 
 <dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
 
-<style id="medstudy-learning-intelligence">
+<style id="medstudy-learning-intelligence">.smart-note-item{background:linear-gradient(145deg,#0a1e35,#071326);border:1px solid #204b73;margin:9px 0}.smart-note-item summary{line-height:1.5}.smart-note-content{padding:10px 2px 2px;font-size:13px;line-height:1.65}.smart-note-content h4{color:#a9e1ff;margin:12px 0 5px}.smart-note-content ul{padding-left:20px}.smart-note-content li{margin:5px 0}
 .smart-panel{border:1px solid #1b4c7a;background:linear-gradient(145deg,#07172b,#081326);box-shadow:0 16px 42px #0005}.smart-panel h2{margin:3px 0 0}.smart-panel .eyebrow{font-size:10px;letter-spacing:1.5px;color:#64cfff;font-weight:800}
 .weakness-results{display:grid;gap:10px;margin-top:14px}.weak-topic{border:1px solid #1b3c61;border-radius:13px;background:#07182b;padding:13px}.weak-topic-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.weak-topic h4{margin:0;font-size:14px}.weak-topic small{color:#91a9c7}.weak-bar{height:8px;border-radius:9px;background:#142b46;overflow:hidden;margin:10px 0 7px}.weak-bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff9d63,#ffcf72)}.weak-topic.strong .weak-bar span{background:linear-gradient(90deg,#16a6a0,#49d6c2)}.weakness-recommend{font-size:12px;color:#b9cce3}
 .formula-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:14px;align-items:start}.formula-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formula-card{border:1px solid #1a3c62;border-radius:12px;padding:12px;background:linear-gradient(145deg,#0a1d34,#071326)}.formula-card h4{margin:0 0 5px;font-size:14px}.formula-equation{font-size:17px;font-weight:800;color:#8edcff;margin:8px 0;overflow-wrap:anywhere}.formula-card p{font-size:12px;color:#a8bdd8;margin:5px 0}.formula-card button{margin-top:8px;width:100%;font-size:12px}
@@ -668,20 +667,6 @@ async function renderPdfList(){
 }
 $("pdfInput").onchange=async e=>{const files=[...e.target.files||[]];if(!files.length)return;$("pdfStatus").textContent="Saving PDF files…";for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});}catch(err){$("pdfStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}e.target.value="";$("pdfStatus").textContent="PDF upload complete. Files stay in this browser on this device.";await renderPdfList();};
  
-async function renderNoteFiles(){
- const all=await dbGetAll();const notes=all.filter(f=>f.kind==="note").sort((a,b)=>(b.added||0)-(a.added||0));
- $("noteFileCount").textContent=notes.length+" notes";
- $("noteFileList").innerHTML=notes.length?notes.map(n=>'<div class="file-row"><div style="min-width:0"><b>'+escapeHTML(n.name)+'</b><div class="note">'+fmtSize(n.size)+' • Uploaded note</div></div><div class="file-actions"><button data-viewnote="'+n.id+'">View</button><button data-savenote="'+n.id+'">Save</button><button class="danger" data-deletenote="'+n.id+'">Remove</button></div></div>').join(""):'<p class="note">Your uploaded notes will appear here.</p>';
- document.querySelectorAll("[data-viewnote]").forEach(b=>b.onclick=()=>openPdf(b.dataset.viewnote));
- document.querySelectorAll("[data-savenote]").forEach(b=>b.onclick=()=>downloadPdf(b.dataset.savenote));
- document.querySelectorAll("[data-deletenote]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this note from this device?"))return;await dbDelete(b.dataset.deletenote);await renderNoteFiles();$("noteStatus").textContent="Note removed.";});
-}
-$("noteInput").onchange=async e=>{
- const files=[...e.target.files||[]];if(!files.length)return;$("noteStatus").textContent="Saving note files…";
- for(const file of files){const name=file.name.toLowerCase();if(!name.endsWith(".txt")&&!name.endsWith(".md"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),kind:"note",name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",added:Date.now()});}catch(err){$("noteStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}
- e.target.value="";$("noteStatus").textContent="Note upload complete. Files are stored on this device.";await renderNoteFiles();
-};
-
 async function openPdf(id){try{const f=await dbGet(id);if(!f)return;if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=URL.createObjectURL(f.blob);$("pdfDialogTitle").textContent=f.name;$("pdfFrame").src=activePdfUrl;$("pdfDialog").showModal();}catch(e){alert("Could not open PDF: "+e.message);}}
 function closePdf(){ $("pdfDialog").close();$("pdfFrame").src="about:blank";if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}
 $("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(activePdfUrl){URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}});
@@ -1065,9 +1050,26 @@ async function loadQuestionBank(){
  }
 }
 async function loadStudyLessons(){
- try{const r=await fetch("./study-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();}
+ try{const r=await fetch("./study-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();if($("smartNotesCourse")){$("smartNotesCourse").innerHTML='<option value="ALL">All courses</option>'+COURSES.map(c=>'<option value="'+c+'">'+c+'</option>').join("");renderSmartNotes();}}
  catch(e){$("lessonCount").textContent="Unavailable";$("lessonBody").textContent="The lesson library could not load. Check your connection and refresh the app.";}
 }
+function renderSmartNotes(){
+ const list=$("smartNotesList");if(!list)return;
+ const course=$("smartNotesCourse").value||"ALL";
+ const term=($("smartNotesSearch").value||"").trim().toLowerCase();
+ const filtered=studyLessons.filter(l=>(course==="ALL"||l.course===course)&&(!term||[l.course,l.title,l.overview,...(l.definitions||[]).flat(),...(l.points||[]),...(l.extraNotes||[]).flatMap(n=>[n.heading,n.body,n.source])].join(" ").toLowerCase().includes(term)));
+ $("smartNotesCount").textContent=filtered.length+" topics";
+ if(!filtered.length){list.innerHTML='<p class="note">No matching notes. Try another keyword or course.</p>';return;}
+ list.innerHTML=filtered.map(l=>{
+  const defs=(l.definitions||[]).map(d=>'<li><b>'+escapeHTML(d[0])+':</b> '+escapeHTML(d[1])+'</li>').join("");
+  const points=(l.points||[]).map(p=>'<li>'+escapeHTML(p)+'</li>').join("");
+  const examples=(l.workedExamples||[]).map((x,i)=>'<li><b>Worked example '+(i+1)+':</b> '+escapeHTML(x[0])+'<p>'+escapeHTML(x[1])+'</p></li>').join("");
+  const extra=(l.extraNotes||[]).map(n=>'<article class="lesson-note-card"><h4>'+escapeHTML(n.heading)+'</h4><p>'+escapeHTML(n.body)+'</p><small class="note">Source: '+escapeHTML(n.source||"MedStudy study notes")+(n.pages?" • "+escapeHTML(n.pages):"")+'</small></article>').join("");
+  return '<details class="smart-note-item"><summary><span class="eyebrow">'+escapeHTML(l.course)+' • DAY '+l.day+'</span><br>'+escapeHTML(l.title)+'</summary><div class="smart-note-content"><p>'+escapeHTML(l.overview||"")+'</p>'+(defs?'<h4>Key definitions</h4><ul>'+defs+'</ul>':'')+(points?'<h4>Important points</h4><ul>'+points+'</ul>':'')+(examples?'<h4>Worked examples</h4><ul>'+examples+'</ul>':'')+(extra?'<h4>PDF-aligned explanations</h4><div class="lesson-extra-grid">'+extra+'</div>':'')+'</div></details>';
+ }).join("");
+}
+$("smartNotesSearch").oninput=renderSmartNotes;
+$("smartNotesCourse").onchange=renderSmartNotes;
 function currentLesson(){
  const day=+$("lessonDay").value||0,session=+$("lessonSession").value||0;
  return studyLessons.find(x=>x.day===day+1&&x.session===session)||null;
@@ -1241,7 +1243,7 @@ $("weaknessCourse").onchange=renderWeakness;$("refreshWeakness").onclick=renderW
 
 async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
- fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();await renderNoteFiles();renderBank();renderCourses();renderBioDiagramModule();showClock();
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
 }
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
