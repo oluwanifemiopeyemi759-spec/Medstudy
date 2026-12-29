@@ -7,7 +7,7 @@ const output = path.join(root, 'www');
 const excluded = new Set([
   '.git', '.github', '.vercel', 'node_modules', 'android', 'ios', 'www',
   'scripts', 'api', 'supabase', 'README.md', 'package.json',
-  'package-lock.json', 'capacitor.config.ts', '.gitignore'
+  'package-lock.json', 'capacitor.config.ts', 'capacitor.config.json', '.gitignore'
 ]);
 
 fs.rmSync(output, { recursive: true, force: true });
