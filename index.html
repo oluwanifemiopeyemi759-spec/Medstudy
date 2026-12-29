@@ -970,7 +970,7 @@ function rankPdfPassages(query,text){
    else if(word.length>3&&body.includes(word)){hits++;score+=3;matched.push(word);}
   });
   let synonymHits=0;
-  expanded.forEach(word=>{if(!terms.includes(word)&&(tokens.has(word)||tokens.has(stemSearchTerm(word))){score+=0.5;synonymHits++;}});
+  expanded.forEach(word=>{if(!terms.includes(word)&&(tokens.has(word)||tokens.has(stemSearchTerm(word)))){score+=0.5;synonymHits++;}});
   if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=4;
   score+=2*hits/Math.max(1,terms.length);
   return {...chunk,index,hits,score,matched,synonymHits};
