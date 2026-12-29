@@ -1149,8 +1149,8 @@ function outlineKey(lesson){return [lesson.course,lesson.day,lesson.session,less
 function renderCourseOutline(){
  const select=$("outlineCourse"),list=$("outlineTopics");if(!select||!list)return;
  const previous=select.value||"ALL";
- if(select.options.length<=1)select.innerHTML='<option value="ALL">All courses</option>'+COURSES.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
- if(COURSES.includes(previous)||previous==="ALL")select.value=previous;
+ if(select.options.length<=1){const outlineCourses=[...new Set([...COURSES,...studyLessons.map(l=>l.course)])];select.innerHTML='<option value="ALL">All courses</option>'+outlineCourses.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join("");}
+ if([...select.options].some(o=>o.value===previous))select.value=previous;
  const course=select.value||"ALL",term=($("outlineSearch").value||"").trim().toLowerCase();
  const rows=studyLessons.filter(l=>(course==="ALL"||l.course===course)&&(!term||(l.course+" "+l.title+" "+(l.overview||"")).toLowerCase().includes(term)));
  const done=studyLessons.filter(l=>!!state.courseOutlineProgress[outlineKey(l)]).length;
@@ -1158,7 +1158,7 @@ function renderCourseOutline(){
  $("outlineProgressCount").textContent=done+" / "+total+" topics completed";
  $("outlineProgressBar").style.width=(total?done/total*100:0)+"%";
  if(!rows.length){list.innerHTML='<p class="note">No matching topics found in the current lesson catalogue.</p>';return;}
- const grouped=course==="ALL"?COURSES.filter(c=>rows.some(l=>l.course===c)):[course];
+ const grouped=course==="ALL"?[...new Set(rows.map(l=>l.course))]:[course];
  list.style.gridTemplateColumns="repeat(auto-fit,minmax(min(100%,280px),1fr))";
  list.innerHTML=grouped.map(c=>{
   const topics=rows.filter(l=>l.course===c);
