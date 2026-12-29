@@ -444,10 +444,11 @@ body.cbt-open{overflow:hidden}
 
   <section class="card s6" id="tutor">
    <h2>AI Nursing Tutor & PDF study assistant</h2>
-   <div class="notice">PDF answer finder: ask a question and MedStudy will search your extracted course notes and show the closest source passages here. It works without an AI API, but it does not generate a ChatGPT-style explanation. Flashcards and CBT prompts can still be prepared for an external AI and imported below.</div>
+   <div class="notice">Use the local PDF finder for source passages, or the MedStudy AI tools for step-by-step explanations, flashcards and CBT practice when the owner has enabled the secure AI service. External ChatGPT prompts and manual import remain available as a fallback.</div>
    <label class="label" for="docSelect" style="margin-top:10px">Choose a PDF</label><select class="field" id="docSelect"><option value="">No extracted documents yet</option></select>
    <label class="label" for="docQuestion" style="margin-top:10px">What do you want explained?</label><textarea class="field" id="docQuestion" placeholder="Example: Why do we use initial moles for both the weak acid and its salt in a buffer calculation?"></textarea>
    <div class="actions" style="margin-top:9px"><button class="primary" id="askTutor">Find answer in PDF</button><button id="findPassages">Find PDF passages</button><button id="copyStudyPrompt">Copy prepared prompt</button></div>
+   <div class="actions" style="margin-top:9px"><button class="primary" id="aiTutorDirect">Ask MedStudy AI Tutor</button><button id="aiFlashcardsDirect">Generate AI flashcards</button><button id="aiCbtDirect">Generate AI CBT</button></div>
    <div class="split" style="margin-top:12px">
     <div><label class="label" for="aiCount">Number of generated items</label><select class="field" id="aiCount"><option value="5">5 items</option><option value="10" selected>10 items</option><option value="15">15 items</option></select></div>
     <div><label class="label">Create from selected PDF</label><div class="actions"><button id="makeFlashcards">Prepare flashcard prompt</button><button class="primary" id="autoFlashcards">Auto-create cards from PDF</button><button id="makeCBT">Prepare CBT prompt</button></div></div>
@@ -922,6 +923,51 @@ async function answerFromStudyPdf(){
   $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your source evidence is shown above.";
  }catch(error){$("helperStatus").textContent="Could not search this PDF: "+error.message;}
 }
+async function requestMedStudyAI(action){
+ const status=$("helperStatus"),question=$("docQuestion").value.trim();
+ let doc=null;
+ try{doc=await selectedAiDocument();}catch(e){}
+ if(!question&&!doc){status.textContent="Enter a topic/question or select a PDF with extracted text first.";return;}
+ if(doc&&!doc.text){status.textContent="Extract the selected PDF text before using AI.";return;}
+ const course=state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:(doc?.course||"Nursing Science");
+ const count=+$("aiCount").value||10;
+ const buttons={tutor:$("aiTutorDirect"),flashcards:$("aiFlashcardsDirect"),cbt:$("aiCbtDirect")};
+ const button=buttons[action];if(button)button.disabled=true;
+ status.textContent="MedStudy AI is preparing your "+(action==="tutor"?"explanation":action==="flashcards"?"flashcards":"CBT questions")+"…";
+ $("aiResults").classList.remove("hidden");$("aiResults").textContent="Connecting to the secure MedStudy AI service…";
+ try{
+  const response=await fetch(MEDSTUDY_API_BASE+"/api/study",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,question,course,count,document:{name:doc?.name||"",text:doc?.text?.slice(0,18000)||""}})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"The AI service could not complete the request.");
+  if(action==="tutor"){
+   if(typeof result.text!=="string"||!result.text.trim())throw new Error("The AI tutor returned an empty explanation.");
+   $("aiResults").textContent="MEDSTUDY AI TUTOR\nCourse: "+course+(doc?"\nSource: "+doc.name:"")+"\n\n"+result.text;
+   status.textContent="Explanation ready. Check the source notes and lecturer guidance as you revise.";
+  }else if(action==="flashcards"){
+   const cards=Array.isArray(result.data?.cards)?result.data.cards:[];
+   const valid=cards.filter(c=>c&&typeof c.front==="string"&&typeof c.back==="string"&&c.front.trim()&&c.back.trim()).slice(0,15);
+   if(!valid.length)throw new Error("The AI returned no valid flashcards. Try a clearer topic or another PDF.");
+   valid.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front.slice(0,500),back:c.back.slice(0,1800),topic:String(c.topic||"AI-generated").slice(0,120),source:"MedStudy AI",due:0,interval:0}));
+   save();renderFlashList();renderCourses();
+   $("aiResults").textContent="AI FLASHCARDS CREATED\nCourse: "+course+"\nAdded: "+valid.length+" cards\n\n"+valid.map((c,i)=>(i+1)+". "+c.front+"\n"+c.back).join("\n\n");
+   status.textContent=valid.length+" AI flashcards added to your revision deck and saved on this device.";
+  }else{
+   const questions=Array.isArray(result.data?.questions)?result.data.questions:[];
+   const valid=questions.filter(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4).slice(0,15);
+   if(!valid.length)throw new Error("The AI returned no valid four-option CBT questions. Try a clearer topic or another PDF.");
+   valid.forEach((q,i)=>state.questions.push({id:Date.now()+i+Math.random(),course,question:q.question.slice(0,1200),options:q.options.map(x=>String(x).slice(0,500)),correctIndex:q.correctIndex,explanation:String(q.explanation||"").slice(0,1800),answer:"Correct answer: "+q.options[q.correctIndex]+"\nExplanation: "+String(q.explanation||""),topic:String(q.topic||"AI-generated").slice(0,120)}));
+   save();renderBank();renderCourses();
+   $("aiResults").textContent="AI CBT QUESTIONS CREATED\nCourse: "+course+"\nAdded: "+valid.length+" questions\n\n"+valid.map((q,i)=>(i+1)+". "+q.question+"\n"+q.options.map((o,j)=>String.fromCharCode(65+j)+". "+o).join("\n")+"\nAnswer: "+q.options[q.correctIndex]+"\n"+q.explanation).join("\n\n");
+   status.textContent=valid.length+" AI CBT questions added to your question bank.";
+  }
+ }catch(error){
+  $("aiResults").textContent="AI request unavailable\n\n"+(error.message||"Please try again.")+"\n\nYou can still use the local PDF finder or prepare an external ChatGPT prompt below.";
+  status.textContent=error.message||"AI request failed.";
+ }finally{if(button)button.disabled=false;}
+}
+$("aiTutorDirect").onclick=()=>requestMedStudyAI("tutor");
+$("aiFlashcardsDirect").onclick=()=>requestMedStudyAI("flashcards");
+$("aiCbtDirect").onclick=()=>requestMedStudyAI("cbt");
 async function prepareForChatGPT(action){
  const question=$("docQuestion").value.trim();let doc=null;
  try{doc=await selectedAiDocument();}catch(e){}
