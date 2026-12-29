@@ -1,0 +1,8 @@
+{
+  "appId": "com.medstudy.nursing",
+  "appName": "MedStudy",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
