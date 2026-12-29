@@ -655,6 +655,7 @@ const SCHEDULE=[
 const KEY="medStudyV5";
 const OLD_KEYS=["studyCommandCentreV1"];
 const $=id=>document.getElementById(id);
+const MEDSTUDY_API_BASE=(location.protocol==='capacitor:'||location.protocol==='file:')?'https://medstudy-weld.vercel.app':'';
 const blankState=()=>({version:7,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],courseOutlineProgress:{},reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
@@ -1413,7 +1414,7 @@ async function init(){
  fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
 }
 init().catch(e=>console.error(e));
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
 </script>
 <script id="medstudy-splash-script">
 (()=>{const splash=document.getElementById("medstudySplash"),skip=document.getElementById("skipSplash");if(!splash)return;let closed=false;const close=()=>{if(closed)return;closed=true;splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),850);};skip?.addEventListener("click",close);window.addEventListener("load",()=>setTimeout(close,2600),{once:true});setTimeout(close,6500);})();
@@ -1537,7 +1538,7 @@ function sbConfig(){return {url:$("sbUrl")?.value.trim()||"",key:$("sbKey")?.val
 async function initSupabase(){
  const saved=(()=>{try{return JSON.parse(localStorage.getItem(SB_CONFIG_KEY)||"null")}catch(e){return null}})();
  try{
-  const response=await fetch("./api/public-config",{cache:"no-store"});
+  const response=await fetch(MEDSTUDY_API_BASE+"/api/public-config",{cache:"no-store"});
   const config=await response.json().catch(()=>({}));
   if(response.ok&&config.url&&config.key){
    $("sbUrl").value=config.url;$("sbKey").value=config.key;
@@ -1578,7 +1579,7 @@ async function sbAuth(mode){
  if(password.length<8){sbMessage("Use a password with at least 8 characters.",true);return;}
  $("sbSignUp").disabled=$("sbSignIn").disabled=true;
  try{
-  const result=mode==="signup"?await medSupabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}}):await medSupabase.auth.signInWithPassword({email,password});
+  const result=mode==="signup"?await medSupabase.auth.signUp({email,password,options:{emailRedirectTo:"https://medstudy-weld.vercel.app"}}):await medSupabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   medUser=result.data.user||null;updateCloudStatus();
   if(mode==="signup"&&!result.data.session)sbMessage("Account created. Check your email to confirm it, then return here and sign in.");
@@ -1631,7 +1632,7 @@ async function deleteMyAccount(){
  try{
   const {data,error}=await medSupabase.auth.getSession();if(error)throw error;
   const token=data.session?.access_token;if(!token)throw new Error("Your session has expired. Sign in again.");
-  const response=await fetch("./api/delete-account",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({confirm:true})});
+  const response=await fetch(MEDSTUDY_API_BASE+"/api/delete-account",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({confirm:true})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"Account deletion could not be completed.");
   await medSupabase.auth.signOut();medUser=null;updateCloudStatus();$("sbPassword").value="";
