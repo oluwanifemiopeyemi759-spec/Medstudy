@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "note": "FUOYE first-semester 35-day study mission. Days 29–35 add original examination-practice lessons, worked calculations, CBT traps and answer explanations. Cross-check lecturer-specific emphasis against current class notes and any additional PDFs uploaded later. PDF-aligned additions added after checking the available FUOYE course materials. Each added note includes its source and page reference where visible.",
   "lessons": [
     {
@@ -160,6 +160,14 @@
           1,
           "Precision concerns agreement among repeated measurements."
         ]
+      ],
+      "extraNotes": [
+        {
+          "heading": "Measurement instruments and error types",
+          "body": "A physical measurement should include a number and a unit. Least count is the smallest change an instrument can resolve. A vernier-caliper reading combines the main-scale reading and vernier contribution; a micrometer reading combines the main-scale reading and circular-scale contribution. Apply zero correction when needed. Random error varies unpredictably; systematic error produces a consistent bias and is not removed simply by repeating measurements.",
+          "source": "1000 points in physics by Dr. Surprise.pdf",
+          "pages": "pp. 2–3"
+        }
       ]
     },
     {
@@ -237,7 +245,7 @@
         {
           "heading": "Eight characteristics of living things",
           "body": "The manual lists cellular organisation, reproduction, metabolism, homeostasis, heredity, response to stimuli, growth and development, and adaptation through evolution. Movement alone is not a reliable test of life; plants and many microorganisms are living even when movement is not obvious.",
-          "source": "bio 101 old manual .pdf (same 72-page scan as BIO_101_compressed.pdf)",
+          "source": "bio 101 old manual .pdf",
           "pages": "pp. 6–7"
         },
         {
@@ -339,6 +347,12 @@
           "body": "For s = ut + ½at²: [ut] = [LT⁻¹][T] = [L] and [at²] = [LT⁻²][T²] = [L], so the equation is dimensionally consistent. By contrast, s = ut + at is inconsistent because at has dimension [LT⁻¹]. Dimensional analysis cannot determine constants such as 2π or prove that an equation is physically correct.",
           "source": "PHY101_Unit_Dimension_Dimensional_Analysis.pdf",
           "pages": "pp. 3–4"
+        },
+        {
+          "heading": "Measurement instruments and error types",
+          "body": "A physical measurement should include a number and a unit. Least count is the smallest change an instrument can resolve. A vernier-caliper reading combines the main-scale reading and vernier contribution; a micrometer reading combines the main-scale reading and circular-scale contribution. Apply zero correction when needed. Random error varies unpredictably; systematic error produces a consistent bias and is not removed simply by repeating measurements.",
+          "source": "1000 points in physics by Dr. Surprise.pdf",
+          "pages": "pp. 2–3"
         }
       ]
     },
@@ -3310,6 +3324,12 @@
           "body": "A segment is the region between a chord and its corresponding arc. Minor segment area = minor sector area − area of the triangle formed by the two radii and the chord. Major segment area = πr² − minor segment area. Do not confuse a segment with a sector: a sector is bounded by two radii and an arc.",
           "source": "MedStudy original explanation aligned to MTH 101 circle-measure topic",
           "pages": "Chapter 9"
+        },
+        {
+          "heading": "Minor segment formula — with a worked example",
+          "body": "For a circle of radius r and central angle θ: minor sector area = ½r²θ when θ is in radians, or (θ/360°)πr² when θ is in degrees. Minor segment area = sector area − triangle area = ½r²(θ − sinθ) in radians. Example: r = 7 and θ = 60° gives sector area = 49π/6 and triangle area = 49√3/4, so minor segment area = 49π/6 − 49√3/4. Major segment area = πr² − minor segment area.",
+          "source": "MedStudy original worked explanation aligned to MTH 101 circle-measure topic",
+          "pages": "Chapter 9"
         }
       ]
     },
@@ -4201,6 +4221,14 @@
           2,
           "Abundant means plentiful."
         ]
+      ],
+      "extraNotes": [
+        {
+          "heading": "Subject–verb agreement: quick rules",
+          "body": "A singular subject normally takes a singular verb; a plural subject takes a plural verb. Two separate subjects joined by and usually take a plural verb. With either…or and neither…nor, the verb generally agrees with the nearer subject. Words or phrases between the subject and verb do not change the subject's number. Indefinite pronouns such as each and everybody are usually singular.",
+          "source": "Concord (Subject - Predicate Agreement).pdf",
+          "pages": "pp. 1–3"
+        }
       ]
     },
     {
@@ -4365,6 +4393,14 @@
           0,
           "Repositories store and provide access to institutional works."
         ]
+      ],
+      "extraNotes": [
+        {
+          "heading": "ICT, networks and safe information use",
+          "body": "A LAN (Local Area Network) connects devices within a limited area; a WAN (Wide Area Network) covers a wider geographical area. A firewall filters network traffic according to security rules, while antivirus software detects and helps remove malicious software. Plagiarism is presenting another person's ideas or work as one's own; copyright protects the rights of creators. Cite sources clearly and respect usage permissions.",
+          "source": "GST 103 POSSIBLE QUESTIONS & ANSWER by DAVE Copy.pdf",
+          "pages": "pp. 4–6"
+        }
       ]
     },
     {
