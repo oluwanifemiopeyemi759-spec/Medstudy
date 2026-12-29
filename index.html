@@ -216,6 +216,109 @@ body.cbt-open{overflow:hidden}
 @media(max-width:560px){.study-smart-grid{grid-template-columns:1fr}.study-smart-card:last-child{grid-column:auto}.smart-cycle{gap:4px}.smart-cycle span{font-size:9px;padding:6px}}
 </style>
 
+
+<style id="medstudy-responsive-rail-fix">
+/* Navigation and dashboard layout: desktop, tablet and phone */
+@media (min-width:681px){
+  .app-rail{
+    width:248px;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;align-items:stretch;
+    padding:18px 13px 12px;gap:10px;
+  }
+  .rail-brand{flex:0 0 auto;padding:2px 0 10px}
+  .app-rail nav{
+    flex:1 1 auto;min-height:0;max-height:none;
+    display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;
+    scrollbar-color:#24558a transparent;padding:2px 3px 8px;
+  }
+  .app-rail nav a{flex:0 0 auto;min-height:40px;padding:9px 10px;font-size:13px;gap:10px}
+  .rail-premium{flex:0 0 auto;margin-top:2px;padding:10px 11px}
+  .rail-profile{flex:0 0 auto;padding:8px 3px}
+  .app-rail #connection{flex:0 0 auto;max-width:100%;white-space:normal;font-size:10px}
+  main{margin-left:248px;min-width:0;padding:24px clamp(18px,2.4vw,40px) 54px}
+  .hero,.welcome-banner,.stats,.quick-launch,.grid{min-width:0}
+  .quick-launch{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .quick-launch a{min-width:0;min-height:128px;padding:13px}
+  .quick-launch b,.quick-launch small{overflow-wrap:anywhere}
+}
+@media (min-width:681px) and (max-width:1050px){
+  .app-rail{width:196px;padding:14px 9px 10px}
+  .brand-mark{width:43px;height:43px;border-radius:13px;font-size:26px}
+  .brand-name{font-size:18px}
+  .rail-brand .sub{font-size:8px}
+  .app-rail nav a{font-size:11px;padding:8px 7px;gap:7px}
+  .rail-premium{padding:8px;font-size:10px}
+  .rail-profile{gap:7px}
+  .rail-profile small{font-size:9px}
+  main{margin-left:196px;padding:20px 16px 44px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-launch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .s8,.s4,.s6{grid-column:span 12}
+}
+@media (max-height:720px) and (min-width:681px){
+  .app-rail{padding-top:10px;gap:6px}
+  .rail-brand{padding-bottom:5px}
+  .brand-mark{width:38px;height:38px;font-size:23px;margin-bottom:4px}
+  .brand-name{font-size:17px}
+  .rail-brand .sub{display:none}
+  .app-rail nav a{min-height:35px;padding-top:6px;padding-bottom:6px}
+  .rail-premium{padding:7px 9px}
+  .rail-profile{padding:6px 2px}
+  .avatar{width:32px;height:32px}
+}
+@media (max-width:680px){
+  .app-rail{
+    position:sticky;top:0;inset:auto;width:100%;height:auto;max-height:none;
+    overflow:visible;padding:8px 10px 6px;gap:4px;
+    display:block;z-index:50;
+    background:#050d1cf5;backdrop-filter:blur(16px);
+  }
+  .rail-brand{display:flex;align-items:center;gap:9px;text-align:left;padding:0 2px 7px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px;font-size:20px;margin:0}
+  .brand-name{font-size:16px;line-height:1.2}
+  .rail-brand .sub{display:none}
+  .app-rail nav{
+    display:flex;flex-direction:row;align-items:center;gap:5px;
+    width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;
+    padding:3px 1px 7px;scrollbar-width:thin;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .app-rail nav a{
+    flex:0 0 auto;min-height:38px;white-space:nowrap;
+    padding:7px 10px;font-size:11px;gap:6px;scroll-snap-align:start;
+  }
+  .app-rail nav a span{display:inline}
+  .rail-premium,.rail-profile,.app-rail #connection{display:none}
+  main{width:100%;max-width:none;margin:0;padding:15px 12px 38px}
+  .hero{gap:10px}
+  .hero .actions{width:100%;display:flex;flex-wrap:wrap}
+  .hero .actions button{flex:1 1 130px}
+  .welcome-banner{min-height:190px;padding:19px 15px}
+  .welcome-copy{max-width:82%}
+  .welcome-art{width:28%;right:-1%;opacity:.42}
+  .quick-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .quick-launch a{min-height:112px;padding:11px}
+  .quick-launch a:last-child{grid-column:auto}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{min-width:0;padding:10px}
+  .stat strong{font-size:21px}
+  .grid{grid-template-columns:repeat(1,minmax(0,1fr));gap:10px}
+  .s8,.s4,.s6,.s12{grid-column:1/-1}
+  .card{min-width:0;padding:13px}
+  .file-row,.list-row{min-width:0}
+}
+@media (max-width:380px){
+  main{padding-left:9px;padding-right:9px}
+  .app-rail{padding-left:7px;padding-right:7px}
+  .app-rail nav a{padding:7px 8px;font-size:10px}
+  .quick-launch{gap:7px}
+  .quick-launch a{padding:9px}
+  .quick-launch b{font-size:12px}
+  .quick-launch small{font-size:10px}
+}
+</style>
+
 </head>
 <body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
  <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
