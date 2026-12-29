@@ -34,7 +34,8 @@ Status: preparation in progress. The live website is not yet a Play Store releas
 - [ ] Complete a truthful provider/data inventory for Supabase, Vercel and OpenAI before the Play Console Data safety form
 - [ ] Review retention, data deletion, privacy wording and any required disclosures
 - [ ] Decide whether automatic sync is needed; current sync is manual
-- [ ] Owner-only analytics dashboard is not yet built; never expose all students' sign-in events to student accounts
+- [x] Private owner-only aggregate analytics dashboard and server-side owner-email check
+- [ ] Set MEDSTUDY_OWNER_EMAIL in Vercel and test with the owner account; verify non-owner accounts are denied
 
 ## AI study features
 - [x] Server-side AI endpoint exists at api/study.js
