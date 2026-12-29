@@ -13,6 +13,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Keep API responses (including public configuration) out of the offline cache.
+  if (url.pathname.startsWith('/api/')) return;
   // Course PDFs are stored in IndexedDB after the learner explicitly adds them.
   // Avoid caching a second copy of large PDFs in the service-worker cache.
   if (url.pathname.includes('/study-library/')) return;
