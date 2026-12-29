@@ -8,7 +8,7 @@
 - Supabase email sign-up/sign-in, sign-out, per-user cloud state sync and sign-in event logging (after project setup)
 - PDF storage in browser IndexedDB, built-in browser PDF viewing and PDF text extraction
 - Local PDF passage finder (no AI key required)
-- Secure Vercel AI endpoint for tutor answers, flashcard generation and four-option CBT generation
+- Secure Vercel AI endpoint wired to in-app tutor answers, flashcard generation and four-option CBT generation
 - Installable PWA shell and offline caching
 
 ## Deploy to the existing Vercel project
@@ -56,7 +56,7 @@ The first sync merges local and cloud study records; it does not replace local p
 - Registrations: Supabase Dashboard → Authentication → Users.
 - Successful sign-ins: public.sign_in_events records app sign-ins after the migration is run and the user signs in through MedStudy. The current table's row-level security lets each student see only their own events; owner-wide totals should be read in Supabase's dashboard/SQL editor, not exposed to students.
 - Play Store downloads and installs: Google Play Console only after an Android release is published. Website visits and PWA installs are different metrics.
-- The app does not yet provide an owner-only in-app analytics dashboard or native Android Play Store package. Those are separate release tasks.
+- The app does not yet provide an owner-only in-app analytics dashboard or a signed native Android Play Store release bundle. Those are separate release tasks.
 
 Use only the publishable key in browser code. Never place the service_role key or database password in the app or repository.
 \n## Account deletion release requirement\n\nA public deletion page and server endpoint are scaffolded at `delete-account.html` and `api/delete-account.js`. They are intentionally not considered active until the Vercel project has these server-only environment variables configured:\n- `SUPABASE_URL` = the MedStudy Supabase project URL.\n- `SUPABASE_SERVICE_ROLE_KEY` = the project's service-role key. This secret must be entered directly in Vercel Environment Variables and must never be committed to GitHub or placed in browser code.\n\nAfter configuring the variables, redeploy and test deletion using a disposable test account first. Verify that the user's `student_sync` and `sign_in_events` rows are removed by the existing foreign-key cascade. Only then expose the deletion link in the app and publish the deletion URL in Play Console. The deletion page requires the user's email/password and an explicit confirmation; it deletes only the authenticated account.\n
