@@ -1563,7 +1563,7 @@ async function sbAuth(mode){
  if(password.length<8){sbMessage("Use a password with at least 8 characters.",true);return;}
  $("sbSignUp").disabled=$("sbSignIn").disabled=true;
  try{
-  const result=mode==="signup"?await medSupabase.auth.signUp({email,password}):await medSupabase.auth.signInWithPassword({email,password});
+  const result=mode==="signup"?await medSupabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}}):await medSupabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   medUser=result.data.user||null;updateCloudStatus();
   if(mode==="signup"&&!result.data.session)sbMessage("Account created. Check your email to confirm it, then return here and sign in.");
