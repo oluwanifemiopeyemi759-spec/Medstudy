@@ -138,6 +138,64 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 #scientificCalc>.row{margin-bottom:8px}.calc-shell{padding:12px}.calc-screen{min-height:76px;margin:8px 0;padding:11px}.calc-input{margin:0;padding:11px 10px}.calc-bottom{margin-top:8px}.calc-keys{gap:6px}.calc-keys button{padding:11px 3px}.soh-panel{margin-top:12px}
 @media(max-width:600px){.calc-shell{padding:9px}.calc-keys{gap:5px}.calc-keys button{padding:10px 2px}}
 </style>
+<style id="medstudy-workspace-layout">
+main>.grid{display:none!important}
+.workspace-host{position:fixed;inset:0 0 0 238px;z-index:30;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;padding:15px 22px 28px;background:radial-gradient(ellipse at 78% 0%,#07539a33,transparent 35%),#030914}
+.workspace-host.hidden{display:none!important}
+.workspace-topbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid #1b4775;border-radius:14px;background:#061326f2;backdrop-filter:blur(16px);box-shadow:0 10px 24px #0005}
+.workspace-heading{display:flex;flex-direction:column;min-width:0}.workspace-heading strong{font-size:15px}.workspace-heading span{font-size:11px;color:#91a9c7}
+.workspace-content{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;width:100%;max-width:1240px;margin:0 auto;align-items:start}
+.workspace-content>section{grid-column:1/-1!important;width:100%;min-width:0;margin:0}
+.workspace-content>#mission{grid-column:span 8!important}
+.workspace-content>#timer{grid-column:span 4!important}
+.workspace-content>#dailyLesson{grid-column:1/-1!important}
+body.workspace-open{overflow:hidden}
+.quick-launch{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.quick-launch a{min-height:110px;justify-content:center}
+.lesson-heading{padding:4px 2px 13px;border-bottom:1px solid #214565;margin-bottom:14px}
+.lesson-heading h3{font-size:clamp(21px,2.2vw,28px);margin:6px 0}
+.lesson-columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.85fr);gap:18px;align-items:start}
+.lesson-main,.lesson-practice{min-width:0}
+.lesson-practice{padding:14px;border:1px solid #1c4770;border-radius:14px;background:linear-gradient(145deg,#0b2038,#071326)}
+.lesson-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.lesson-note-card{padding:12px;border:1px solid #204b73;border-radius:12px;background:linear-gradient(145deg,#0a1e35,#071326)}
+.lesson-note-card h4{margin:0 0 7px;color:#a9e1ff;font-size:14px}
+.lesson-note-card p{margin:0 0 8px;white-space:pre-line;font-size:13px;line-height:1.65}
+#lessonBody{white-space:normal;line-height:1.7}
+.account-sync-card{margin:12px 0;padding:15px;border:1px solid #31577c;border-radius:14px;background:linear-gradient(145deg,#0a2038,#071326)}
+.account-sync-card h3{margin:0}
+.cbt-minimise{position:absolute;right:12px;top:12px;min-height:36px;padding:7px 11px;background:#153c60;border-color:#4386ba}
+#cbtExam.cbt-fullscreen{position:fixed!important;inset:0!important;z-index:2000!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:14px clamp(12px,3vw,34px) 28px!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 70% 0%,#0a3a6b66,transparent 36%),#030914!important;box-shadow:none!important}
+#cbtExam.cbt-fullscreen .cbt-topbar{position:sticky;top:0;margin:0 auto 12px;max-width:1100px;padding-right:145px}
+#cbtExam.cbt-fullscreen>.cbt-progress,#cbtExam.cbt-fullscreen>.card{max-width:1100px;margin-left:auto!important;margin-right:auto!important}
+#cbtExam.cbt-fullscreen .cbt-question{font-size:clamp(20px,2.4vw,27px);padding:24px 8px}
+#cbtExam.cbt-fullscreen .cbt-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cbtExam.cbt-fullscreen .cbt-nav-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+body.cbt-open{overflow:hidden}
+@media(max-width:980px) and (min-width:681px){.workspace-host{left:190px}.workspace-content>#mission{grid-column:span 7!important}.workspace-content>#timer{grid-column:span 5!important}.quick-launch{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){
+ .app-rail{position:sticky;inset:auto;width:100%;height:auto;min-height:58px;padding:7px 9px;display:flex;flex-direction:row;align-items:center;gap:9px;overflow:visible}
+ .app-rail .rail-brand{display:flex;align-items:center;gap:7px;padding:0;flex:0 0 auto;text-align:left}
+ .app-rail .brand-mark{width:34px;height:34px;margin:0;border-radius:10px;font-size:20px}
+ .app-rail .brand-name{font-size:14px}.app-rail .sub{display:none}
+ .app-rail nav{flex:1;min-width:0;display:flex;flex-direction:row;overflow-x:auto;max-width:none;gap:5px;padding:0}
+ .app-rail nav a{flex:0 0 auto;padding:8px 10px;font-size:11px;min-height:38px}
+ .app-rail .rail-premium,.app-rail .rail-profile,.app-rail #connection{display:none}
+ main{margin:0!important;padding:14px 11px 32px}
+ .workspace-host{inset:0;z-index:100;padding:10px 10px 20px}
+ .workspace-topbar{top:0;padding:8px}.workspace-heading span{display:none}
+ .workspace-content>#mission,.workspace-content>#timer{grid-column:1/-1!important}
+ .quick-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick-launch a{min-height:86px;padding:11px}
+ .lesson-columns{grid-template-columns:1fr}
+ .lesson-extra-grid{grid-template-columns:1fr}
+ #cbtExam.cbt-fullscreen{padding:9px 9px 22px!important}
+ #cbtExam.cbt-fullscreen .cbt-options{grid-template-columns:1fr}
+ #cbtExam.cbt-fullscreen .cbt-topbar{padding-right:116px}
+ .cbt-minimise{right:8px;top:8px;padding:6px 8px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.quick-launch a{transition:none}}
+</style>
 </head>
 <body>\n<div id="medstudySplash" role="status" aria-label="MedStudy is starting">
  <div class="splash-orbit orbit-one"></div><div class="splash-orbit orbit-two"></div>
@@ -151,7 +209,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Data & Settings</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
@@ -179,6 +237,8 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
  <div class="row"><span class="note" id="progressText">Your 35-day mission starts here.</span><span class="note" id="saveStatus">Saved on this device</span></div>
 
  <section class="quick-launch">
+  <a href="#dailyLesson"><span class="quick-icon cards">📘</span><b>Daily Study</b><small>Open today’s lesson</small></a>
+  <a href="#scientificCalc"><span class="quick-icon quiz">∑</span><b>Calculator</b><small>Scientific tools</small></a>
   <a href="#library"><span class="quick-icon pdf">▤</span><b>PDF Library</b><small>Read & organise</small></a>
   <a href="#revision"><span class="quick-icon cards">▧</span><b>Flashcards</b><small>Active recall</small></a>
   <a href="#revision"><span class="quick-icon quiz">☷</span><b>CBT Centre</b><small>Test yourself</small></a>
@@ -279,7 +339,7 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
    <div class="note" style="margin-top:9px">Select a course to filter your PDF library and revision questions.</div>
   </section>
 
-  <section class="card s6">
+  <section class="card s6" id="reminders">
    <h2>Study reminders</h2>
    <div class="notice">Notifications are best-effort while this page is open. A browser/PWA cannot guarantee an exact alarm after it is closed or the phone is restarted.</div>
    <div class="split" style="margin-top:10px">
@@ -421,6 +481,13 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 
   <section class="card s12" id="backup">
    <h2>Data safety & backup</h2>
+   <div class="account-sync-card">
+    <div class="row"><div><h3>Account & cloud sync</h3><p class="note">A secure sign-in system can sync your timetable, notes, flashcards and CBT results across devices.</p></div><span class="tag">Backend setup needed</span></div>
+    <p class="small">MedStudy currently saves your study data in this browser on this device. I have not added a pretend sign-in form or stored passwords in the browser. Real accounts need an authentication provider and a protected cloud database.</p>
+    <button type="button" id="accountSetupToggle">See what is needed for sign-in</button>
+    <div id="accountSetupDetails" class="notice hidden" style="margin-top:10px">Recommended next step: connect Supabase Auth and a database with per-user row-level security. This requires creating a Supabase project and adding its project URL and public anon key. After that, sign-up, sign-in, sign-out and cloud sync can be implemented safely.</div>
+   </div>
+   
    <div class="notice">Progress, notes, flashcards and questions are saved in this browser on this device. Export a backup regularly. Uploaded PDF files are stored separately and are not included in the JSON backup; download important PDFs individually from the library.</div>
    <div class="actions" style="margin-top:11px"><button class="primary" id="backupNow">Download study backup</button><label class="pill" style="cursor:pointer">Restore study backup <input type="file" id="restoreInput" accept="application/json" hidden></label><button class="ghost" id="exportPDFList">Export PDF list</button></div>
    <div class="note" id="backupStatus" style="margin-top:8px">Keep a copy outside this browser. Restoring a backup replaces the current study data.</div>
@@ -431,6 +498,14 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
  </div>
  <div class="footer">MedStudy • Nursing Study Centre • Focus • Understanding • Revision • Consistency.</div>
 </main>
+
+<div id="workspaceHost" class="workspace-host hidden" aria-label="Study workspace">
+ <div class="workspace-topbar">
+  <button type="button" class="ghost" id="workspaceBack">← Dashboard</button>
+  <div class="workspace-heading"><strong id="workspaceTitle">Study workspace</strong><span>Focused space • Your work is saved as usual</span></div>
+ </div>
+ <div id="workspaceContent" class="workspace-content"></div>
+</div>
 
 <dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
 
@@ -985,7 +1060,8 @@ function renderDailyLesson(){
  const examples=(lesson.workedExamples||[]).map((x,i)=>'<li><b>Worked example '+(i+1)+':</b> '+escapeHTML(x[0])+'<br><span>'+escapeHTML(x[1])+'</span></li>').join("");
  const tricky=(lesson.trickyParts||[]).map(x=>'<li>'+escapeHTML(x)+'</li>').join("");
  const questions=lesson.questions.map((q,i)=>'<details><summary>CBT '+(i+1)+': '+escapeHTML(q[0])+'</summary><div class="small" style="margin-top:8px">'+q[2].map((o,j)=>'<div>'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</div>').join("")+'<p><b>Answer: '+String.fromCharCode(65+q[3])+'. '+escapeHTML(q[2][q[3]])+'</b></p><p class="note">'+escapeHTML(q[4])+'</p></div></details>').join("");
- $("lessonBody").innerHTML='<div class="eyebrow">'+escapeHTML(lesson.course)+' • DAY '+lesson.day+'</div><h3 style="font-size:19px;margin:5px 0 8px">'+escapeHTML(lesson.title)+'</h3><p>'+escapeHTML(lesson.overview)+'</p><h3>Key definitions</h3><ul>'+defs+'</ul><h3>Remember these points</h3><ul>'+points+'</ul>'+(examples?'<h3>Step-by-step worked examples</h3><ol>'+examples+'</ol>':'')+(tricky?'<h3>CBT tricky points</h3><ul>'+tricky+'</ul>':'')+'<h3>Practice CBT</h3>'+questions+'<p class="note">Try each question before opening its answer. These are original practice questions, not claimed past-exam questions.</p>';
+ const extra=(lesson.extraNotes||[]).map(n=>'<article class="lesson-note-card"><h4>'+escapeHTML(n.heading)+'</h4><p>'+escapeHTML(n.body)+'</p><small class="note">Source: '+escapeHTML(n.source||"MedStudy study notes")+(n.pages?" • "+escapeHTML(n.pages):"")+'</small></article>').join("");
+ $("lessonBody").innerHTML='<div class="lesson-heading"><div class="eyebrow">'+escapeHTML(lesson.course)+' • DAY '+lesson.day+'</div><h3>'+escapeHTML(lesson.title)+'</h3><p>'+escapeHTML(lesson.overview)+'</p></div><div class="lesson-columns"><div class="lesson-main"><h3>Key definitions</h3><ul>'+defs+'</ul><h3>Remember these points</h3><ul>'+points+'</ul>'+(extra?'<h3>Extra notes from your PDFs</h3><div class="lesson-extra-grid">'+extra+'</div>':'')+(examples?'<h3>Step-by-step worked examples</h3><ol>'+examples+'</ol>':'')+(tricky?'<h3>CBT tricky points</h3><ul>'+tricky+'</ul>':'')+'</div><aside class="lesson-practice"><h3>Practice CBT</h3>'+questions+'<p class="note">Try each question before opening its answer. These are original practice questions, not claimed past-exam questions.</p></aside></div>';
  $("lessonAddCards").disabled=false;$("lessonAddCBT").disabled=false;
 }
 $("lessonDay").onchange=renderDailyLesson;$("lessonSession").onchange=renderDailyLesson;
@@ -1151,5 +1227,107 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 </script>
 <script id="medstudy-splash-script">
 (()=>{const splash=document.getElementById("medstudySplash"),skip=document.getElementById("skipSplash");if(!splash)return;let closed=false;const close=()=>{if(closed)return;closed=true;splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),850);};skip?.addEventListener("click",close);window.addEventListener("load",()=>setTimeout(close,2600),{once:true});setTimeout(close,6500);})();
-</script>\n</body>
+</script>\n<script id="medstudy-workspace-navigation">
+(function(){
+ const host=document.getElementById("workspaceHost");
+ const content=document.getElementById("workspaceContent");
+ const title=document.getElementById("workspaceTitle");
+ const back=document.getElementById("workspaceBack");
+ if(!host||!content||!back)return;
+ let active=[];
+ function setActive(id){
+  document.querySelectorAll(".app-rail nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+ }
+ function closeWorkspace(){
+  for(const item of active.slice().reverse()){
+   if(item.placeholder.parentNode)item.placeholder.parentNode.insertBefore(item.node,item.placeholder);
+   item.placeholder.remove();
+  }
+  active=[];
+  host.classList.add("hidden");
+  document.body.classList.remove("workspace-open");
+  setActive("home");
+  history.replaceState(null,"",location.pathname+location.search+"#home");
+ }
+ function openWorkspace(id){
+  if(id==="home"){closeWorkspace();return;}
+  if(active.length)closeWorkspace();
+  const target=document.getElementById(id);
+  if(!target)return;
+  const nodes=[];
+  const section=target.closest("section");
+  if(section)nodes.push(section);
+  if(id==="mission"){
+   const timer=document.getElementById("timer");
+   if(timer&&!nodes.includes(timer))nodes.push(timer);
+  }
+  if(!nodes.length)return;
+  for(const node of nodes){
+   const placeholder=document.createComment("MedStudy workspace return point");
+   node.parentNode.insertBefore(placeholder,node);
+   content.appendChild(node);
+   active.push({node,placeholder});
+  }
+  const heading=nodes[0].querySelector("h1,h2,h3");
+  title.textContent=heading?heading.textContent.trim():"Study workspace";
+  host.classList.remove("hidden");
+  document.body.classList.add("workspace-open");
+  setActive(id);
+  history.replaceState(null,"",location.pathname+location.search+"#"+id);
+  host.scrollTop=0;
+  content.scrollTop=0;
+ }
+ back.addEventListener("click",closeWorkspace);
+ document.addEventListener("click",function(event){
+  const link=event.target.closest(".app-rail nav a, .quick-launch a");
+  if(!link)return;
+  const href=link.getAttribute("href")||"";
+  if(!href.startsWith("#"))return;
+  const id=href.slice(1);
+  if(!document.getElementById(id))return;
+  event.preventDefault();
+  openWorkspace(id);
+ });
+ if(location.hash&&document.getElementById(location.hash.slice(1))&&location.hash!=="#home"){
+  const id=location.hash.slice(1);
+  setTimeout(()=>openWorkspace(id),0);
+ }
+ const accountToggle=document.getElementById("accountSetupToggle");
+ if(accountToggle)accountToggle.addEventListener("click",()=>{
+  document.getElementById("accountSetupDetails")?.classList.toggle("hidden");
+ });
+ const exam=document.getElementById("cbtExam");
+ if(exam){
+  const topbar=exam.querySelector(".cbt-topbar");
+  if(topbar&&!document.getElementById("cbtMinimise")){
+   const button=document.createElement("button");
+   button.id="cbtMinimise";button.type="button";button.className="cbt-minimise";button.textContent="Minimise exam";
+   button.addEventListener("click",()=>{
+    exam.classList.remove("cbt-fullscreen");
+    document.body.classList.remove("cbt-open");
+    exam.scrollIntoView({behavior:"smooth",block:"start"});
+   });
+   topbar.appendChild(button);
+  }
+  document.addEventListener("click",function(event){
+   if(!event.target.closest("#cbtStart"))return;
+   setTimeout(()=>{
+    if(!exam.classList.contains("hidden")){
+     exam.classList.add("cbt-fullscreen");
+     document.body.classList.add("cbt-open");
+     exam.scrollTop=0;
+    }
+   },0);
+  },true);
+  const observer=new MutationObserver(()=>{
+   if(exam.classList.contains("hidden")){
+    exam.classList.remove("cbt-fullscreen");
+    document.body.classList.remove("cbt-open");
+   }
+  });
+  observer.observe(exam,{attributes:true,attributeFilter:["class"]});
+ }
+})();
+</script>
+</body>
 </html>
