@@ -238,7 +238,7 @@ body.cbt-open{overflow:hidden}
 <main>
  <section class="hero" id="home">
   <div><h1>Welcome, <em>Opeyemi.</em></h1><div class="muted">Discipline today builds freedom tomorrow. Your Nursing study command centre is ready.</div></div>
-  <div class="actions"><button class="ghost" id="notifyBtn">Enable notifications</button><button class="secondary" id="exportBtn">Export backup</button></div>
+  <div class="actions"><button class="ghost hidden" id="installAppBtn" type="button">Install MedStudy</button><button class="ghost" id="notifyBtn">Enable notifications</button><button class="secondary" id="exportBtn">Export backup</button></div>
  </section>
 
  <section class="welcome-banner">
@@ -1447,6 +1447,31 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   });
   observer.observe(exam,{attributes:true,attributeFilter:["class"]});
  }
+})();
+</script>
+
+<script id="medstudy-install-experience">
+(()=>{
+ let installPrompt=null;
+ const button=document.getElementById("installAppBtn");
+ if(!button)return;
+ const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(isStandalone()){button.textContent="MedStudy installed";button.classList.remove("hidden");button.disabled=true;return;}
+ window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();installPrompt=event;button.classList.remove("hidden");button.disabled=false;
+ });
+ button.addEventListener("click",async()=>{
+  if(!installPrompt){button.textContent="Use your browser menu to install";return;}
+  button.disabled=true;
+  try{
+   await installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   if(choice&&choice.outcome==="accepted"){button.textContent="Installing…";}
+   else{button.textContent="Install MedStudy";button.disabled=false;}
+  }catch(error){button.textContent="Use browser menu to install";button.disabled=false;}
+  installPrompt=null;
+ });
+ window.addEventListener("appinstalled",()=>{button.textContent="MedStudy installed";button.disabled=true;button.classList.remove("hidden");installPrompt=null;});
 })();
 </script>
 </body>
