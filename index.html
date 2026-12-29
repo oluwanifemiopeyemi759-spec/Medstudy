@@ -229,7 +229,7 @@ body.cbt-open{overflow:hidden}
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#smartNotes">✎ <span>Smart Notes</span></a><a href="#studySmart">⚡ <span>Study Smart</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#courseOutline">☷ <span>Course Outline</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#smartNotes">✎ <span>Smart Notes</span></a><a href="#studySmart">⚡ <span>Study Smart</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">M+</div><div><b>Student Profile</b><small>Nursing Science • MedStudy</small></div></div>
@@ -354,9 +354,20 @@ body.cbt-open{overflow:hidden}
   </section>
 
   <section class="card s12" id="courses">
-   <div class="row"><h2>Your study courses</h2><span class="note">Practical courses PHY 107, BIO 107 and CHM 107 are excluded.</span></div>
+   <div class="row"><h2>Your study courses</h2><span class="note">Your Nursing Science study subjects</span></div>
    <div class="course-grid" id="courseGrid"></div>
    <div class="note" style="margin-top:9px">Select a course to filter your PDF library and revision questions.</div>
+  </section>
+
+  <section class="card s12" id="courseOutline">
+   <div class="row"><div><span class="eyebrow">ACADEMIC PROGRESS</span><h2 style="margin:4px 0">Course outline & topic tracker</h2></div><span class="tag" id="outlineProgressCount">Loading topics…</span></div>
+   <p class="note">Track topics from the current MedStudy 35-day lesson catalogue by course. This is a study outline, not a replacement for your official departmental course outline; compare it with your lecturer's latest syllabus.</p>
+   <div class="split" style="margin-top:10px">
+    <div><label class="label" for="outlineCourse">Choose course</label><select class="field" id="outlineCourse"><option value="ALL">All courses</option></select></div>
+    <div><label class="label" for="outlineSearch">Find a topic</label><input class="field" id="outlineSearch" type="search" placeholder="Search topics and lessons"></div>
+   </div>
+   <div class="bar" style="margin:12px 0"><i id="outlineProgressBar"></i></div>
+   <div id="outlineTopics" class="module-grid"><p class="note">Your course topics will appear here when the lesson catalogue loads.</p></div>
   </section>
 
   <section class="card s6" id="reminders">
@@ -540,6 +551,16 @@ body.cbt-open{overflow:hidden}
    </div>
   </section>
 
+  <section class="card s12" id="founder">
+   <div class="row"><div><span class="eyebrow">THE STORY BEHIND MEDSTUDY</span><h2 style="margin:4px 0">About the Founder</h2></div><span class="tag">Founder & Creator</span></div>
+   <div class="account-sync-card" style="margin-top:10px">
+    <h3>Created by a Nursing Science student</h3>
+    <p>MedStudy was created by a Nursing Science student with a vision to make studying more organised, understandable and effective. It brings course learning, lecture PDFs, simplified notes, flashcards, CBT practice and study planning into one focused space.</p>
+    <p>The goal is simple: help Nursing students build strong academic foundations, study with consistency and monitor their progress with greater confidence.</p>
+    <p class="note">MedStudy is an independent student-learning project. Its educational materials support learning and do not replace official course outlines, lecturer guidance or supervised clinical training.</p>
+   </div>
+  </section>
+
   <section class="card s12" id="backup">
    <h2>Data safety & backup</h2>
    <div class="account-sync-card">
@@ -620,7 +641,7 @@ const SCHEDULE=[
 const KEY="medStudyV5";
 const OLD_KEYS=["studyCommandCentreV1"];
 const $=id=>document.getElementById(id);
-const blankState=()=>({version:6,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
+const blankState=()=>({version:7,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],courseOutlineProgress:{},reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
 if(!state){
@@ -628,7 +649,7 @@ if(!state){
  for(const k of OLD_KEYS){try{const old=JSON.parse(localStorage.getItem(k)||"null");if(old){state.startDate=old.startDate||state.startDate;state.days=old.days||{};state.seconds=old.seconds||0;state.reminders=old.reminders||state.reminders;if(old.notes)state.notesByCourse["ALL"]=old.notes;break;}}catch(e){}}
 }
 state={...blankState(),...state};
-state.days=state.days||{};state.notesByCourse=state.notesByCourse||{};state.flashcards=state.flashcards||[];state.questions=state.questions||[];state.reminders=state.reminders||{morning:"06:00",night:"21:30"};
+state.days=state.days||{};state.notesByCourse=state.notesByCourse||{};state.flashcards=state.flashcards||[];state.questions=state.questions||[];state.courseOutlineProgress=state.courseOutlineProgress||{};state.reminders=state.reminders||{morning:"06:00",night:"21:30"};
 let selectedDay=calcDay();let timerLeft=1500,timerId=null,timerRunning=false,audioCtx=null,alarmInterval=null,activePdfUrl=null,timerEndsAt=0,timerLastTick=0;
 let flashQueue=[],flashIndex=0,quizQueue=[],quizIndex=0,quizCorrect=0;
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1066,10 +1087,24 @@ $("bioDiagramReveal").onclick=()=>{bioDiagramRevealed=!bioDiagramRevealed;render
 $("flashCourse").onchange=renderBioDiagramModule;
 
 
-function backupData(){return {app:"MedStudy Command Centre",version:6,exportedAt:new Date().toISOString(),state};}
+function backupData(){return {app:"MedStudy Command Centre",version:7,exportedAt:new Date().toISOString(),state};}
 function exportBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("backupStatus").textContent="Backup downloaded. Keep it somewhere safe.";}
 $("exportBtn").onclick=exportBackup;$("backupNow").onclick=exportBackup;
-$("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Restore this backup? Current study data will be replaced."))return;const restored={...blankState(),...incoming};restored.flashcards=Array.isArray(incoming.flashcards)?incoming.flashcards:[];restored.questions=Array.isArray(incoming.questions)?incoming.questions:[];restored.notesByCourse=incoming.notesByCourse&&typeof incoming.notesByCourse==="object"?incoming.notesByCourse:{};if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;restored.days=incoming.days||{};state=restored;save();location.reload();}catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
+function mergeUnique(current,incoming){const map=new Map();[...(Array.isArray(current)?current:[]),...(Array.isArray(incoming)?incoming:[])].forEach(item=>{const key=item&&item.id?String(item.id):JSON.stringify(item);if(!map.has(key))map.set(key,item);});return [...map.values()];}
+$("restoreInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const incoming=parsed.state||parsed;if(!incoming||typeof incoming!=="object"||!incoming.days)throw new Error("This file is not a MedStudy backup.");if(!confirm("Merge this backup with the study data already on this device? Existing progress, notes, cards and questions will be preserved."))return;
+ const current=state,restored={...blankState(),...incoming,...current};
+ restored.startDate=current.startDate||incoming.startDate||Date.now();
+ restored.seconds=Math.max(Number(current.seconds)||0,Number(incoming.seconds)||0);
+ restored.days={...(incoming.days||{}),...(current.days||{})};
+ Object.keys(incoming.days||{}).forEach(day=>{const a=incoming.days[day]||{},b=current.days?.[day]||{};const checks=[0,1].map(i=>!!a.checks?.[i]||!!b.checks?.[i]);restored.days[day]={...a,...b,checks,complete:!!a.complete||!!b.complete||checks.every(Boolean)};});
+ restored.notesByCourse={...(incoming.notesByCourse||{}),...(current.notesByCourse||{})};
+ if(typeof incoming.notes==="string"&&!restored.notesByCourse.ALL)restored.notesByCourse.ALL=incoming.notes;
+ restored.flashcards=mergeUnique(current.flashcards,incoming.flashcards);
+ restored.questions=mergeUnique(current.questions,incoming.questions);
+ restored.courseOutlineProgress={...(incoming.courseOutlineProgress||{}),...(current.courseOutlineProgress||{})};
+ restored.reminders={...(incoming.reminders||{}),...(current.reminders||{})};
+ state=restored;save();$("backupStatus").textContent="Backup merged. Existing device records were preserved.";location.reload();
+ }catch(err){alert("Restore failed: "+err.message);}finally{e.target.value="";}};
 $("exportPDFList").onclick=async()=>{const docs=await dbGetAll();const data=docs.map(f=>({name:f.name,size:f.size,course:f.course||"",textExtracted:!!f.text,pages:f.pages||null}));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="medstudy-pdf-library-list.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 
 
@@ -1106,9 +1141,40 @@ async function loadQuestionBank(){
  }
 }
 async function loadStudyLessons(){
- try{const r=await fetch("./study-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();if($("smartNotesCourse")){$("smartNotesCourse").innerHTML='<option value="ALL">All courses</option>'+COURSES.map(c=>'<option value="'+c+'">'+c+'</option>').join("");renderSmartNotes();}}
+ try{const r=await fetch("./study-content.json",{cache:"no-store"});if(!r.ok)throw new Error("Lesson pack unavailable");const data=await r.json();studyLessons=Array.isArray(data.lessons)?data.lessons:[];$("lessonCount").textContent=studyLessons.length+" lessons loaded";$("lessonDay").innerHTML=Array.from({length:35},(_,i)=>'<option value="'+i+'">Day '+(i+1)+'</option>').join("");$("lessonDay").value=String(selectedDay);renderDailyLesson();renderCourseOutline();if($("smartNotesCourse")){$("smartNotesCourse").innerHTML='<option value="ALL">All courses</option>'+COURSES.map(c=>'<option value="'+c+'">'+c+'</option>').join("");renderSmartNotes();}}
  catch(e){$("lessonCount").textContent="Unavailable";$("lessonBody").textContent="The lesson library could not load. Check your connection and refresh the app.";}
 }
+
+function outlineKey(lesson){return [lesson.course,lesson.day,lesson.session,lesson.title].join("::");}
+function renderCourseOutline(){
+ const select=$("outlineCourse"),list=$("outlineTopics");if(!select||!list)return;
+ const previous=select.value||"ALL";
+ if(select.options.length<=1)select.innerHTML='<option value="ALL">All courses</option>'+COURSES.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
+ if(COURSES.includes(previous)||previous==="ALL")select.value=previous;
+ const course=select.value||"ALL",term=($("outlineSearch").value||"").trim().toLowerCase();
+ const rows=studyLessons.filter(l=>(course==="ALL"||l.course===course)&&(!term||(l.course+" "+l.title+" "+(l.overview||"")).toLowerCase().includes(term)));
+ const done=studyLessons.filter(l=>!!state.courseOutlineProgress[outlineKey(l)]).length;
+ const total=studyLessons.length;
+ $("outlineProgressCount").textContent=done+" / "+total+" topics completed";
+ $("outlineProgressBar").style.width=(total?done/total*100:0)+"%";
+ if(!rows.length){list.innerHTML='<p class="note">No matching topics found in the current lesson catalogue.</p>';return;}
+ const grouped=course==="ALL"?COURSES.filter(c=>rows.some(l=>l.course===c)):[course];
+ list.style.gridTemplateColumns="repeat(auto-fit,minmax(min(100%,280px),1fr))";
+ list.innerHTML=grouped.map(c=>{
+  const topics=rows.filter(l=>l.course===c);
+  return '<section class="module"><div class="row"><b>'+escapeHTML(c)+'</b><small>'+topics.filter(l=>state.courseOutlineProgress[outlineKey(l)]).length+'/'+topics.length+' done</small></div>'+topics.map(l=>{
+   const key=outlineKey(l),checked=!!state.courseOutlineProgress[key];
+   return '<label class="task" style="align-items:flex-start"><input type="checkbox" data-outline-key="'+escapeHTML(key)+'" '+(checked?'checked':'')+'><span style="flex:1"><strong>'+escapeHTML(l.title)+'</strong><small class="note">Day '+l.day+' • '+(l.session===0?'Morning':'Night')+'</small></span></label>';
+  }).join("")+'</section>';
+ }).join("");
+ list.querySelectorAll("[data-outline-key]").forEach(input=>input.addEventListener("change",()=>{
+  state.courseOutlineProgress[input.dataset.outlineKey]=input.checked;
+  save();renderCourseOutline();
+ }));
+}
+$("outlineCourse").addEventListener("change",renderCourseOutline);
+$("outlineSearch").addEventListener("input",renderCourseOutline);
+
 function renderSmartNotes(){
  const list=$("smartNotesList");if(!list)return;
  const course=$("smartNotesCourse").value||"ALL";
