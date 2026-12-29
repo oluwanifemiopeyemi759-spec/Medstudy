@@ -54,7 +54,8 @@ Status: preparation in progress. The live website is not yet a Play Store releas
 - [ ] Confirm Android target SDK is API 36 or higher in the generated native project
 - [ ] Add and validate a 512×512 Play Store app icon and required adaptive/maskable icon assets
 - [ ] Prepare feature graphic (1024×500) and genuine phone screenshots
-- [ ] Prepare short and full store descriptions, app category, contact details and support website
+- [x] Draft short and full store descriptions in PLAY_STORE_LISTING_DRAFT.md
+- [ ] Finalize store descriptions, app category, contact details and support website
 - [ ] Complete content rating, target audience, app access and Data safety forms accurately
 - [ ] Ensure the external account deletion URL is supplied in Play Console
 - [ ] Create a permanent upload key and protect it outside source control
