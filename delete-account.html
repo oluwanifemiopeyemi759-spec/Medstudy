@@ -24,6 +24,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+const API_BASE=(window.Capacitor?.isNativePlatform?.()||location.hostname==='localhost')?'https://medstudy-weld.vercel.app':'';
 $("deleteForm").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!$("confirm").checked)return;
