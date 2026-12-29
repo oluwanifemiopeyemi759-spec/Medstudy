@@ -71,3 +71,21 @@ Students should not need to configure Supabase themselves. In Vercel → Project
 The app fetches the public URL/key from `/api/public-config` so ordinary students can register and sign in without configuring Supabase. The authenticated account-deletion endpoint at `/api/delete-account` verifies the student's access token and deletes only that student's Auth account; the migration's foreign keys cascade-delete their `student_sync` and `sign_in_events` rows. The in-app and external deletion routes require authentication and explicit confirmation. Local-only PDFs and study data remain on each device and are not remotely erased.
 
 **Owner action still required:** add the three Vercel environment variables above, then redeploy and test registration, sign-in, sync and account deletion using a separate test account. Do not test deletion on the owner's primary account.
+
+
+## Android packaging (early test scaffold)
+
+The repository now has a Capacitor 9 configuration and a GitHub Actions workflow that can generate an Android debug APK for device testing. The workflow copies the static MedStudy app into `www/`, generates the Android project, syncs it, and builds `app-debug.apk`. The generated debug APK is a test build only; it is not a Play Store release bundle and is not signed with the app's permanent upload key.
+
+For a local Android project:
+1. Install Node.js 22, Java 21 and Android Studio with Android SDK 36.
+2. Run `npm install`.
+3. Run `npm run android:add` once to create the Android platform.
+4. Run `npm run android:sync` after web-app changes.
+5. Run `npm run android:debug` to build a debug APK.
+
+The workflow is `.github/workflows/android-debug.yml`. Its artifact must be installed and tested on a physical Android device before it is considered validated. The project still needs a signed Android App Bundle (AAB), permanent signing-key protection, release icon/graphics, store screenshots, policy declarations, and Play Console testing/review.
+
+## Play Store release gate
+
+See `PLAY_STORE_RELEASE_CHECKLIST.md` for the current release blockers and owner actions. Do not submit until account services, account deletion, privacy contact details, AI configuration, course-content review, Android device testing, signing and all Play Console declarations have been verified.
