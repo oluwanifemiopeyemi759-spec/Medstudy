@@ -40,11 +40,11 @@ Redeploy after adding the variables. Without the key, all local study tools rema
 
 ## Supabase setup and student accounts
 
-The app now includes email sign-up, sign-in, sign-out and a manual merge-first cloud-sync button. The Supabase project URL and publishable key are entered in the app's Account & Backup section and saved on that device. Passwords are sent to Supabase Auth and are not stored by MedStudy. The app does not upload PDF files.
+The app now includes email sign-up, sign-in, sign-out and a manual merge-first cloud-sync button. In-app AI tools require a signed-in student and enforce a rolling 20-request-per-account daily limit. The Supabase project URL and publishable key are entered in the app's Account & Backup section and saved on that device. Passwords are sent to Supabase Auth and are not stored by MedStudy. The app does not upload PDF files.
 
 1. In Supabase Dashboard, open project ntkghoijdqrxupzdkmys.
 2. Open SQL Editor → New query.
-3. Open supabase/migrations/001_medstudy_student_sync.sql in this GitHub repository, copy the complete SQL, paste it into the SQL Editor and press Run.
+3. Run both supabase/migrations/001_medstudy_student_sync.sql and supabase/migrations/002_medstudy_ai_usage.sql in the SQL Editor.
 4. In Authentication → URL Configuration, set the Site URL to https://medstudy-weld.vercel.app. Add the current MedStudy Vercel domain to Redirect URLs if Supabase asks for it.
 5. In Authentication → Providers → Email, keep Email enabled. For easiest first testing, email confirmation can remain enabled; after signing up, open the confirmation email before signing in.
 6. Open MedStudy → Account & Backup. Enter the project URL https://ntkghoijdqrxupzdkmys.supabase.co and the project's publishable key (starts with sb_publishable_). Never use a secret/service-role key.
@@ -67,6 +67,7 @@ Students should not need to configure Supabase themselves. In Vercel → Project
 - `SUPABASE_URL` = `https://ntkghoijdqrxupzdkmys.supabase.co`
 - `SUPABASE_PUBLISHABLE_KEY` = the project's public `sb_publishable_...` key. It is designed for browser use and is returned by `/api/public-config`.
 - `SUPABASE_SERVICE_ROLE_KEY` = the private service-role key. This must remain server-side in Vercel and must never be copied into browser code, GitHub, or chat.
+- `OPENAI_API_KEY` = the private OpenAI API key, only if the owner chooses to enable paid in-app AI features.
 
 The app fetches the public URL/key from `/api/public-config` so ordinary students can register and sign in without configuring Supabase. The authenticated account-deletion endpoint at `/api/delete-account` verifies the student's access token and deletes only that student's Auth account; the migration's foreign keys cascade-delete their `student_sync` and `sign_in_events` rows. The in-app and external deletion routes require authentication and explicit confirmation. Local-only PDFs and study data remain on each device and are not remotely erased.
 
