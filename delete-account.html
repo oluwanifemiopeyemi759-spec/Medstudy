@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030914"><title>Delete MedStudy account</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#073b7855,transparent 40%),#030914;color:#edf5ff;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;padding:20px}.panel{width:min(100%,560px);padding:24px;border:1px solid #1b4775;border-radius:20px;background:#071426;box-shadow:0 18px 55px #0008}h1{margin:0 0 8px;font-size:28px}p,.muted{color:#9bb1ce}.field{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #254b74;border-radius:10px;background:#030d1c;color:white;font:inherit}button{padding:12px 16px;border:1px solid #278ce0;border-radius:10px;background:#075fbd;color:white;font-weight:750;font:inherit;cursor:pointer}button:disabled{opacity:.5}.danger{background:#84283e;border-color:#c64e6b}.notice{padding:12px;border-left:3px solid #e6bd62;background:#292316;color:#f4dfb0;border-radius:8px;font-size:14px}.status{margin-top:14px;overflow-wrap:anywhere}.back{color:#75caff}
+</style>
+</head>
+<body><main class="panel">
+<a class="back" href="./index.html">← Back to MedStudy</a>
+<h1>Delete your MedStudy account</h1>
+<p>This page lets you request permanent deletion of your MedStudy account and its cloud-synced study records. This cannot be undone.</p>
+<div class="notice">Your PDFs are stored locally on each device and are not uploaded to MedStudy cloud sync. Deleting your account does not erase local PDFs or local-only study data; remove those separately from each device if you want them deleted.</div>
+<form id="deleteForm" style="margin-top:18px">
+<label>Email address<input class="field" id="email" type="email" autocomplete="username" required></label>
+<label>Password<input class="field" id="password" type="password" autocomplete="current-password" required></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 16px"><input id="confirm" type="checkbox" required style="margin-top:6px"> I understand this permanently deletes my MedStudy account and cloud-synced records.</label>
+<button class="danger" id="deleteBtn" type="submit">Sign in and delete account</button>
+</form>
+<p class="muted" id="status" role="status" aria-live="polite"></p>
+<p class="muted" style="font-size:12px">If you cannot sign in, contact the app owner using the support contact published in the MedStudy privacy policy.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);
+$("deleteForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!$("confirm").checked)return;
+ const btn=$("deleteBtn"),status=$("status");
+ btn.disabled=true;status.textContent="Signing in and verifying your account…";
+ try{
+  let cfg=null;
+  try{cfg=JSON.parse(localStorage.getItem("medstudySupabaseConfig")||"null")}catch(_){}
+  if(!cfg?.url||!cfg?.key)throw new Error("This browser has no saved MedStudy connection. Open MedStudy → Account & Backup on this device first, or contact the app owner.");
+  if(!window.supabase?.createClient)throw new Error("The secure sign-in library did not load. Check your internet connection and retry.");
+  const client=window.supabase.createClient(cfg.url,cfg.key);
+  const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error)throw error;
+  status.textContent="Account verified. Sending deletion request…";
+  const response=await fetch("./api/delete-account",{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token}});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Deletion could not be completed.");
+  await client.auth.signOut();
+  status.textContent="Your MedStudy account and cloud-synced records have been deleted.";
+  $("deleteForm").reset();
+ }catch(error){status.textContent=error.message||"Deletion failed. Please retry later.";btn.disabled=false;}
+});
+</script>
+</body></html>
