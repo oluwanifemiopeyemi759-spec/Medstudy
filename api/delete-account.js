@@ -10,6 +10,7 @@ module.exports = async function handler(req, res) {
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!url || !serviceKey) return res.status(503).json({ error: "Account deletion is not configured yet. Contact MedStudy support." });
   if (!token) return res.status(401).json({ error: "Sign in again before requesting deletion." });
+  if (req.body?.confirm !== true) return res.status(400).json({ error: "Explicit deletion confirmation is required." });
   try {
     const verified = await fetch(url + "/auth/v1/user", {
       headers: { apikey: serviceKey, Authorization: "Bearer " + token }
