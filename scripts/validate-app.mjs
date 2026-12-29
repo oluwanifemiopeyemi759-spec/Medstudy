@@ -31,7 +31,15 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifes
 if (manifest.name !== 'MedStudy' || !Array.isArray(manifest.icons) || !manifest.icons.length) {
   throw new Error('PWA manifest is incomplete.');
 }
-for (const page of ['delete-account.html', 'owner-dashboard.html']) {\n  const pageHtml = fs.readFileSync(path.join(root, page), 'utf8');\n  for (const match of pageHtml.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {\n    if (/\\bsrc\\s*=/.test(match[1] || '')) continue;\n    if ((match[2] || '').trim()) new vm.Script(match[2], { filename: page + '.inline.js' });\n  }\n}\n\nconst worker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+for (const page of ['delete-account.html', 'owner-dashboard.html']) {
+  const pageHtml = fs.readFileSync(path.join(root, page), 'utf8');
+  for (const match of pageHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc\s*=/.test(match[1] || '')) continue;
+    if ((match[2] || '').trim()) new vm.Script(match[2], { filename: page + '.inline.js' });
+  }
+}
+
+const worker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 if (!worker.includes('delete-account.html') || !worker.includes("url.pathname.startsWith('/api/')")) {
   throw new Error('Offline shell must cache the deletion page and bypass dynamic API responses.');
 }
