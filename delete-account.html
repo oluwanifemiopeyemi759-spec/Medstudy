@@ -31,18 +31,22 @@ $("deleteForm").addEventListener("submit",async event=>{
  btn.disabled=true;status.textContent="Signing in and verifying your account…";
  try{
   let cfg=null;
-  try{cfg=JSON.parse(localStorage.getItem("medstudySupabaseConfig")||"null")}catch(_){}
-  if(!cfg?.url||!cfg?.key)throw new Error("This browser has no saved MedStudy connection. Open MedStudy → Account & Backup on this device first, or contact the app owner.");
+  const configResponse=await fetch("./api/public-config",{cache:"no-store"});
+  cfg=await configResponse.json().catch(()=>({}));
+  if(!configResponse.ok||!cfg.url||!cfg.key){
+   try{cfg=JSON.parse(localStorage.getItem("medstudySupabaseConfig")||"null")}catch(_){}
+  }
+  if(!cfg?.url||!cfg?.key)throw new Error("MedStudy account services are not configured. Please retry later or contact the app owner.");
   if(!window.supabase?.createClient)throw new Error("The secure sign-in library did not load. Check your internet connection and retry.");
   const client=window.supabase.createClient(cfg.url,cfg.key);
   const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
   if(error)throw error;
   status.textContent="Account verified. Sending deletion request…";
-  const response=await fetch("./api/delete-account",{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token}});
+  const response=await fetch("./api/delete-account",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token},body:JSON.stringify({confirm:true})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"Deletion could not be completed.");
   await client.auth.signOut();
-  status.textContent="Your MedStudy account and cloud-synced records have been deleted.";
+  status.textContent="Your MedStudy account and cloud-synced records have been deleted. Local-only study data and PDFs on this device remain; other devices are not remotely cleared.";
   $("deleteForm").reset();
  }catch(error){status.textContent=error.message||"Deletion failed. Please retry later.";btn.disabled=false;}
 });
