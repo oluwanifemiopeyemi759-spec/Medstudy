@@ -355,6 +355,12 @@ body.cbt-open{overflow:hidden}
    <label class="label" for="notesCourse">Save notes under</label><select class="field" id="notesCourse"></select>
    <textarea class="field" id="notes" placeholder="Write what you understood, confusing points, mistakes, formulas and topics to revisit…" style="margin-top:8px"></textarea>
    <div class="row" style="margin-top:8px"><span class="note" id="notesStatus">Auto-saves on this device.</span><button class="ghost" id="clearNotes">Clear these notes</button></div>
+   <div style="height:1px;background:#17375d;margin:16px 0"></div>
+   <div class="row"><h3 style="margin:0">My uploaded notes</h3><span class="tag" id="noteFileCount">0 notes</span></div>
+   <p class="note">Upload class notes in TXT or Markdown format. They stay on this device and can be viewed, saved or removed.</p>
+   <input class="field" type="file" id="noteInput" accept=".txt,.md,text/plain,text/markdown" multiple>
+   <div class="note" id="noteStatus" style="margin-top:8px">No note files uploaded yet.</div>
+   <div id="noteFileList"></div>
   </section>
 
   <section class="card s6" id="library">
@@ -651,7 +657,7 @@ async function addBuiltInPdf(id){
  }catch(e){$('pdfStatus').textContent='Could not add '+d.title+': '+e.message;if(btn){btn.disabled=false;btn.textContent='Add to this device';}}
 }
 async function renderPdfList(){
- try{const files=await dbGetAll();$('pdfCount').textContent=files.length+' documents on this device';const filtered=state.activeCourse&&state.activeCourse!=='ALL'?files.filter(f=>!f.course||f.course===state.activeCourse):files;
+ try{const allFiles=await dbGetAll();const files=allFiles.filter(f=>f.kind!=="note");$('pdfCount').textContent=files.length+' documents on this device';const filtered=state.activeCourse&&state.activeCourse!=='ALL'?files.filter(f=>!f.course||f.course===state.activeCourse):files;
  $('pdfList').innerHTML=filtered.length?filtered.map(f=>`<div class="file-row"><div style="min-width:0"><b>${escapeHTML(f.name)}</b><div class="note">${fmtSize(f.size)} • ${escapeHTML(f.course||'Uncategorised')} • ${f.text?'Text extracted':'Text not extracted'}${f.builtIn?' • Built-in material':''}</div></div><div class="file-actions"><button data-openpdf="${f.id}">Open</button><button data-extractpdf="${f.id}">${f.text?'Re-extract':'Extract text'}</button><button data-downloadpdf="${f.id}">Save</button><button class="danger" data-deletepdf="${f.id}">Remove</button></div></div>`).join(''):'<p class="note">No PDFs added to this device yet. Choose from the built-in catalogue below or upload your own.</p>';
  $('docSelect').innerHTML='<option value="">Choose extracted PDF</option>'+files.filter(f=>f.text).map(f=>`<option value="${f.id}">${escapeHTML(f.name)}</option>`).join('');
  document.querySelectorAll('[data-openpdf]').forEach(b=>b.onclick=()=>openPdf(b.dataset.openpdf));document.querySelectorAll('[data-extractpdf]').forEach(b=>b.onclick=()=>extractPdf(b.dataset.extractpdf));document.querySelectorAll('[data-downloadpdf]').forEach(b=>b.onclick=()=>downloadPdf(b.dataset.downloadpdf));document.querySelectorAll('[data-deletepdf]').forEach(b=>b.onclick=()=>removePdf(b.dataset.deletepdf));
@@ -661,6 +667,21 @@ async function renderPdfList(){
  }catch(e){$('pdfStatus').textContent='PDF storage could not be opened in this browser: '+e.message;}
 }
 $("pdfInput").onchange=async e=>{const files=[...e.target.files||[]];if(!files.length)return;$("pdfStatus").textContent="Saving PDF files…";for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});}catch(err){$("pdfStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}e.target.value="";$("pdfStatus").textContent="PDF upload complete. Files stay in this browser on this device.";await renderPdfList();};
+ 
+async function renderNoteFiles(){
+ const all=await dbGetAll();const notes=all.filter(f=>f.kind==="note").sort((a,b)=>(b.added||0)-(a.added||0));
+ $("noteFileCount").textContent=notes.length+" notes";
+ $("noteFileList").innerHTML=notes.length?notes.map(n=>'<div class="file-row"><div style="min-width:0"><b>'+escapeHTML(n.name)+'</b><div class="note">'+fmtSize(n.size)+' • Uploaded note</div></div><div class="file-actions"><button data-viewnote="'+n.id+'">View</button><button data-savenote="'+n.id+'">Save</button><button class="danger" data-deletenote="'+n.id+'">Remove</button></div></div>').join(""):'<p class="note">Your uploaded notes will appear here.</p>';
+ document.querySelectorAll("[data-viewnote]").forEach(b=>b.onclick=()=>openPdf(b.dataset.viewnote));
+ document.querySelectorAll("[data-savenote]").forEach(b=>b.onclick=()=>downloadPdf(b.dataset.viewnote));
+ document.querySelectorAll("[data-deletenote]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this note from this device?"))return;await dbDelete(b.dataset.deletenote);await renderNoteFiles();$("noteStatus").textContent="Note removed.";});
+}
+$("noteInput").onchange=async e=>{
+ const files=[...e.target.files||[]];if(!files.length)return;$("noteStatus").textContent="Saving note files…";
+ for(const file of files){const name=file.name.toLowerCase();if(!name.endsWith(".txt")&&!name.endsWith(".md"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),kind:"note",name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",added:Date.now()});}catch(err){$("noteStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}
+ e.target.value="";$("noteStatus").textContent="Note upload complete. Files are stored on this device.";await renderNoteFiles();
+};
+
 async function openPdf(id){try{const f=await dbGet(id);if(!f)return;if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=URL.createObjectURL(f.blob);$("pdfDialogTitle").textContent=f.name;$("pdfFrame").src=activePdfUrl;$("pdfDialog").showModal();}catch(e){alert("Could not open PDF: "+e.message);}}
 function closePdf(){ $("pdfDialog").close();$("pdfFrame").src="about:blank";if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}
 $("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(activePdfUrl){URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}});
@@ -1220,7 +1241,7 @@ $("weaknessCourse").onchange=renderWeakness;$("refreshWeakness").onclick=renderW
 
 async function init(){
  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(e){}
- fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();renderBank();renderCourses();renderBioDiagramModule();showClock();
+ fillCourseSelects();fillReminderFields();renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();renderFlashList();renderBank();initFormulaCentre();renderWeakness();await loadStudyLessons();await loadQuestionBank();await loadBuiltInCatalogue();await renderPdfList();await renderNoteFiles();renderBank();renderCourses();renderBioDiagramModule();showClock();
 }
 init().catch(e=>console.error(e));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker unavailable",err)));}
