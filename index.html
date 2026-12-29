@@ -1131,7 +1131,7 @@ function decodeSmartQuestion(){
  const raw=$("smartQuestion").value.trim(),out=$("smartQuestionAnalysis");
  if(!raw){out.textContent="Paste a question first. The decoder will identify wording clues and suggest a solving approach.";return;}
  const text=raw.toLowerCase();
- const has=words=>words.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\$("smartNotesCourse").onchange=renderSmartNotes;")+"\\b","i").test(text));
+ const has=words=>words.filter(w=>new RegExp("\\b"+w+"\\b","i").test(text));
  const negative=has(["not","except","incorrect","false","least","excluding","never"]);
  const priority=has(["best","most","primarily","main","major","chief","principal"]);
  const sequence=has(["first","next","initial","immediate","priority","before"]);
