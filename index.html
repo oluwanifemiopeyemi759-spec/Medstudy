@@ -209,7 +209,7 @@ body.cbt-open{overflow:hidden}
 <header class="app-rail">
  <div class="rail-brand"><div class="brand-mark">M<span>+</span></div><div class="brand-name">MedStudy</div><div class="sub">STUDY • PRACTISE • EXCEL</div></div>
  <nav aria-label="Main navigation">
-  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision">▣ <span>Flashcards & CBT</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
+  <a class="active" href="#home">⌂ <span>Home</span></a><a href="#mission">▦ <span>35-Day Mission</span></a><a href="#dailyLesson">📘 <span>Daily Study</span></a><a href="#courses">✚ <span>My Courses</span></a><a href="#library">▤ <span>PDF Library</span></a><a href="#tutor">✧ <span>Study Assistant</span></a><a href="#revision" data-workspace-tab="flashTab">▧ <span>Flashcards</span></a><a href="#revision" data-workspace-tab="quizTab">☷ <span>CBT Centre</span></a><a href="#weakness">◈ <span>Weakness Detector</span></a><a href="#formulaCentre">∑ <span>Formula Centre</span></a><a href="#scientificCalc">🧮 <span>Calculator</span></a><a href="#timer">◷ <span>Focus Timer</span></a><a href="#reminders">🔔 <span>Reminders</span></a><a href="#notesPanel">✎ <span>My Notes</span></a><a href="#backup">⚙ <span>Account & Backup</span></a>
  </nav>
  <div class="rail-premium"><div>♛ <b>PREMIUM LEARNER</b></div><small>Dream • Study • Achieve</small></div>
  <div class="rail-profile"><div class="avatar">SK</div><div><b>SN Kayode Opeyemi</b><small>Oluwanifemi • Nursing Science</small></div></div>
@@ -240,8 +240,8 @@ body.cbt-open{overflow:hidden}
   <a href="#dailyLesson"><span class="quick-icon cards">📘</span><b>Daily Study</b><small>Open today’s lesson</small></a>
   <a href="#scientificCalc"><span class="quick-icon quiz">∑</span><b>Calculator</b><small>Scientific tools</small></a>
   <a href="#library"><span class="quick-icon pdf">▤</span><b>PDF Library</b><small>Read & organise</small></a>
-  <a href="#revision"><span class="quick-icon cards">▧</span><b>Flashcards</b><small>Active recall</small></a>
-  <a href="#revision"><span class="quick-icon quiz">☷</span><b>CBT Centre</b><small>Test yourself</small></a>
+  <a href="#revision" data-workspace-tab="flashTab"><span class="quick-icon cards">▧</span><b>Flashcards</b><small>Open flashcard review</small></a>
+  <a href="#revision" data-workspace-tab="quizTab"><span class="quick-icon quiz">☷</span><b>CBT Centre</b><small>Open exam setup</small></a>
   <a href="#tutor"><span class="quick-icon ai">✧</span><b>Study Assistant</b><small>Find PDF passages</small></a>
   <a href="#timer"><span class="quick-icon focus">◷</span><b>Focus Timer</b><small>Protect your focus</small></a>
  </section>
@@ -1286,7 +1286,17 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   const id=href.slice(1);
   if(!document.getElementById(id))return;
   event.preventDefault();
+  const tabId=link.dataset.workspaceTab;
+  if(tabId){
+   const tabButton=document.querySelector('[data-tab="'+tabId+'"]');
+   if(tabButton)tabButton.click();
+  }
   openWorkspace(id);
+  if(id==="revision"){
+   const activeTab=document.querySelector('[data-tab].active');
+   const tabNames={flashTab:"Flashcards",questionTab:"Question bank",quizTab:"CBT Centre",clinicalTab:"Clinical learning map"};
+   title.textContent=tabNames[activeTab?.dataset.tab]||"Revision Studio";
+  }
  });
  if(location.hash&&document.getElementById(location.hash.slice(1))&&location.hash!=="#home"){
   const id=location.hash.slice(1);
