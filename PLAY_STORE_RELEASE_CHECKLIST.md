@@ -38,8 +38,10 @@ Status: preparation in progress. The live website is not yet a Play Store releas
 
 ## AI study features
 - [x] Server-side AI endpoint exists at api/study.js
-- [ ] Verify the student-facing Tutor, flashcard-generation and CBT-generation screens actually call the endpoint
+- [x] Wire the student-facing Tutor, flashcard-generation and CBT-generation controls to the secure endpoint
+- [x] Require a signed-in account for in-app AI requests and add a rolling 20-request daily account limit
 - [ ] Configure OPENAI_API_KEY privately in Vercel if AI features are to be enabled
+- [ ] Apply supabase/migrations/002_medstudy_ai_usage.sql before enabling the AI service
 - [ ] Test rate limits, failure states, malformed AI output, cost controls and safe Nursing/clinical-study boundaries
 - [ ] Confirm AI requests send only necessary excerpts and never upload whole PDF libraries by default
 
