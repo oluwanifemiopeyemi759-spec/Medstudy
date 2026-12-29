@@ -90,3 +90,7 @@ The workflow is `.github/workflows/android-debug.yml`. Its artifact must be inst
 ## Play Store release gate
 
 See `PLAY_STORE_RELEASE_CHECKLIST.md` for the current release blockers and owner actions. Do not submit until account services, account deletion, privacy contact details, AI configuration, course-content review, Android device testing, signing and all Play Console declarations have been verified.
+
+
+## Private owner dashboard
+The private owner dashboard is available at `/owner-dashboard.html`. It shows aggregate registrations, active accounts, cloud-backup counts and sign-in totals without exposing student emails or study content. Configure `MEDSTUDY_OWNER_EMAIL` in Vercel Production to the exact owner account email. The endpoint verifies the signed-in user's email server-side and requires the private service-role key.
