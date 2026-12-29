@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 .notice{padding:10px 12px;background:#2b2a20;border-left:3px solid var(--gold);border-radius:8px;color:#f4e4b5;font-size:13px}
 .good{color:var(--teal)}.warn{color:var(--gold)}.error{color:var(--red)}.result{white-space:pre-wrap;background:#081b24;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px;max-height:360px;overflow:auto}
 details{background:#102b35;border:1px solid var(--line);border-radius:11px;padding:10px;margin:7px 0}summary{cursor:pointer;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-dialog{max-width:min(900px,95vw);width:95vw;max-height:90vh;background:#0a202a;color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px}dialog::backdrop{background:#000b}dialog iframe{width:100%;height:70vh;border:0;background:white}
+dialog{max-width:min(900px,95vw);width:95vw;max-height:90vh;background:#0a202a;color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px}dialog::backdrop{background:#000b}.pdf-viewer-pages{width:100%;height:72vh;max-height:72vh;overflow:auto;display:flex;justify-content:center;align-items:flex-start;background:#111;border:1px solid var(--line);border-radius:10px;padding:8px}.pdf-viewer-pages canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 3px 18px #0008}
 .hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
 @media(max-width:850px){.s8,.s4,.s6{grid-column:span 12}.course-grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){main{padding:15px 11px 40px}.stats{grid-template-columns:repeat(2,1fr)}.course-grid,.module-grid{grid-template-columns:1fr 1fr}.day-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.split{grid-template-columns:1fr}.card{padding:14px}header{padding:10px}.brand{font-size:16px}}
@@ -604,7 +604,7 @@ body.cbt-open{overflow:hidden}
  <div id="workspaceContent" class="workspace-content"></div>
 </div>
 
-<dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></dialog>
+<dialog id="pdfDialog"><div class="row"><strong id="pdfDialogTitle">PDF viewer</strong><button class="danger" id="closePdf">Close</button></div><div class="row" style="margin:10px 0"><button id="pdfPrev" disabled>← Previous page</button><span id="pdfPageLabel" class="note">Preparing PDF…</span><button id="pdfNext" disabled>Next page →</button></div><div id="pdfViewerStatus" class="note" role="status"></div><div id="pdfViewerPages" class="pdf-viewer-pages"><canvas id="pdfViewerCanvas" aria-label="PDF page"></canvas></div></dialog>
 
 <style id="medstudy-learning-intelligence">.smart-note-item{background:linear-gradient(145deg,#0a1e35,#071326);border:1px solid #204b73;margin:9px 0}.smart-note-item summary{line-height:1.5}.smart-note-content{padding:10px 2px 2px;font-size:13px;line-height:1.65}.smart-note-content h4{color:#a9e1ff;margin:12px 0 5px}.smart-note-content ul{padding-left:20px}.smart-note-content li{margin:5px 0}
 .smart-panel{border:1px solid #1b4c7a;background:linear-gradient(145deg,#07172b,#081326);box-shadow:0 16px 42px #0005}.smart-panel h2{margin:3px 0 0}.smart-panel .eyebrow{font-size:10px;letter-spacing:1.5px;color:#64cfff;font-weight:800}
@@ -667,7 +667,7 @@ if(!state){
 }
 state={...blankState(),...state};
 state.days=state.days||{};state.notesByCourse=state.notesByCourse||{};state.flashcards=state.flashcards||[];state.questions=state.questions||[];state.courseOutlineProgress=state.courseOutlineProgress||{};state.reminders=state.reminders||{morning:"06:00",night:"21:30"};
-let selectedDay=calcDay();let timerLeft=1500,timerId=null,timerRunning=false,audioCtx=null,alarmInterval=null,activePdfUrl=null,timerEndsAt=0,timerLastTick=0;
+let selectedDay=calcDay();let timerLeft=1500,timerId=null,timerRunning=false,audioCtx=null,alarmInterval=null,activePdfUrl=null,activePdfDocument=null,activePdfPage=1,activePdfRenderTask=null,timerEndsAt=0,timerLastTick=0;
 let flashQueue=[],flashIndex=0,quizQueue=[],quizIndex=0,quizCorrect=0;
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveStatus").textContent="Saved on this device";}catch(e){$("saveStatus").textContent="Storage is full — export a backup and remove large notes.";}}
@@ -761,16 +761,61 @@ async function renderPdfList(){
 }
 $("pdfInput").onchange=async e=>{const files=[...e.target.files||[]];if(!files.length)return;$("pdfStatus").textContent="Saving PDF files…";for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});}catch(err){$("pdfStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}e.target.value="";$("pdfStatus").textContent="PDF upload complete. Files stay in this browser on this device.";await renderPdfList();};
  
-async function openPdf(id){try{const f=await dbGet(id);if(!f)return;if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=URL.createObjectURL(f.blob);$("pdfDialogTitle").textContent=f.name;$("pdfFrame").src=activePdfUrl;$("pdfDialog").showModal();}catch(e){alert("Could not open PDF: "+e.message);}}
-function closePdf(){ $("pdfDialog").close();$("pdfFrame").src="about:blank";if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}
-$("closePdf").onclick=closePdf;$("pdfDialog").addEventListener("close",()=>{if(activePdfUrl){URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}});
+async function renderPdfPage(){
+ if(!activePdfDocument)return;
+ const page=await activePdfDocument.getPage(activePdfPage),canvas=$("pdfViewerCanvas"),box=$("pdfViewerPages");
+ const base=page.getViewport({scale:1}),available=Math.max(260,Math.min(box.clientWidth-20,1000)),scale=available/base.width,dpr=Math.min(2,window.devicePixelRatio||1),viewport=page.getViewport({scale:scale*dpr});
+ canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+ canvas.style.width=Math.ceil(base.width*scale)+"px";canvas.style.height=Math.ceil(base.height*scale)+"px";
+ $("pdfPageLabel").textContent="Page "+activePdfPage+" of "+activePdfDocument.numPages;
+ $("pdfPrev").disabled=activePdfPage<=1;$("pdfNext").disabled=activePdfPage>=activePdfDocument.numPages;
+ if(activePdfRenderTask){try{activePdfRenderTask.cancel();}catch(e){}}
+ activePdfRenderTask=page.render({canvasContext:canvas.getContext("2d"),viewport});
+ try{await activePdfRenderTask.promise;$("pdfViewerStatus").textContent="";}catch(e){if(e.name!=="RenderingCancelledException")throw e;}
+}
+async function openPdf(id){
+ try{
+  const f=await dbGet(id);if(!f)throw new Error("This PDF is no longer stored on this device.");
+  $("pdfDialogTitle").textContent=f.name;$("pdfViewerStatus").textContent="Opening PDF…";$("pdfPageLabel").textContent="Preparing PDF…";$("pdfDialog").showModal();
+  if(activePdfRenderTask){try{activePdfRenderTask.cancel();}catch(e){}}
+  if(activePdfDocument){try{await activePdfDocument.destroy();}catch(e){}}
+  const pdfjs=await loadPdfJs();activePdfDocument=await pdfjs.getDocument({data:await f.blob.arrayBuffer()}).promise;activePdfPage=1;
+  await renderPdfPage();
+ }catch(e){$("pdfViewerStatus").textContent="Could not open PDF: "+e.message;$("pdfPageLabel").textContent="PDF unavailable";}
+}
+function closePdf(){
+ $("pdfDialog").close();
+ if(activePdfRenderTask){try{activePdfRenderTask.cancel();}catch(e){}activePdfRenderTask=null;}
+ if(activePdfDocument){try{activePdfDocument.destroy();}catch(e){}activePdfDocument=null;}
+ if(activePdfUrl){URL.revokeObjectURL(activePdfUrl);activePdfUrl=null;}
+ $("pdfViewerCanvas").width=1;$("pdfViewerCanvas").height=1;$("pdfViewerStatus").textContent="";
+}
+$("closePdf").onclick=closePdf;
+$("pdfPrev").onclick=()=>{if(activePdfPage>1){activePdfPage--;renderPdfPage().catch(e=>$("pdfViewerStatus").textContent=e.message);}};
+$("pdfNext").onclick=()=>{if(activePdfDocument&&activePdfPage<activePdfDocument.numPages){activePdfPage++;renderPdfPage().catch(e=>$("pdfViewerStatus").textContent=e.message);}};
+$("pdfDialog").addEventListener("close",()=>{if(activePdfRenderTask){try{activePdfRenderTask.cancel();}catch(e){}activePdfRenderTask=null;}if(activePdfDocument){try{activePdfDocument.destroy();}catch(e){}activePdfDocument=null;}});
 async function downloadPdf(id){const f=await dbGet(id);if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement("a");a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
 async function removePdf(id){if(!confirm("Remove this PDF from this browser?"))return;await dbDelete(id);await renderPdfList();$("pdfStatus").textContent="PDF removed from this device.";}
 async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF reader did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};script.onerror=()=>reject(new Error("Could not load the PDF text reader. Connect to the internet and try again."));document.head.appendChild(script);});}
-async function extractPdf(id){$("pdfStatus").textContent="Preparing PDF text extraction…";try{const f=await dbGet(id);if(!f)return;const pdfjs=await loadPdfJs();const buffer=await f.blob.arrayBuffer();const pdf=await pdfjs.getDocument({data:buffer}).promise;let full="";for(let p=1;p<=Math.min(pdf.numPages,120);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const line=content.items.map(x=>String(x.str||"")+(x.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").trim();full+=`
-
-[Page ${p}]
-${line}`;if(full.length>1800000)break;}f.text=full.slice(0,1800000);f.pages=pdf.numPages;await dbPut(f);$("pdfStatus").textContent=`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;await renderPdfList();}catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}}
+async function extractPdf(id){
+ $("pdfStatus").textContent="Preparing PDF text extraction…";
+ try{
+  const f=await dbGet(id);if(!f)return;
+  const pdfjs=await loadPdfJs(),pdf=await pdfjs.getDocument({data:await f.blob.arrayBuffer()}).promise;
+  let full="",emptyPages=0;
+  for(let p=1;p<=Math.min(pdf.numPages,120);p++){
+   const page=await pdf.getPage(p),content=await page.getTextContent();
+   const line=(content.items||[]).map(x=>String(x.str||"")+(x.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim();
+   if(line.length<20)emptyPages++;
+   full+=`\n\n[Page ${p}]\n${line||"[No selectable text on this page]"}`;
+   if(full.length>1800000)break;
+  }
+  f.text=full.slice(0,1800000);f.pages=pdf.numPages;f.extractionMeta={emptyPages,extractedAt:Date.now()};
+  await dbPut(f);
+  $("pdfStatus").textContent=emptyPages===Math.min(pdf.numPages,120)?"No selectable text found. This appears to be a scanned PDF and needs OCR before it can be searched.":`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${emptyPages?emptyPages+" page(s) have no selectable text.":""} ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;
+  await renderPdfList();
+ }catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}
+}
 async function getSelectedDocument(){const id=$("docSelect").value;if(!id)return null;return await dbGet(id);}
 const SEARCH_STOPWORDS=new Set(["the","and","for","with","that","this","from","what","when","where","which","into","does","your","about","have","will","are","was","were","use","using","how","can","could","would","should","please","find","answer","explain","describe","define","give","show","course","notes","pdf","tell","me","is","are","of","in","on","to","a","an"]);
 function words(s){return (String(s||"").toLowerCase().match(/[a-z0-9]{2,}/g)||[]).filter(w=>!SEARCH_STOPWORDS.has(w));}
@@ -814,27 +859,21 @@ function rankPdfPassages(query,text){
  const terms=[...new Set(words(query))];if(!terms.length)return[];
  const expanded=new Set(terms);terms.forEach(word=>(SEARCH_SYNONYMS[word]||[]).forEach(item=>expanded.add(item)));
  const chunks=splitPdfChunks(text);if(!chunks.length)return[];
- let ranked=chunks.map((chunk,index)=>{
+ const minimumHits=Math.min(2,terms.length);
+ const ranked=chunks.map((chunk,index)=>{
   const body=chunk.text.toLowerCase(),tokens=new Set(words(body));let hits=0,score=0;const matched=[];
   terms.forEach(word=>{
    if(tokens.has(word)||tokens.has(stemSearchTerm(word))){hits++;score+=5;matched.push(word);}
    else if(word.length>3&&body.includes(word)){hits++;score+=3;matched.push(word);}
   });
-  expanded.forEach(word=>{if(!terms.includes(word)&&(tokens.has(word)||tokens.has(stemSearchTerm(word))))score+=1;});
-  if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=8;
-  score+=3*hits/Math.max(1,terms.length);
-  return {...chunk,index,hits,score,matched};
+  let synonymHits=0;
+  expanded.forEach(word=>{if(!terms.includes(word)&&(tokens.has(word)||tokens.has(stemSearchTerm(word))){score+=0.5;synonymHits++;}});
+  if(query.trim().length>5&&body.includes(query.trim().toLowerCase()))score+=4;
+  score+=2*hits/Math.max(1,terms.length);
+  return {...chunk,index,hits,score,matched,synonymHits};
  }).sort((a,b)=>b.score-a.score);
- let found=ranked.filter(item=>item.score>=2).slice(0,5);
- if(!found.length){
-  const queryGrams=makeSearchGrams(terms.join(" "));
-  ranked=ranked.map(item=>{
-   const chunkGrams=makeSearchGrams(item.text),intersection=[...queryGrams].filter(g=>chunkGrams.has(g)).length;
-   return {...item,score:intersection/Math.max(1,queryGrams.size)};
-  }).sort((a,b)=>b.score-a.score);
-  found=ranked.filter(item=>item.score>=0.055).slice(0,3);
- }
- return found;
+ // Do not use fuzzy trigram matches as "relevant" evidence: they produced unrelated passages.
+ return ranked.filter(item=>item.hits>=minimumHits&&item.score>=5).slice(0,5);
 }
 let lastPrompt="";
 $("findPassages").onclick=async()=>{
@@ -1181,26 +1220,20 @@ let cbtState=null,cbtTimerId=null;
 let bioDiagramIndex=0,bioDiagramRevealed=false;
 async function loadQuestionBank(){
  try{
-  const files=["./question-bank.json","./question-bank-expansion-a.json","./question-bank-expansion-b.json"];
-  const responses=await Promise.all(files.map(url=>fetch(url,{cache:"no-store"})));
-  const failed=responses.findIndex(r=>!r.ok);
-  if(failed>=0)throw new Error("Could not load question file "+(failed+1)+" (HTTP "+responses[failed].status+")");
-  const payloads=await Promise.all(responses.map(r=>r.json()));
-  const all=[];
-  payloads.forEach((payload,index)=>{
-   const rows=index===0?payload.questions:payload.questions;
-   if(!Array.isArray(rows))throw new Error("Invalid question data in file "+(index+1));
-   all.push(...rows);
-  });
+  // Keep the core lesson-based bank available; pause the two generated expansion files.
+  // Their distractors were found to mix unrelated subjects and must be reviewed before use.
+  const response=await fetch("./question-bank.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Could not load the core question bank (HTTP "+response.status+")");
+  const payload=await response.json(),all=payload.questions;
+  if(!Array.isArray(all))throw new Error("The core question bank has an invalid format.");
   const ids=new Set();
   const valid=all.filter(q=>{
    if(!q||!q.id||ids.has(q.id)||!q.course||!q.question||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||q.answer!==q.options[q.correctIndex]||!q.explanation||!q.topic)return false;
    ids.add(q.id);return true;
   });
-  if(valid.length!==all.length)throw new Error("Question validation failed: "+(all.length-valid.length)+" invalid or duplicate records");
-  if(valid.length!==5000)throw new Error("Expected 5,000 questions; found "+valid.length+".");
+  if(valid.length!==all.length)throw new Error("Core question validation failed: "+(all.length-valid.length)+" invalid or duplicate records");
   questionBankData=valid;
-  if($("cbtPoolCount"))$("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" validated questions loaded • "+COURSES.length+" courses";
+  if($("cbtPoolCount"))$("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" core questions loaded • generated expansion bank paused for quality review";
   renderCourses();
  }catch(error){
   questionBankData=[];
