@@ -2,6 +2,7 @@
 const allowedOrigins = new Set([
   'https://medstudy-weld.vercel.app',
   'https://medstudy-git-main-medstudy5.vercel.app',
+  'https://localhost',
   'capacitor://localhost',
   'http://localhost'
 ]);
