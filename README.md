@@ -4,7 +4,8 @@
 - Personal 35-day mission and two-session daily tracker
 - Course organisation for the eight FUOYE theory courses
 - Focus timer with elapsed-time correction and active-session recovery after reload
-- Local-first notes, flashcards, question bank and study backup/restore
+- Local-first notes, flashcards, question bank and merge-first study backup/restore
+- Supabase email sign-up/sign-in, sign-out, per-user cloud state sync and sign-in event logging (after project setup)
 - PDF storage in browser IndexedDB, built-in browser PDF viewing and PDF text extraction
 - Local PDF passage finder (no AI key required)
 - Secure Vercel AI endpoint for tutor answers, flashcard generation and four-option CBT generation
@@ -37,15 +38,24 @@ Redeploy after adding the variables. Without the key, all local study tools rema
 7. After configuring the API key, test AI Tutor, flashcard generation and CBT generation.
 
 
-## Supabase account and sync foundation
+## Supabase setup and student accounts
 
-The SQL foundation is in `supabase/migrations/001_medstudy_student_sync.sql`.
-For project `ntkghoijdqrxupzdkmys`, open Supabase Dashboard → SQL Editor, paste and run that migration. It creates per-user sync storage and sign-in event records with Row Level Security. It does not enable client sync by itself; the app's auth and sync flow must be implemented and tested before cloud sync is advertised.
+The app now includes email sign-up, sign-in, sign-out and a manual merge-first cloud-sync button. The Supabase project URL and publishable key are entered in the app's Account & Backup section and saved on that device. Passwords are sent to Supabase Auth and are not stored by MedStudy. The app does not upload PDF files.
 
-Use only the project's publishable key in browser code. Never place the `service_role` key or database password in the app or repository.
+1. In Supabase Dashboard, open project ntkghoijdqrxupzdkmys.
+2. Open SQL Editor → New query.
+3. Open supabase/migrations/001_medstudy_student_sync.sql in this GitHub repository, copy the complete SQL, paste it into the SQL Editor and press Run.
+4. In Authentication → URL Configuration, set the Site URL to https://medstudy-weld.vercel.app. Add the current MedStudy Vercel domain to Redirect URLs if Supabase asks for it.
+5. In Authentication → Providers → Email, keep Email enabled. For easiest first testing, email confirmation can remain enabled; after signing up, open the confirmation email before signing in.
+6. Open MedStudy → Account & Backup. Enter the project URL https://ntkghoijdqrxupzdkmys.supabase.co and the project's publishable key (starts with sb_publishable_). Never use a secret/service-role key.
+7. Create an account, confirm the email if prompted, sign in, then press Sync my study data. Repeat sign-in and sync on a second device to test.
 
-### Owner metrics
+The first sync merges local and cloud study records; it does not replace local progress. Uploaded PDF binaries remain on each device and must be added separately. Keep exporting backups during testing.
+
+### Usage and owner metrics
 - Registrations: Supabase Dashboard → Authentication → Users.
-- Successful sign-ins: aggregate `public.sign_in_events` after the app's sign-in flow is wired to record events.
-- Play Store downloads, installs and acquisition: Google Play Console after the Android app is published.
-- Website visits and PWA installs are separate from Play Store downloads.
+- Successful sign-ins: public.sign_in_events records app sign-ins after the migration is run and the user signs in through MedStudy. The current table's row-level security lets each student see only their own events; owner-wide totals should be read in Supabase's dashboard/SQL editor, not exposed to students.
+- Play Store downloads and installs: Google Play Console only after an Android release is published. Website visits and PWA installs are different metrics.
+- The app does not yet provide an owner-only in-app analytics dashboard or native Android Play Store package. Those are separate release tasks.
+
+Use only the publishable key in browser code. Never place the service_role key or database password in the app or repository.
