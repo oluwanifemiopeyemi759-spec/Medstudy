@@ -52,6 +52,9 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install
 
+      - name: Validate app scripts, assets and question bank
+        run: npm test
+
       - name: Copy MedStudy web assets
         run: npm run copy:web
 
@@ -60,6 +63,13 @@ jobs:
 
       - name: Sync native project
         run: npx cap sync android
+
+      - name: Enforce Android 16 target API
+        run: |
+          test -f android/variables.gradle
+          sed -E -i 's/(compileSdkVersion[[:space:]]*=[[:space:]]*)[0-9]+/\\1 36/' android/variables.gradle
+          sed -E -i 's/(targetSdkVersion[[:space:]]*=[[:space:]]*)[0-9]+/\\1 36/' android/variables.gradle
+          grep -E 'compileSdkVersion|targetSdkVersion' android/variables.gradle
 
       - name: Build debug APK
         run: |
