@@ -1459,7 +1459,7 @@ function finishCBT(autoSubmitted){
  if(!Array.isArray(state.weaknessAttempts))state.weaknessAttempts=[];
  cbtState.questions.forEach((q,i)=>state.weaknessAttempts.push({date:Date.now(),course:q.course||cbtState.course,topic:q.topic||"General",questionId:q.id||"",correct:cbtState.answers[i]===q.correctIndex,answered:cbtState.answers[i]!==null}));
  state.weaknessAttempts=state.weaknessAttempts.slice(-3000);try{save();}catch(saveError){console.warn("CBT result could not be saved locally",saveError);}
- renderCBTHistory();
+ try{renderCBTHistory();}catch(historyError){console.warn("CBT history refresh failed; continuing to show result",historyError);}
 
  $("cbtScore").textContent=score+"/"+total;$("cbtPercent").textContent=percent+"%";
  $("cbtUnanswered").textContent=unanswered;$("cbtTimeUsed").textContent=formatCBTTime(elapsed);
