@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
     text: clean(item && item.text, 2200)
   })).filter(item => item.text.length >= 30) : [];
   const evidenceText = passages.length
-    ? passages.map((item, index) => '[SOURCE ' + (index + 1) + ': ' + item.source + (item.page ? ', PDF page ' + item.page : '') + ']\\n' + item.text).join('\\n\\n')
+    ? passages.map((item, index) => '[SOURCE ' + (index + 1) + ': ' + item.source + (item.page ? ', PDF page ' + item.page : '') + ']\n' + item.text).join('\n\n')
     : docText;
   if (!['tutor', 'flashcards', 'cbt'].includes(action)) return send(res, 400, { error: 'Unsupported study action.' });
   if (!question && !docText && !passages.length) return send(res, 400, { error: 'Add a question, topic or extracted PDF first.' });
