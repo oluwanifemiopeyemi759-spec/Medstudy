@@ -1206,7 +1206,7 @@ async function answerFromStudyPdf(){
   $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your source evidence is shown above.";
  }catch(error){$("helperStatus").textContent="Could not search this PDF: "+error.message;}
 }
-async async function collectAiEvidence(question,selectedDoc,course){
+async function collectAiEvidence(question,selectedDoc,course){
  const all=await dbGetAll();
  const candidates=all.filter(item=>item&&item.text&&item.text.length>80&&
   (item.id===selectedDoc?.id||!item.course||!course||item.course===course));
