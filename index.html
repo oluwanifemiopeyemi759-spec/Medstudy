@@ -71,6 +71,20 @@ main{max-width:none;margin:0 0 0 238px;padding:28px clamp(18px,3vw,48px) 55px}.h
 .soh-panel{margin:14px auto 0;padding:15px;border:1px solid #285b78;border-radius:15px;background:linear-gradient(145deg,#0b2232,#071725);max-width:760px}
 .soh-panel h3{font-size:17px;margin:0}.soh-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.soh-answer-grid span{padding:9px;border:1px solid #285b78;border-radius:10px;background:#061725;display:flex;justify-content:space-between;gap:8px}.soh-answer-grid b{color:#8de5d6}.soh-panel .split{align-items:end}.soh-panel .actions{display:flex;gap:8px}
 @media(max-width:560px){.bio-diagram-svg{min-height:185px}.bio-diagram-svg svg{max-height:340px}.soh-panel{padding:11px}.soh-panel .split{grid-template-columns:1fr}.soh-answer-grid{grid-template-columns:1fr}}
+
+
+/* CBT compact layout and reliable submission */
+#cbtExam>.card{padding:12px;margin-top:9px!important}
+#cbtExam .cbt-topbar{padding:9px 12px}
+#cbtExam .cbt-clock strong{font-size:25px}
+#cbtExam .cbt-question{font-size:clamp(16px,1.35vw,19px);line-height:1.42;margin:9px 0}
+#cbtExam .cbt-options{gap:6px}
+#cbtExam .cbt-option{min-height:42px;padding:8px 11px;border-radius:10px}
+#cbtExam .cbt-nav-grid{gap:5px}
+#cbtExam .cbt-nav-grid button{min-height:32px;padding:4px}
+#cbtSubmit{min-height:42px;min-width:170px}
+@media(min-width:681px){#cbtExam>.card{padding:12px 14px}#cbtExam .cbt-question{max-width:1100px}}
+@media(max-width:680px){#cbtExam>.card{padding:10px}#cbtExam .cbt-option{min-height:44px}#cbtExam .cbt-clock strong{font-size:23px}}
 </style>
 
 
@@ -681,7 +695,7 @@ body.cbt-open{overflow:hidden}
       <div class="row" style="margin-top:13px"><button id="cbtPrev" class="ghost">← Previous</button><button id="cbtNext" class="primary">Next →</button></div>
      </div>
      <div class="card" style="margin-top:12px"><div class="row"><h3>Question navigator</h3><span class="note">Blue = answered • gold outline = current</span></div><div id="cbtNavGrid" class="cbt-nav-grid"></div>
-      <div class="actions" style="margin-top:13px"><button id="cbtSubmit" class="danger">Submit final answers</button><span class="note">Unanswered questions receive zero.</span></div>
+      <div class="actions" style="margin-top:10px"><button type="button" id="cbtSubmit" class="danger">Submit final answers</button><span class="note" id="cbtSubmitStatus">Unanswered questions receive zero.</span></div>
      </div>
     </div>
     <div id="cbtResult" class="hidden" style="margin-top:14px">
@@ -1414,18 +1428,30 @@ function showCBTQuestion(){
 $("cbtStart").onclick=startCBT;
 $("cbtPrev").onclick=()=>{if(cbtState&&cbtState.index>0){cbtState.index--;showCBTQuestion();}};
 $("cbtNext").onclick=()=>{if(cbtState&&cbtState.index<cbtState.questions.length-1){cbtState.index++;showCBTQuestion();}};
-$("cbtSubmit").onclick=()=>finishCBT(false);
+$("cbtSubmit").onclick=()=>{
+ try{
+  if(!cbtState||cbtState.submitted)return;
+  $("cbtSubmit").disabled=true;
+  $("cbtSubmit").textContent="Submitting…";
+  $("cbtSubmitStatus").textContent="Calculating your result…";
+  finishCBT(false);
+ }catch(error){
+  $("cbtSubmit").disabled=false;
+  $("cbtSubmit").textContent="Submit final answers";
+  $("cbtSubmitStatus").textContent="Submission failed: "+(error&&error.message?error.message:"Please try again.");
+  console.error("MedStudy CBT submission error",error);
+ }
+};
 function finishCBT(autoSubmitted){
  if(!cbtState||cbtState.submitted)return;
  const unanswered=cbtState.answers.filter(x=>x===null).length;
- if(!autoSubmitted&&!confirm("Submit this examination now? Unanswered questions receive zero."))return;
  cbtState.submitted=true;if(cbtTimerId)clearInterval(cbtTimerId);cbtTimerId=null;
  const score=cbtState.questions.reduce((n,q,i)=>n+(cbtState.answers[i]===q.correctIndex?1:0),0);
  const total=cbtState.questions.length,percent=Math.round(score/total*100);
  const elapsed=Math.min(cbtState.duration*60,Math.max(0,Math.floor((Date.now()-cbtState.startedAt)/1000)));
  if(!Array.isArray(state.weaknessAttempts))state.weaknessAttempts=[];
  cbtState.questions.forEach((q,i)=>state.weaknessAttempts.push({date:Date.now(),course:q.course||cbtState.course,topic:q.topic||"General",questionId:q.id||"",correct:cbtState.answers[i]===q.correctIndex,answered:cbtState.answers[i]!==null}));
- state.weaknessAttempts=state.weaknessAttempts.slice(-3000);save();
+ state.weaknessAttempts=state.weaknessAttempts.slice(-3000);try{save();}catch(saveError){console.warn("CBT result could not be saved locally",saveError);}
 
  $("cbtScore").textContent=score+"/"+total;$("cbtPercent").textContent=percent+"%";
  $("cbtUnanswered").textContent=unanswered;$("cbtTimeUsed").textContent=formatCBTTime(elapsed);
@@ -1439,7 +1465,8 @@ function finishCBT(autoSubmitted){
   return '<details><summary>Q'+(i+1)+' • '+status+' • '+escapeHTML(q.question)+'</summary><p class="small"><b>Your answer:</b> '+escapeHTML(your)+'</p><p class="small"><b>Correct answer:</b> '+escapeHTML(right)+'</p><p class="small">'+escapeHTML(q.explanation||"")+'</p><p class="note">Source: '+escapeHTML(source)+(q.sourcePoint?" • Point "+q.sourcePoint:"")+(q.page?" • Page "+q.page:"")+'</p></details>';
  }).join("");
  $("cbtExam").classList.add("hidden");$("cbtResult").classList.remove("hidden");$("cbtStart").disabled=false;
- renderWeakness();
+ try{renderWeakness();}catch(reportError){console.warn("Weakness report refresh failed after CBT submission",reportError);}
+ $("cbtSubmit").disabled=false;$("cbtSubmit").textContent="Submit final answers";
  $("cbtResult").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("cbtNewExam").onclick=()=>{
