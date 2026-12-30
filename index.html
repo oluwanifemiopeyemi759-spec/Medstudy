@@ -1115,8 +1115,12 @@ function rankPdfPassages(query,text){
   score+=2*hits/Math.max(1,terms.length);
   return {...chunk,index,hits,score,matched,synonymHits};
  }).sort((a,b)=>b.score-a.score);
- // Do not use fuzzy trigram matches as "relevant" evidence: they produced unrelated passages.
- return ranked.filter(item=>item.hits>=minimumHits&&item.score>=5).slice(0,5);
+ // Prefer passages matching multiple query terms. If a long natural-language
+ // question has only one strong content-word match, keep a small fallback set
+ // instead of incorrectly reporting that the PDF has no relevant passage.
+ const strict=ranked.filter(item=>item.hits>=minimumHits&&item.score>=5);
+ if(strict.length)return strict.slice(0,5);
+ return ranked.filter(item=>item.hits>=1&&item.score>=5).slice(0,3);
 }
 let lastPrompt="";
 $("findPassages").onclick=async()=>{
