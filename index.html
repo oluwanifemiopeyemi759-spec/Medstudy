@@ -1206,7 +1206,26 @@ async function answerFromStudyPdf(){
   $("helperStatus").textContent="Found "+ranked.length+" relevant passage(s) in "+doc.name+". Your source evidence is shown above.";
  }catch(error){$("helperStatus").textContent="Could not search this PDF: "+error.message;}
 }
-async function requestMedStudyAI(action){
+async async function collectAiEvidence(question,selectedDoc,course){
+ const all=await dbGetAll();
+ const candidates=all.filter(item=>item&&item.text&&item.text.length>80&&
+  (item.id===selectedDoc?.id||!item.course||!course||item.course===course));
+ const ordered=selectedDoc?[selectedDoc,...candidates.filter(x=>x.id!==selectedDoc.id)]:candidates;
+ const evidence=[];
+ for(const doc of ordered){
+  let ranked=[];
+  if(question.trim())ranked=rankPdfPassages(question,doc.text).slice(0,3);
+  else if(selectedDoc&&doc.id===selectedDoc.id)ranked=splitPdfChunks(doc.text).slice(0,8).map((x,i)=>({...x,score:1/(i+1)}));
+  for(const item of ranked)evidence.push({source:doc.name||"Uploaded lecture PDF",page:String(item.page||""),text:item.text,score:Number(item.score)||0,selected:doc.id===selectedDoc?.id});
+ }
+ evidence.sort((a,b)=>(Number(b.selected)-Number(a.selected))||b.score-a.score);
+ const chosen=evidence.slice(0,8);
+ if(!chosen.length&&selectedDoc?.text){
+  return splitPdfChunks(selectedDoc.text).slice(0,6).map(x=>({source:selectedDoc.name||"Uploaded lecture PDF",page:String(x.page||""),text:x.text}));
+ }
+ return chosen.map(({source,page,text})=>({source,page,text}));
+}
+function requestMedStudyAI(action){
  const status=$("helperStatus"),question=$("docQuestion").value.trim();
  let doc=null;
  try{doc=await selectedAiDocument();}catch(e){}
@@ -1224,7 +1243,7 @@ async function requestMedStudyAI(action){
   if(sessionResult.error)throw sessionResult.error;
   const accessToken=sessionResult.data.session?.access_token;
   if(!accessToken)throw new Error("Sign in to your MedStudy account to use the AI study tools.");
-  const response=await fetch(MEDSTUDY_API_BASE+"/api/study",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+accessToken},body:JSON.stringify({action,question,course,count,supabaseUrl:sbConfig().url,supabasePublishableKey:sbConfig().key,document:{name:doc?.name||"",text:doc?.text?.slice(0,18000)||""}})});
+  const passages=await collectAiEvidence(question,doc,course);\n  const response=await fetch(MEDSTUDY_API_BASE+"/api/study",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+accessToken},body:JSON.stringify({action,question,course,count,supabaseUrl:sbConfig().url,supabasePublishableKey:sbConfig().key,document:{name:doc?.name||"",passages}})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"The AI service could not complete the request.");
   if(action==="tutor"){
@@ -1235,7 +1254,7 @@ async function requestMedStudyAI(action){
    const cards=Array.isArray(result.data?.cards)?result.data.cards:[];
    const valid=cards.filter(c=>c&&typeof c.front==="string"&&typeof c.back==="string"&&c.front.trim()&&c.back.trim()).slice(0,15);
    if(!valid.length)throw new Error("The AI returned no valid flashcards. Try a clearer topic or another PDF.");
-   valid.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front.slice(0,500),back:c.back.slice(0,1800),topic:String(c.topic||"AI-generated").slice(0,120),source:"MedStudy AI",due:0,interval:0}));
+   valid.forEach((c,i)=>state.flashcards.push({id:Date.now()+i+Math.random(),course,front:c.front.slice(0,500),back:c.back.slice(0,1800),topic:String(c.topic||"AI-generated").slice(0,120),source:"MedStudy AI"+(result.sources?.length?" — "+[...new Set(result.sources.map(x=>x.name+(x.page?", p. "+x.page:"")))].join("; "):" — General knowledge"),due:0,interval:0}));
    save();renderFlashList();renderCourses();
    $("aiResults").textContent="AI FLASHCARDS CREATED\nCourse: "+course+"\nAdded: "+valid.length+" cards\n\n"+valid.map((c,i)=>(i+1)+". "+c.front+"\n"+c.back).join("\n\n");
    status.textContent=valid.length+" AI flashcards added to your revision deck and saved on this device.";
@@ -1243,7 +1262,7 @@ async function requestMedStudyAI(action){
    const questions=Array.isArray(result.data?.questions)?result.data.questions:[];
    const valid=questions.filter(q=>q&&typeof q.question==="string"&&q.question.trim().length>=20&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&new Set(q.options.map(x=>x.trim().toLowerCase())).size===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&typeof q.explanation==="string"&&q.explanation.trim().length>=25&&typeof q.topic==="string"&&q.topic.trim()).slice(0,15);
    if(!valid.length)throw new Error("The AI returned no valid four-option CBT questions. Try a clearer topic or another PDF.");
-   valid.forEach((q,i)=>state.questions.push({id:Date.now()+i+Math.random(),course,question:q.question.slice(0,1200),options:q.options.map(x=>String(x).slice(0,500)),correctIndex:q.correctIndex,explanation:String(q.explanation||"").slice(0,1800),answer:"Correct answer: "+q.options[q.correctIndex]+"\nExplanation: "+String(q.explanation||""),topic:String(q.topic||"AI-generated").slice(0,120)}));
+   valid.forEach((q,i)=>state.questions.push({id:Date.now()+i+Math.random(),course,question:q.question.slice(0,1200),options:q.options.map(x=>String(x).slice(0,500)),correctIndex:q.correctIndex,explanation:String(q.explanation||"").slice(0,1800),answer:"Correct answer: "+q.options[q.correctIndex]+"\nExplanation: "+String(q.explanation||""),topic:String(q.topic||"AI-generated").slice(0,120),source:"MedStudy AI"+(result.sources?.length?" — "+[...new Set(result.sources.map(x=>x.name+(x.page?", p. "+x.page:"")))].join("; "):" — General knowledge")}));
    save();renderBank();renderCourses();
    $("aiResults").textContent="AI CBT QUESTIONS CREATED\nCourse: "+course+"\nAdded: "+valid.length+" questions\n\n"+valid.map((q,i)=>(i+1)+". "+q.question+"\n"+q.options.map((o,j)=>String.fromCharCode(65+j)+". "+o).join("\n")+"\nAnswer: "+q.options[q.correctIndex]+"\n"+q.explanation).join("\n\n");
    status.textContent=valid.length+" AI CBT questions added to your question bank.";
