@@ -1884,6 +1884,48 @@ function mergeCloudState(remote){
  merged.reminders={...(incoming.reminders||{}),...(state.reminders||{})};
  return merged;
 }
+async function syncCloudPdfs(){
+ if(!medSupabase||!medUser)throw new Error("Sign in before syncing PDFs.");
+ const bucket="medstudy-pdfs";
+ const {data:remote,error}=await medSupabase.from("student_pdf_files")
+  .select("file_id,file_name,course,size_bytes,storage_path,updated_at")
+  .eq("user_id",medUser.id);
+ if(error)throw new Error("PDF cloud index is not ready. Apply migration 003: "+error.message);
+ const remoteById=new Map((remote||[]).map(item=>[item.file_id,item]));
+ const local=(await dbGetAll()).filter(item=>item.kind!=="note");
+ let uploaded=0,downloaded=0,failed=[];
+ for(const file of local){
+  if(remoteById.has(file.id))continue;
+  try{
+   if(!file.blob)throw new Error("PDF data is missing on this device.");
+   const safeId=String(file.id).replace(/[^a-zA-Z0-9_-]/g,"_");
+   const path=medUser.id+"/"+safeId+".pdf";
+   const {error:uploadError}=await medSupabase.storage.from(bucket).upload(path,file.blob,{contentType:"application/pdf",upsert:false});
+   if(uploadError)throw uploadError;
+   const {error:metaError}=await medSupabase.from("student_pdf_files").insert({
+    user_id:medUser.id,file_id:file.id,file_name:file.name,course:file.course||"",
+    size_bytes:file.size||file.blob.size||0,storage_path:path,updated_at:new Date().toISOString()
+   });
+   if(metaError){await medSupabase.storage.from(bucket).remove([path]);throw metaError;}
+   uploaded++;
+  }catch(error){failed.push((file.name||file.id)+": "+(error.message||"upload failed"));}
+ }
+ for(const item of (remote||[])){
+  if(local.some(file=>file.id===item.file_id))continue;
+  try{
+   const {data,error:downloadError}=await medSupabase.storage.from(bucket).download(item.storage_path);
+   if(downloadError)throw downloadError;
+   if(!data)throw new Error("The cloud file was empty.");
+   await dbPut({
+    id:item.file_id,name:item.file_name,size:item.size_bytes||data.size,blob:data,
+    course:item.course||"",text:"",added:Date.parse(item.updated_at)||Date.now(),
+    cloudSynced:true
+   });
+   downloaded++;
+  }catch(error){failed.push((item.file_name||item.file_id)+": "+(error.message||"download failed"));}
+ }
+ return {uploaded,downloaded,failed};
+}
 async function syncCloud(){
  if(!medSupabase||!medUser){sbMessage("Sign in first before syncing.",true);return;}
  $("sbSync").disabled=true;sbMessage("Checking your cloud backup…");
@@ -1895,7 +1937,14 @@ async function syncCloud(){
   const {error:writeError}=await medSupabase.from("student_sync").upsert({user_id:medUser.id,state:merged,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   if(writeError)throw writeError;
   renderStats();renderDay();renderDayGrid();renderCourses();renderNotes();
-  sbMessage("Sync complete. Local and cloud study records were merged; your PDFs remain on this device.");
+  let pdfMessage="";
+  try{
+   const pdfResult=await syncCloudPdfs();
+   pdfMessage=" PDFs: "+pdfResult.uploaded+" uploaded, "+pdfResult.downloaded+" downloaded.";
+   if(pdfResult.failed.length)pdfMessage+=" "+pdfResult.failed.length+" PDF(s) need attention: "+pdfResult.failed.join("; ");
+  }catch(pdfError){pdfMessage=" Study data synced, but PDF cloud sync is not ready: "+pdfError.message;}
+  await renderPdfList();
+  sbMessage("Study data sync complete. Local and cloud records were merged."+pdfMessage);
  }catch(e){sbMessage("Sync failed: "+(e.message||"Check that the Supabase SQL migration has been run."),true);}
  finally{$("sbSync").disabled=false;}
 }
