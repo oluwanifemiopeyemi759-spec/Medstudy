@@ -1242,13 +1242,13 @@ async function requestMedStudyAI(action){
  status.textContent="MedStudy AI is preparing your "+(action==="tutor"?"explanation":action==="flashcards"?"flashcards":"CBT questions")+"…";
  $("aiResults").classList.remove("hidden");$("aiResults").textContent="Connecting to the secure MedStudy AI service…";
  try{
-  if(!medSupabase)throw new Error("Student account services are not configured. Sign in to MedStudy first.");
-  const sessionResult=await medSupabase.auth.getSession();
+  if(!window.medSupabase)throw new Error("Student account services are not configured. Sign in to MedStudy first.");
+  const sessionResult=await window.medSupabase.auth.getSession();
   if(sessionResult.error)throw sessionResult.error;
   const accessToken=sessionResult.data.session?.access_token;
   if(!accessToken)throw new Error("Sign in to your MedStudy account to use the AI study tools.");
   const passages=await collectAiEvidence(question,doc,course);
-  const response=await fetch(MEDSTUDY_API_BASE+"/api/study",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+accessToken},body:JSON.stringify({action,question,course,count,supabaseUrl:sbConfig().url,supabasePublishableKey:sbConfig().key,document:{name:doc?.name||"",passages}})});
+  const response=await fetch(MEDSTUDY_API_BASE+"/api/study",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+accessToken},body:JSON.stringify({action,question,course,count,supabaseUrl:window.medStudySbConfig().url,supabasePublishableKey:window.medStudySbConfig().key,document:{name:doc?.name||"",passages}})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"The AI service could not complete the request.");
   if(action==="tutor"){
@@ -1885,6 +1885,8 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&location.h
 
 // Supabase account + explicit, merge-first cloud sync.
 let medSupabase=null,medUser=null;
+window.medSupabase=null;
+window.medStudySbConfig=sbConfig;
 const SB_CONFIG_KEY="medstudySupabaseConfig";
 function sbMessage(message,isError=false){const el=$("sbMessage");if(el){el.textContent=message;el.className=isError?"note error":"note good";}}
 function sbConfig(){return {url:$("sbUrl")?.value.trim()||"",key:$("sbKey")?.value.trim()||""};}
@@ -1909,6 +1911,7 @@ function connectSupabase(showMessage=true){
  try{
   localStorage.setItem(SB_CONFIG_KEY,JSON.stringify(cfg));
   medSupabase=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   window.medSupabase=medSupabase;
   medSupabase.auth.getSession().then(({data,error})=>{if(error)sbMessage(error.message,true);else{medUser=data.session?.user||null;updateCloudStatus();}});
   medSupabase.auth.onAuthStateChange((event,session)=>{medUser=session?.user||null;updateCloudStatus();if(event==="SIGNED_IN")recordSignIn();});
   return true;
