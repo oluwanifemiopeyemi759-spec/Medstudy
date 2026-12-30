@@ -3,6 +3,7 @@ const MAX_QUESTION = 2400;
 const DAILY_AI_LIMIT = 20;
 const allowedOrigins = new Set([
   'https://medstudy-weld.vercel.app',
+  'https://medstudy-medstudy5.vercel.app',
   'https://medstudy-git-main-medstudy5.vercel.app',
   'capacitor://localhost',
   'https://localhost',
