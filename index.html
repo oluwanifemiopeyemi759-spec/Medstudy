@@ -1573,9 +1573,10 @@ async function loadQuestionBank(){
    if(!q||!q.id||ids.has(q.id)||!q.course||!q.question||!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||q.answer!==q.options[q.correctIndex]||!q.explanation||!q.topic)return false;
    ids.add(q.id);return true;
   });
-  if(valid.length!==all.length)throw new Error("Core question validation failed: "+(all.length-valid.length)+" invalid or duplicate records");
+  if(!valid.length)throw new Error("No valid CBT questions were found in the question bank.");
   questionBankData=valid;
-  if($("cbtPoolCount"))$("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" core questions loaded • generated expansion bank paused for quality review";
+  const skipped=all.length-valid.length;
+  if($("cbtPoolCount"))$("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" validated questions loaded"+(skipped?" • "+skipped+" invalid questions safely skipped":"")+" • generated expansion bank paused";
   renderCourses();
  }catch(error){
   questionBankData=[];
@@ -1897,7 +1898,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&location.h
  }
  back.addEventListener("click",closeWorkspace);
  document.addEventListener("click",function(event){
-  const link=event.target.closest(".app-rail nav a, .quick-launch a");
+  const link=event.target.closest(".app-rail nav a, .quick-launch a, .welcome-copy a.cta");
   if(!link)return;
   const href=link.getAttribute("href")||"";
   if(!href.startsWith("#"))return;
