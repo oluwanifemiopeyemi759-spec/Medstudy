@@ -1482,7 +1482,7 @@ function renderCBTHistory(){
  const attempts=Array.isArray(state.cbtHistory)?state.cbtHistory:[];
  $("cbtHistoryCount").textContent=attempts.length+" attempt"+(attempts.length===1?"":"s");
  if(!attempts.length){$("cbtHistoryList").innerHTML='<p class="note">No completed examinations yet. Your results will appear here after submission.</p>';return;}
- $("cbtHistoryList").innerHTML=attempts.map(a=>'<div class="row" style="gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><b>'+escapeHTML(a.course==="ALL"?"All theory courses":a.course)+'</b><div class="note">'+new Date(a.completedAt).toLocaleString()+' • '+a.total+' questions • '+a.elapsed!==undefined?formatCBTTime(a.elapsed):"—"+'</div><div class="small">'+a.score+'/'+a.total+' correct • '+a.percent+'%</div></div><button type="button" class="ghost" data-cbt-history="'+escapeHTML(a.id)+'">Study answers</button></div>').join("");
+ $("cbtHistoryList").innerHTML=attempts.map(a=>'<div class="row" style="gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><b>'+escapeHTML(a.course==="ALL"?"All theory courses":a.course)+'</b><div class="note">'+new Date(a.completedAt).toLocaleString()+' • '+a.total+' questions • '+formatCBTTime(a.elapsed||0)+'</div><div class="small">'+a.score+'/'+a.total+' correct • '+a.percent+'%</div></div><button type="button" class="ghost" data-cbt-history="'+escapeHTML(a.id)+'">Study answers</button></div>').join("");
  document.querySelectorAll("[data-cbt-history]").forEach(btn=>btn.onclick=()=>openCBTHistory(btn.dataset.cbtHistory));
 }
 function openCBTHistory(id){
