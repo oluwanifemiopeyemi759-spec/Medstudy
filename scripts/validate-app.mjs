@@ -6,7 +6,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const required = [
   'index.html', 'manifest.webmanifest', 'service-worker.js', 'privacy.html',
   'delete-account.html', 'owner-dashboard.html', 'icon.svg', 'study-content.json', 'study-library.json',
-  'api/study.js', 'api/public-config.js', 'api/delete-account.js', 'api/owner-analytics.js'
+  'api/study.js', 'api/public-config.js', 'api/delete-account.js', 'api/owner-analytics.js',
+  'supabase/migrations/001_medstudy_student_sync.sql', 'supabase/migrations/002_medstudy_ai_usage.sql', 'supabase/migrations/003_medstudy_pdf_cloud_sync.sql'
 ];
 for (const file of required) {
   if (!fs.existsSync(path.join(root, file))) throw new Error('Missing required MedStudy file: ' + file);
