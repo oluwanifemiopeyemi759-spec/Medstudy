@@ -1241,7 +1241,7 @@ async function requestMedStudyAI(action){
    status.textContent=valid.length+" AI flashcards added to your revision deck and saved on this device.";
   }else{
    const questions=Array.isArray(result.data?.questions)?result.data.questions:[];
-   const valid=questions.filter(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4).slice(0,15);
+   const valid=questions.filter(q=>q&&typeof q.question==="string"&&q.question.trim().length>=20&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&new Set(q.options.map(x=>x.trim().toLowerCase())).size===4&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&typeof q.explanation==="string"&&q.explanation.trim().length>=25&&typeof q.topic==="string"&&q.topic.trim()).slice(0,15);
    if(!valid.length)throw new Error("The AI returned no valid four-option CBT questions. Try a clearer topic or another PDF.");
    valid.forEach((q,i)=>state.questions.push({id:Date.now()+i+Math.random(),course,question:q.question.slice(0,1200),options:q.options.map(x=>String(x).slice(0,500)),correctIndex:q.correctIndex,explanation:String(q.explanation||"").slice(0,1800),answer:"Correct answer: "+q.options[q.correctIndex]+"\nExplanation: "+String(q.explanation||""),topic:String(q.topic||"AI-generated").slice(0,120)}));
    save();renderBank();renderCourses();
@@ -1471,7 +1471,7 @@ async function loadQuestionBank(){
   if(!Array.isArray(all))throw new Error("The core question bank has an invalid format.");
   const ids=new Set();
   const valid=all.filter(q=>{
-   if(!q||!q.id||ids.has(q.id)||!q.course||!q.question||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||q.answer!==q.options[q.correctIndex]||!q.explanation||!q.topic)return false;
+   if(!q||!q.id||ids.has(q.id)||!q.course||!q.question||!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||q.answer!==q.options[q.correctIndex]||!q.explanation||!q.topic)return false;
    ids.add(q.id);return true;
   });
   if(valid.length!==all.length)throw new Error("Core question validation failed: "+(all.length-valid.length)+" invalid or duplicate records");
