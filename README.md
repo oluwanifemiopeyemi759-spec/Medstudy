@@ -6,7 +6,8 @@
 - Focus timer with elapsed-time correction and active-session recovery after reload
 - Local-first notes, flashcards, question bank and merge-first study backup/restore
 - Supabase email sign-up/sign-in, sign-out, per-user cloud state sync and sign-in event logging (after project setup)
-- PDF storage in browser IndexedDB, built-in browser PDF viewing and PDF text extraction
+- PDF storage in browser IndexedDB, built-in browser PDF viewing and coordinate-ordered text extraction
+- Private per-student PDF cloud backup/sync when Supabase migration 003 is applied
 - Local PDF passage finder (no AI key required)
 - Secure Vercel AI endpoint wired to in-app tutor answers, flashcard generation and four-option CBT generation
 - Installable PWA shell and offline caching
@@ -40,17 +41,17 @@ Redeploy after adding the variables. Without the key, all local study tools rema
 
 ## Supabase setup and student accounts
 
-The app now includes email sign-up, sign-in, sign-out and a manual merge-first cloud-sync button. In-app AI tools require a signed-in student and enforce a rolling 20-request-per-account daily limit. The Supabase project URL and publishable key are entered in the app's Account & Backup section and saved on that device. Passwords are sent to Supabase Auth and are not stored by MedStudy. The app does not upload PDF files.
+The app now includes email sign-up, sign-in, sign-out and a manual merge-first cloud-sync button. In-app AI tools require a signed-in student and enforce a rolling 20-request-per-account daily limit. The Supabase project URL and publishable key can be entered in the app's Account & Backup section and saved on that device; the AI endpoint receives these public connection values with the authenticated request and verifies the user's access token. A private service-role key is not needed by the AI endpoint. Passwords are sent to Supabase Auth and are not stored by MedStudy. The app does not upload PDF files.
 
 1. In Supabase Dashboard, open project ntkghoijdqrxupzdkmys.
 2. Open SQL Editor → New query.
-3. Run both supabase/migrations/001_medstudy_student_sync.sql and supabase/migrations/002_medstudy_ai_usage.sql in the SQL Editor.
+3. Run supabase/migrations/001_medstudy_student_sync.sql, 002_medstudy_ai_usage.sql and 003_medstudy_pdf_cloud_sync.sql in the SQL Editor.
 4. In Authentication → URL Configuration, set the Site URL to https://medstudy-weld.vercel.app. Add the current MedStudy Vercel domain to Redirect URLs if Supabase asks for it.
 5. In Authentication → Providers → Email, keep Email enabled. For easiest first testing, email confirmation can remain enabled; after signing up, open the confirmation email before signing in.
 6. Open MedStudy → Account & Backup. Enter the project URL https://ntkghoijdqrxupzdkmys.supabase.co and the project's publishable key (starts with sb_publishable_). Never use a secret/service-role key.
 7. Create an account, confirm the email if prompted, sign in, then press Sync my study data. Repeat sign-in and sync on a second device to test.
 
-The first sync merges local and cloud study records; it does not replace local progress. Uploaded PDF binaries remain on each device and must be added separately. Keep exporting backups during testing.
+The first sync merges local and cloud study records without replacing local progress. After migration 003 is applied, the Sync button also uploads local PDFs to the student's private `medstudy-pdfs` bucket and downloads cloud PDFs missing on the current device. Each file is limited to 50 MB by the bucket policy. PDFs already stored on a device remain there if the cloud service is unavailable. Extracted text is device-local and should be re-extracted after a PDF is downloaded to another device. Keep exporting backups during testing.
 
 ### Usage and owner metrics
 - Registrations: Supabase Dashboard → Authentication → Users.
