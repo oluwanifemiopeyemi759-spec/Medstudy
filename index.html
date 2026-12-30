@@ -698,6 +698,10 @@ body.cbt-open{overflow:hidden}
       <div class="actions" style="margin-top:10px"><button type="button" id="cbtSubmit" class="danger">Submit final answers</button><span class="note" id="cbtSubmitStatus">Unanswered questions receive zero.</span></div>
      </div>
     </div>
+    <div id="cbtHistoryPanel" class="card" style="margin-top:14px">
+     <div class="row"><div><h3>CBT history</h3><p class="note">Your completed examinations are saved on this device. Reopen any attempt to study its answers and explanations.</p></div><span class="tag" id="cbtHistoryCount">0 attempts</span></div>
+     <div id="cbtHistoryList"><p class="note">No completed examinations yet.</p></div>
+    </div>
     <div id="cbtResult" class="hidden" style="margin-top:14px">
      <div class="card"><div class="row"><h3>Examination result</h3><span class="tag">Attempt completed</span></div>
       <div class="stats" style="margin-top:10px">
@@ -1449,9 +1453,13 @@ function finishCBT(autoSubmitted){
  const score=cbtState.questions.reduce((n,q,i)=>n+(cbtState.answers[i]===q.correctIndex?1:0),0);
  const total=cbtState.questions.length,percent=Math.round(score/total*100);
  const elapsed=Math.min(cbtState.duration*60,Math.max(0,Math.floor((Date.now()-cbtState.startedAt)/1000)));
+ const attempt={id:"cbt-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),course:cbtState.course,questions:cbtState.questions.map(q=>({...q})),answers:cbtState.answers.slice(),score,total,percent,unanswered,elapsed,duration:cbtState.duration,startedAt:cbtState.startedAt,completedAt:Date.now(),autoSubmitted:!!autoSubmitted};
+ if(!Array.isArray(state.cbtHistory))state.cbtHistory=[];
+ state.cbtHistory.unshift(attempt);state.cbtHistory=state.cbtHistory.slice(0,100);
  if(!Array.isArray(state.weaknessAttempts))state.weaknessAttempts=[];
  cbtState.questions.forEach((q,i)=>state.weaknessAttempts.push({date:Date.now(),course:q.course||cbtState.course,topic:q.topic||"General",questionId:q.id||"",correct:cbtState.answers[i]===q.correctIndex,answered:cbtState.answers[i]!==null}));
  state.weaknessAttempts=state.weaknessAttempts.slice(-3000);try{save();}catch(saveError){console.warn("CBT result could not be saved locally",saveError);}
+ renderCBTHistory();
 
  $("cbtScore").textContent=score+"/"+total;$("cbtPercent").textContent=percent+"%";
  $("cbtUnanswered").textContent=unanswered;$("cbtTimeUsed").textContent=formatCBTTime(elapsed);
@@ -1469,6 +1477,31 @@ function finishCBT(autoSubmitted){
  $("cbtSubmit").disabled=false;$("cbtSubmit").textContent="Submit final answers";
  $("cbtResult").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function renderCBTHistory(){
+ const panel=$("cbtHistoryPanel");if(!panel)return;
+ const attempts=Array.isArray(state.cbtHistory)?state.cbtHistory:[];
+ $("cbtHistoryCount").textContent=attempts.length+" attempt"+(attempts.length===1?"":"s");
+ if(!attempts.length){$("cbtHistoryList").innerHTML='<p class="note">No completed examinations yet. Your results will appear here after submission.</p>';return;}
+ $("cbtHistoryList").innerHTML=attempts.map(a=>'<div class="row" style="gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><b>'+escapeHTML(a.course==="ALL"?"All theory courses":a.course)+'</b><div class="note">'+new Date(a.completedAt).toLocaleString()+' • '+a.total+' questions • '+a.elapsed!==undefined?formatCBTTime(a.elapsed):"—"+'</div><div class="small">'+a.score+'/'+a.total+' correct • '+a.percent+'%</div></div><button type="button" class="ghost" data-cbt-history="'+escapeHTML(a.id)+'">Study answers</button></div>').join("");
+ document.querySelectorAll("[data-cbt-history]").forEach(btn=>btn.onclick=()=>openCBTHistory(btn.dataset.cbtHistory));
+}
+function openCBTHistory(id){
+ const a=(Array.isArray(state.cbtHistory)?state.cbtHistory:[]).find(x=>x.id===id);if(!a)return;
+ $("cbtScore").textContent=a.score+"/"+a.total;$("cbtPercent").textContent=a.percent+"%";
+ $("cbtUnanswered").textContent=a.unanswered;$("cbtTimeUsed").textContent=formatCBTTime(a.elapsed);
+ $("cbtResultMessage").textContent="Reviewing a saved attempt from "+new Date(a.completedAt).toLocaleString()+". Your original answers and explanations are preserved.";
+ $("cbtReview").innerHTML=a.questions.map((q,i)=>{
+  const picked=a.answers[i],correct=picked===q.correctIndex;
+  const your=picked===null?"Not answered":String.fromCharCode(65+picked)+". "+q.options[picked];
+  const right=String.fromCharCode(65+q.correctIndex)+". "+q.options[q.correctIndex];
+  const source=q.sourceTitle||q.sourceType||"MedStudy practice bank";
+  const status=correct?"Correct":picked===null?"Unanswered":"Incorrect";
+  return '<details><summary>Q'+(i+1)+' • '+status+' • '+escapeHTML(q.question)+'</summary><p class="small"><b>Your answer:</b> '+escapeHTML(your)+'</p><p class="small"><b>Correct answer:</b> '+escapeHTML(right)+'</p><p class="small">'+escapeHTML(q.explanation||"")+'</p><p class="note">Source: '+escapeHTML(source)+(q.sourcePoint?" • Point "+q.sourcePoint:"")+(q.page?" • Page "+q.page:"")+'</p></details>';
+ }).join("");
+ $("cbtExam").classList.add("hidden");$("cbtResult").classList.remove("hidden");
+ $("cbtResult").scrollIntoView({behavior:"smooth",block:"start"});
+}
+renderCBTHistory();
 $("cbtNewExam").onclick=()=>{
  cbtState=null;$("cbtExam").classList.add("hidden");$("cbtResult").classList.add("hidden");$("cbtStart").disabled=false;
  $("cbtPoolCount").textContent=questionBankData.length.toLocaleString()+" validated questions loaded • "+COURSES.length+" courses";
