@@ -812,7 +812,7 @@ const SCHEDULE=[
 const KEY="medStudyV5";
 const OLD_KEYS=["studyCommandCentreV1"];
 const $=id=>document.getElementById(id);
-const MEDSTUDY_API_BASE=(window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'||location.protocol==='file:'||(location.hostname==='localhost'&&location.protocol==='https:'))?'https://medstudy-medstudy5.vercel.app':'';
+const MEDSTUDY_API_BASE=(window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'||location.protocol==='file:'||(location.hostname==='localhost'&&location.protocol==='https:'))?'https://medstudy-weld.vercel.app':'';
 const blankState=()=>({version:7,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],courseOutlineProgress:{},reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
