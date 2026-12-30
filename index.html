@@ -1249,7 +1249,8 @@ async function requestMedStudyAI(action){
   if(!response.ok)throw new Error(result.error||"The AI service could not complete the request.");
   if(action==="tutor"){
    if(typeof result.text!=="string"||!result.text.trim())throw new Error("The AI tutor returned an empty explanation.");
-   const sourceLine=(result.sources||[]).map(x=>x.name+(x.page?", p. "+x.page:"")).filter(Boolean);\n   $("aiResults").textContent="MEDSTUDY AI TUTOR\nCourse: "+course+"\nEvidence: "+(sourceLine.length?[...new Set(sourceLine)].join("; "):"General knowledge")+"\n\n"+result.text;
+   const sourceLine=(result.sources||[]).map(x=>x.name+(x.page?", p. "+x.page:"")).filter(Boolean);
+   $("aiResults").textContent="MEDSTUDY AI TUTOR\nCourse: "+course+"\nEvidence: "+(sourceLine.length?[...new Set(sourceLine)].join("; "):"General knowledge")+"\n\n"+result.text;
    status.textContent="Explanation ready. Check the source notes and lecturer guidance as you revise.";
   }else if(action==="flashcards"){
    const cards=Array.isArray(result.data?.cards)?result.data.cards:[];
