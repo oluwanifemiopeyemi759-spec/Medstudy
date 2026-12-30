@@ -1225,7 +1225,7 @@ async async function collectAiEvidence(question,selectedDoc,course){
  }
  return chosen.map(({source,page,text})=>({source,page,text}));
 }
-function requestMedStudyAI(action){
+async function requestMedStudyAI(action){
  const status=$("helperStatus"),question=$("docQuestion").value.trim();
  let doc=null;
  try{doc=await selectedAiDocument();}catch(e){}
