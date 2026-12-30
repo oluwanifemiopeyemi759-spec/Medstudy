@@ -1196,8 +1196,17 @@ async function answerFromStudyPdf(){
   }
   const ranked=rankPdfPassages(question,doc.text);
   if(!ranked.length){
-   $("aiResults").classList.remove("hidden");$("aiResults").textContent="No close passage was found in "+doc.name+". Try the topic heading, a key term, or a shorter question. Make sure the PDF text has been extracted.";
-   $("helperStatus").textContent="No relevant passage matched in "+doc.name+".";return;
+   const fallback=splitPdfChunks(doc.text).slice(0,3);
+   if(!fallback.length){
+    $("aiResults").classList.remove("hidden");$("aiResults").textContent="No readable text chunks were found in "+doc.name+". Re-extract the PDF text in the PDF Library.";
+    $("helperStatus").textContent="The PDF text could not be divided into searchable passages.";return;
+   }
+   const output=["NO EXACT KEYWORD MATCH","The PDF has extracted text, but your question did not match its wording. Here are the first readable passages so you can check the document content.","Document: "+doc.name,""];
+   fallback.forEach((item,index)=>output.push((index+1)+". PDF page "+item.page,item.text.replace(/\\s+/g," ").trim().slice(0,1500),""));
+   $("aiResults").classList.remove("hidden");$("aiResults").textContent=output.join("\\n");
+   $("helperStatus").textContent="Text extraction is available, but no exact keyword match was found. Try a key term from the passages above.";
+   lastPrompt="Explain this question using the following extracted lecture text. The PDF finder did not find an exact keyword match, so verify relevance before relying on it.\\n\\nQuestion: "+question+"\\nSource: "+doc.name+"\\n\\n"+fallback.map((item,i)=>"Passage "+(i+1)+" (PDF page "+item.page+"):\\n"+item.text.slice(0,1500)).join("\\n\\n");
+   return;
   }
   const output=["SOURCE-BASED RESULT","Question: "+question,"Document: "+doc.name,"","Closest passages from your notes:"];
   ranked.forEach((item,index)=>{
