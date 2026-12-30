@@ -25,6 +25,10 @@ on:
       - 'scripts/**'
       - '.github/workflows/android-debug.yml'
 
+concurrency:
+  group: medstudy-android-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
