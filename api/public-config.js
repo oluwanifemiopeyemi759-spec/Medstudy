@@ -12,7 +12,7 @@ module.exports = function handler(req, res) {
   const url = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
   const key = process.env.SUPABASE_PUBLISHABLE_KEY || '';
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key.startsWith('sb_publishable_')) {
-    return res.status(503).json({ error: 'Student account services are not configured. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to the Vercel project and redeploy.', missing: { url: !(url.startsWith('https://') && /^[a-z0-9-]+\\.supabase\\.co$/i.test(url.slice(8))), publishableKey: !key.startsWith('sb_publishable_') } });
+    return res.status(503).json({ error: 'Student account services are not configured. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to the Vercel project and redeploy.', missing: { url: !(url.startsWith('https://') && url.slice(8).endsWith('.supabase.co') && !url.slice(8).includes('/')), publishableKey: !key.startsWith('sb_publishable_') } });
   }
   return res.status(200).json({ url, key });
 };
