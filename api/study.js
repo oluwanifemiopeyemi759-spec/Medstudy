@@ -99,14 +99,14 @@ module.exports = async function handler(req, res) {
     const upstream = await fetch(aiEndpoint, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + aiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: aiModel, instructions, input: prompt, max_output_tokens: action === 'tutor' ? 1400 : 2600, store: false })
+      body: JSON.stringify({ model: aiModel, instructions, input: prompt, max_output_tokens: action === 'tutor' ? 1400 : 2600 })
     });
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) return send(res, upstream.status === 429 ? 429 : 502, { error: data.error?.message || 'The AI provider could not complete the request.' });
     const text = extractText(data);
     if (!text) return send(res, 502, { error: 'The AI provider returned an empty response.' });
     if (action === 'tutor') return send(res, 200, { ok: true, text, sources: passages.map(item => ({ name: item.source, page: item.page || null })) });
-    try { return send(res, 200, { ok: true, data: parseJson(text) }); }
+    try { return send(res, 200, { ok: true, data: parseJson(text), sources: passages.map(item => ({ name: item.source, page: item.page || null })) }); }
     catch { return send(res, 502, { error: 'The AI response was not valid structured study material. Please try again.' }); }
   } catch (error) {
     return send(res, 502, { error: 'Could not reach the AI provider or student account service. Please try again.' });
