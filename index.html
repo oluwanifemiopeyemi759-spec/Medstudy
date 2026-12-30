@@ -969,7 +969,29 @@ $("pdfPrev").onclick=()=>{if(activePdfPage>1){activePdfPage--;renderPdfPage().ca
 $("pdfNext").onclick=()=>{if(activePdfDocument&&activePdfPage<activePdfDocument.numPages){activePdfPage++;renderPdfPage().catch(e=>$("pdfViewerStatus").textContent=e.message);}};
 $("pdfDialog").addEventListener("close",()=>{if(activePdfRenderTask){try{activePdfRenderTask.cancel();}catch(e){}activePdfRenderTask=null;}if(activePdfDocument){try{activePdfDocument.destroy();}catch(e){}activePdfDocument=null;}});
 async function downloadPdf(id){const f=await dbGet(id);if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement("a");a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
-async function removePdf(id){if(!confirm("Remove this PDF from this browser?"))return;await dbDelete(id);await renderPdfList();$("pdfStatus").textContent="PDF removed from this device.";}
+async function removePdf(id){
+ const file=await dbGet(id);if(!file)return;
+ const cloudCopy=!!(medSupabase&&medUser);
+ const promptText=cloudCopy
+  ?"Remove "+file.name+" from this device and your MedStudy cloud backup?"
+  :"Remove "+file.name+" from this device?";
+ if(!confirm(promptText))return;
+ try{
+  if(cloudCopy){
+   const {data:meta,error:lookupError}=await medSupabase.from("student_pdf_files")
+    .select("storage_path").eq("user_id",medUser.id).eq("file_id",id).maybeSingle();
+   if(lookupError)throw lookupError;
+   if(meta?.storage_path){
+    const {error:removeError}=await medSupabase.storage.from("medstudy-pdfs").remove([meta.storage_path]);
+    if(removeError)throw removeError;
+    const {error:metaError}=await medSupabase.from("student_pdf_files").delete().eq("user_id",medUser.id).eq("file_id",id);
+    if(metaError)throw metaError;
+   }
+  }
+  await dbDelete(id);await renderPdfList();
+  $("pdfStatus").textContent=cloudCopy?"PDF removed from this device and cloud backup.":"PDF removed from this device.";
+ }catch(error){$("pdfStatus").textContent="Could not fully remove PDF: "+(error.message||"Please retry.");}
+}
 async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";script.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF reader did not initialise."));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};script.onerror=()=>reject(new Error("Could not load the PDF text reader. Connect to the internet and try again."));document.head.appendChild(script);});}
 async function extractPdf(id){
  $("pdfStatus").textContent="Preparing PDF text extraction…";
