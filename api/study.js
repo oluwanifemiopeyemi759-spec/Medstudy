@@ -32,18 +32,17 @@ module.exports = async function handler(req, res) {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST, OPTIONS'); return send(res, 405, { error: 'Use POST for study requests.' }); }
-  const url = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || '';
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const url = (process.env.SUPABASE_URL || clean(body.supabaseUrl, 300)).replace(/\/$/, '');
+  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || clean(body.supabasePublishableKey, 300);
   const openaiKey = process.env.OPENAI_API_KEY;
-  if (!url || !publishableKey.startsWith('sb_publishable_') || !serviceKey) {
-    return send(res, 503, { error: 'Student AI is not configured yet. The app owner must finish the private server setup.' });
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !publishableKey.startsWith('sb_publishable_')) {
+    return send(res, 503, { error: 'Student account connection is missing. Open Account & Backup, connect your Supabase project, then sign in again.' });
   }
-  if (!openaiKey) return send(res, 503, { error: 'MedStudy AI is not enabled yet. The app owner must configure its private AI key.' });
+  if (!openaiKey) return send(res, 503, { error: 'MedStudy AI is not enabled yet. The app owner must configure its private AI key in Vercel.' });
   const auth = req.headers.authorization || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
   if (!token) return send(res, 401, { error: 'Sign in to your MedStudy account to use AI study tools.' });
-  const body = req.body && typeof req.body === 'object' ? req.body : {};
   const action = clean(body.action, 24);
   const question = clean(body.question, MAX_QUESTION);
   const course = clean(body.course, 100) || 'Nursing Science';
@@ -63,7 +62,7 @@ module.exports = async function handler(req, res) {
     const usageUrl = url + '/rest/v1/ai_usage_events?user_id=eq.' + encodeURIComponent(user.id) +
       '&created_at=gte.' + encodeURIComponent(since) + '&select=id';
     const usageResponse = await fetch(usageUrl, {
-      headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey }
+      headers: { apikey: publishableKey, Authorization: 'Bearer ' + token }
     });
     if (!usageResponse.ok) return send(res, 503, { error: 'AI usage controls are not ready. The app owner must apply the latest Supabase migration.' });
     const usage = await usageResponse.json().catch(() => []);
@@ -71,7 +70,7 @@ module.exports = async function handler(req, res) {
     if (usage.length >= DAILY_AI_LIMIT) return send(res, 429, { error: 'You have reached the daily MedStudy AI limit. You can continue with the local PDF finder and question bank.' });
     const logged = await fetch(url + '/rest/v1/ai_usage_events', {
       method: 'POST',
-      headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: { apikey: publishableKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ user_id: user.id, action })
     });
     if (!logged.ok) return send(res, 503, { error: 'AI usage logging is not ready. The app owner must apply the latest Supabase migration.' });
