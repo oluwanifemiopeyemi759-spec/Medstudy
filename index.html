@@ -812,7 +812,7 @@ const SCHEDULE=[
 const KEY="medStudyV5";
 const OLD_KEYS=["studyCommandCentreV1"];
 const $=id=>document.getElementById(id);
-const MEDSTUDY_API_BASE=(window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'||location.protocol==='file:'||(location.hostname==='localhost'&&location.protocol==='https:'))?'https://medstudy-weld.vercel.app':'';
+const MEDSTUDY_API_BASE=(window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'||location.protocol==='file:'||(location.hostname==='localhost'&&location.protocol==='https:'))?'https://medstudy-medstudy5.vercel.app':'';
 const blankState=()=>({version:7,startDate:Date.now(),days:{},seconds:0,notesByCourse:{},flashcards:[],questions:[],courseOutlineProgress:{},reminders:{morning:"06:00",night:"21:30"},activeCourse:"ALL"});
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
@@ -914,7 +914,26 @@ async function renderPdfList(){
  document.querySelectorAll('[data-addbuiltin]').forEach(b=>b.onclick=()=>addBuiltInPdf(b.dataset.addbuiltin));
  }catch(e){$('pdfStatus').textContent='PDF storage could not be opened in this browser: '+e.message;}
 }
-$("pdfInput").onchange=async e=>{const files=[...e.target.files||[]];if(!files.length)return;$("pdfStatus").textContent="Saving PDF files…";for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))continue;try{await dbPut({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});}catch(err){$("pdfStatus").textContent="Could not save "+file.name+". Browser storage may be full.";break;}}e.target.value="";$("pdfStatus").textContent="PDF upload complete. Files stay in this browser on this device.";await renderPdfList();};
+$("pdfInput").onchange=async e=>{
+ const files=[...e.target.files||[]];if(!files.length)return;
+ $("pdfStatus").textContent="Saving PDF files…";
+ let saved=0,skipped=[],failed=[];
+ for(const file of files){
+  const isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
+  if(!isPdf){skipped.push(file.name+" (not a PDF)");continue;}
+  try{
+   const id=window.crypto?.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+   await dbPut({id,name:file.name,size:file.size,blob:file,course:state.activeCourse&&state.activeCourse!=="ALL"?state.activeCourse:"",text:"",added:Date.now()});
+   saved++;
+  }catch(err){failed.push(file.name+" ("+(err.message||"storage error")+")");}
+ }
+ e.target.value="";
+ await renderPdfList();
+ const details=[saved+" PDF(s) saved on this device."];
+ if(skipped.length)details.push(skipped.length+" skipped: "+skipped.join("; "));
+ if(failed.length)details.push(failed.length+" failed: "+failed.join("; ")+". Check available browser storage.");
+ $("pdfStatus").textContent=details.join(" ");
+};
  
 async function renderPdfPage(){
  if(!activePdfDocument)return;
@@ -955,19 +974,40 @@ async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;return new 
 async function extractPdf(id){
  $("pdfStatus").textContent="Preparing PDF text extraction…";
  try{
-  const f=await dbGet(id);if(!f)return;
+  const f=await dbGet(id);if(!f)throw new Error("This PDF is no longer stored on this device.");
   const pdfjs=await loadPdfJs(),pdf=await pdfjs.getDocument({data:await f.blob.arrayBuffer()}).promise;
-  let full="",emptyPages=0;
-  for(let p=1;p<=Math.min(pdf.numPages,120);p++){
+  let full="",emptyPages=0,processedPages=0;
+  const maxPages=Math.min(pdf.numPages,120);
+  for(let p=1;p<=maxPages;p++){
    const page=await pdf.getPage(p),content=await page.getTextContent();
-   const line=(content.items||[]).map(x=>String(x.str||"")+(x.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim();
+   const items=(content.items||[]).filter(x=>String(x.str||"").trim());
+   let line="";
+   if(items.length&&items.every(x=>Array.isArray(x.transform)&&x.transform.length>=6)){
+    const rows=[];
+    for(const item of items){
+     const x=Number(item.transform[4])||0,y=Number(item.transform[5])||0;
+     let row=rows.find(r=>Math.abs(r.y-y)<=2.5);
+     if(!row){row={y,items:[]};rows.push(row);}
+     row.items.push({x,text:String(item.str||"").trim()});
+    }
+    line=rows.sort((a,b)=>b.y-a.y).map(row=>row.items.sort((a,b)=>a.x-b.x).map(part=>part.text).join(" ")).join("\n");
+   }else{
+    line=items.map(x=>String(x.str||"")+(x.hasEOL?"\n":" ")).join("");
+   }
+   line=line.replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim();
    if(line.length<20)emptyPages++;
-   full+=`\n\n[Page ${p}]\n${line||"[No selectable text on this page]"}`;
+   full+="\n\n[Page "+p+"]\n"+(line||"[No selectable text on this page]");
+   processedPages=p;
    if(full.length>1800000)break;
   }
-  f.text=full.slice(0,1800000);f.pages=pdf.numPages;f.extractionMeta={emptyPages,extractedAt:Date.now()};
+  f.text=full.slice(0,1800000);f.pages=pdf.numPages;
+  f.extractionMeta={emptyPages,processedPages,extractedAt:Date.now(),method:"pdfjs-coordinate-reading-order"};
   await dbPut(f);
-  $("pdfStatus").textContent=emptyPages===Math.min(pdf.numPages,120)?"No selectable text found. This appears to be a scanned PDF and needs OCR before it can be searched.":`Text extracted from ${Math.min(pdf.numPages,120)} page(s). ${emptyPages?emptyPages+" page(s) have no selectable text.":""} ${full.length>1800000?"Text was capped to keep storage manageable.":""}`;
+  const scanNote=emptyPages?emptyPages+" page(s) have little or no selectable text. ":"";
+  const limitNote=processedPages<maxPages||full.length>1800000?" Extraction was capped to keep browser storage manageable.":"";
+  $("pdfStatus").textContent=emptyPages===maxPages
+   ?"No selectable text was found. This appears to be a scanned/image-only PDF; OCR is required before it can be searched."
+   :"Extracted text from "+processedPages+" of "+pdf.numPages+" page(s). "+scanNote+limitNote;
   await renderPdfList();
  }catch(e){$("pdfStatus").textContent="Text extraction could not finish: "+e.message;}
 }
